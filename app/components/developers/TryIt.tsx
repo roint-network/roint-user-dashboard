@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { requestUrl, samples, type Operation } from "@/app/lib/openapi-view";
 
+// Kept for this tab only (sessionStorage), so a key typed here is not left on the device.
 const KEY_STORAGE = "roint:api-key";
 
 /** Where a real value for a path parameter can be found, for "Use real example". */
@@ -24,7 +25,8 @@ type Result = { status: number; ms: number; headers: [string, string][]; body: s
 
 function readKey(): string {
   try {
-    return window.localStorage.getItem(KEY_STORAGE) ?? "";
+    window.localStorage.removeItem(KEY_STORAGE); // where earlier versions kept it
+    return window.sessionStorage.getItem(KEY_STORAGE) ?? "";
   } catch {
     return "";
   }
@@ -73,7 +75,7 @@ export function TryIt({ op }: { op: Operation }) {
     try {
       if (useKey && apiKey) {
         try {
-          window.localStorage.setItem(KEY_STORAGE, apiKey);
+          window.sessionStorage.setItem(KEY_STORAGE, apiKey);
         } catch {
           // Storage unavailable: the key still works for this request.
         }
