@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { connection } from "next/server";
 import Link from "@/app/i18n/Link";
 import type { Messages } from "@/app/i18n/messages";
 import { getLocale, getMessages } from "@/app/i18n/server";
@@ -26,6 +27,10 @@ type ContentResult = {
 const readContent = cache(async (): Promise<ContentResult> => {
   const endpoint = process.env.ROINT_PUBLIC_CONTENT_URL;
   if (!endpoint) return { content: null, connection: "not-configured" };
+
+  // Request-time content: wait for a real request so the prerender keeps the built-in
+  // fallback instead of starting a fetch that Next rejects when the prerender ends.
+  await connection();
 
   try {
     const url = new URL(endpoint);
