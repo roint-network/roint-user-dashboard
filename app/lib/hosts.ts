@@ -36,6 +36,7 @@ export function absoluteUrl(path: string, origin: string): string {
 
 /** router.push across hosts: a page on the other host is a full navigation. */
 export function goTo(router: { push: (href: string) => void }, path: string): void {
+  if (!path.startsWith("/") || path.startsWith("//")) return;
   const href = isAppPath(path) ? appHref(path) : siteHref(path);
   if (/^https?:\/\//.test(href) && typeof window !== "undefined" && new URL(href).origin !== window.location.origin) window.location.assign(href);
   else router.push(href);

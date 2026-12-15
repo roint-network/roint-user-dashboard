@@ -38,8 +38,15 @@ type CounterDoc = { _id: string; count: number; expiresAt: Date };
 export const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 
 const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-function base62(bytes: number): string {
-  return [...randomBytes(bytes)].map((byte) => BASE62[byte % 62]).join("");
+/** `length` uniformly random base62 characters (bytes of 248 and above are skipped: no modulo bias). */
+function base62(length: number): string {
+  let out = "";
+  while (out.length < length) {
+    for (const byte of randomBytes(length * 2)) {
+      if (byte < 248 && out.length < length) out += BASE62[byte % 62];
+    }
+  }
+  return out;
 }
 
 /** A new key: `roint_` + 32 random base62 characters (~190 bits). */
