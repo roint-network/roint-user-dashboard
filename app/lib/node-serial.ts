@@ -138,7 +138,7 @@ const PROFILES: Record<BoardChoice, { dir: string; flashSize: "4MB" | "8MB"; fla
 };
 
 /** The node firmware version this site ships. Boards reporting anything else are offered an update. */
-export const LATEST_NODE_FIRMWARE = "0.4.1-node";
+export const LATEST_NODE_FIRMWARE = "0.4.2-node";
 
 /**
  * Flashes the roint-node firmware onto the board behind `port`. The port is left closed.
