@@ -4,7 +4,7 @@ import test from "node:test";
 // The production split: roint.network for the site, app.roint.network for the app.
 process.env.NEXT_PUBLIC_SITE_URL = "https://roint.network";
 process.env.NEXT_PUBLIC_APP_URL = "https://app.roint.network/";
-const { absoluteUrl, APP_HOST, appHostPath, appHref, isAppPath, siteHref } = await import("../app/lib/hosts.ts");
+const { absoluteUrl, APP_HOST, appHostPath, appHref, goTo, isAppPath, siteHref } = await import("../app/lib/hosts.ts");
 
 test("app paths are recognised exactly", () => {
   for (const path of ["/app", "/app/", "/app/nodes", "/app/verify/302babc01a8f7d64", "/app?x=1", "/app#manage"]) assert.ok(isAppPath(path), path);
@@ -34,4 +34,13 @@ test("QR codes and share links point at the right host from either host", () => 
     assert.equal(absoluteUrl("/nodes/302babc01a8f7d64", origin), "https://roint.network/nodes/302babc01a8f7d64");
     assert.equal(absoluteUrl("/app/transfer/302babc01a8f7d64", origin), "https://app.roint.network/transfer/302babc01a8f7d64");
   }
+});
+
+test("goTo follows same-site paths only", () => {
+  const pushed: string[] = [];
+  const router = { push: (href: string) => { pushed.push(href); } };
+  goTo(router, "/nodes/302babc01a8f7d64");
+  assert.deepEqual(pushed, ["https://roint.network/nodes/302babc01a8f7d64"]);
+  for (const path of ["//evil.example", "/\\evil.example", "/a\\b", "https://evil.example", "/a\tb", "nodes"]) goTo(router, path);
+  assert.equal(pushed.length, 1);
 });
