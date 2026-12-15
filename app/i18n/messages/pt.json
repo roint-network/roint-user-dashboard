@@ -1,0 +1,2001 @@
+{
+  "meta": {
+    "homeTitle": "ROInt.network | A rede aberta para o olfato artificial",
+    "homeDescription": "Monte um nó sensor, entre na testnet da Peaq e ajude a treinar uma IA aberta que entende cheiros. Código aberto, em beta pública.",
+    "aiTitle": "ROInt Intelligence | Pesquisa aberta em olfato artificial",
+    "aiDescription": "Uma rede de sensores de gás baratos e diferentes entre si consegue aprender a reconhecer cheiros com confiabilidade? A pesquisa aberta de IA da ROInt: módulos em operação, a biblioteca aberta de cheiros, avaliação honesta e modelos comprovados na Peaq.",
+    "aboutTitle": "Sobre a ROInt | Real-time Olfactory Intelligence Network",
+    "aboutDescription": "A ROInt é um projeto de pesquisa aberto que ensina máquinas a cheirar: narizes eletrônicos construídos pela comunidade, dados assinados e verificáveis na Peaq e IA aberta. Contato: hello@roint.network.",
+    "contactTitle": "Contato | ROInt.network",
+    "contactDescription": "Escreva para a equipe da ROInt em hello@roint.network: dúvidas, colaborações de pesquisa, imprensa e parcerias. Bugs vão para o GitHub e relatos de segurança seguem nossa política privada.",
+    "faqTitle": "Perguntas frequentes | ROInt.network",
+    "faqDescription": "Respostas sobre a ROInt.network: nós, recompensas, a blockchain Peaq, dados abertos, privacidade e segurança."
+  },
+  "nav": {
+    "explorer": "Explorador",
+    "leaderboard": "Ranking",
+    "ai": "Inteligência",
+    "docs": "Docs",
+    "blog": "Blog",
+    "home": "Início",
+    "openApp": "Abrir o app",
+    "addNode": "Adicionar um nó",
+    "launchApp": "Abrir o app",
+    "homeLabel": "Início da ROInt.network",
+    "mainNav": "Navegação principal",
+    "mobileNav": "Navegação móvel",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "github": "ROInt no GitHub",
+    "language": "Idioma",
+    "themeSystem": "Tema: sistema",
+    "themeLight": "Tema: claro",
+    "themeDark": "Tema: escuro",
+    "themeChange": "{label}. Clique para mudar.",
+    "useCases": "Casos de uso"
+  },
+  "footer": {
+    "about": "Uma rede aberta onde nós sensores construídos pela comunidade, a blockchain Peaq e a pesquisa aberta em IA se unem para entender os cheiros. Feita por todos, para todos.",
+    "build": "Construir",
+    "network": "Rede",
+    "research": "Pesquisa",
+    "community": "Comunidade",
+    "joinNetwork": "Entrar na rede",
+    "wiringGuide": "Guia de ligação",
+    "hardwareGuide": "Guia de hardware",
+    "firmware": "Firmware",
+    "liveNetwork": "Rede ao vivo",
+    "contributorApp": "App de colaboradores",
+    "contracts": "Contratos",
+    "apiDocs": "Docs da API",
+    "sdk": "SDK TypeScript",
+    "blog": "Blog e notícias",
+    "proposal": "Proposta de pesquisa",
+    "aiPlan": "Plano de IA / ML",
+    "dataSchema": "Esquema de dados",
+    "openQuestions": "Perguntas em aberto",
+    "github": "GitHub",
+    "contributing": "Como contribuir",
+    "security": "Segurança",
+    "conduct": "Código de conduta",
+    "brand": "Kit de marca",
+    "status": "Beta pública · Testnet Peaq Agung · Contratos não auditados",
+    "licence": "Código aberto sob Apache-2.0",
+    "translation": "Traduzido com ajuda de IA e revisado pela comunidade. Viu um erro? Ajude a traduzir.",
+    "support": "Apoie o projeto",
+    "aboutUs": "Sobre",
+    "contact": "Contato",
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "legal": "Legal",
+    "faq": "Perguntas frequentes",
+    "useCases": "Casos de uso",
+    "getInvolved": "Participe",
+    "feedback": "Dar opinião",
+    "donate": "Doar",
+    "guide": "Como funciona: o guia"
+  },
+  "i18n": {
+    "notTranslated": "Esta página ainda não foi traduzida ({language}), por isso aparece em inglês.",
+    "helpTranslate": "Ajude a traduzir",
+    "maintenance": "Manutenção: os envios estão pausados. Os nós guardam seus dados e retomam sozinhos."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "lead": "Esta página não existe ou foi movida.",
+    "home": "Ir para o início",
+    "docs": "Ver a documentação"
+  },
+  "home": {
+    "heroTitle": "A rede aberta que",
+    "heroTitleAccent": "ensina as máquinas a sentir cheiros",
+    "heroLead": "Nós ROInt (dispositivos sensores) construídos pela comunidade, a blockchain Peaq e uma IA aberta, trabalhando juntos para mapear e entender os cheiros. Código aberto, feito por todos, para todos.",
+    "addNode": "Adicione seu nó →",
+    "exploreData": "Ver dados ao vivo",
+    "liveEyebrow": "Rede ao vivo",
+    "liveTitle": "Dados de cheiro do mundo todo, ao vivo",
+    "liveLead": "Cada ponto é um nó enviando leituras assinadas, mostrado no nível da cidade, nunca no endereço exato.",
+    "howEyebrow": "Como funciona",
+    "howTitle": "Da sua mesa para um conjunto de dados global",
+    "steps": [
+      {
+        "title": "Escolha o hardware",
+        "detail": "ESP32 ou ESP32-S3 com MQ-135 e/ou MQ-3. Receba um diagrama de ligação feito para as suas peças."
+      },
+      {
+        "title": "Grave e teste",
+        "detail": "Instale o firmware do nó por USB e veja as leituras do seu sensor ao vivo."
+      },
+      {
+        "title": "Nomeie e reivindique",
+        "detail": "Dê um nome ao seu nó; a placa assina um desafio com a própria chave e sua carteira a reivindica."
+      },
+      {
+        "title": "Envie dados assinados",
+        "detail": "A cada 10 s pelo Wi-Fi, assinados pelo nó e verificados na chegada."
+      },
+      {
+        "title": "Ganhe e treine a IA",
+        "detail": "Dados válidos rendem tROINT e sobem no ranking; eventos de cheiro rotulados treinam o modelo aberto."
+      }
+    ],
+    "statusEyebrow": "Status da beta",
+    "statusTitle": "O que funciona hoje e o que vem depois",
+    "statusLead": "Só dizemos que algo está no ar quando você pode usar com hardware real e dados reais.",
+    "faqEyebrow": "Perguntas frequentes",
+    "faqTitle": "Perguntas e respostas",
+    "ctaTitle": "Ajude a construir o nariz aberto do mundo.",
+    "ctaLead": "Um ESP32, um sensor de gás, cerca de 15 minutos. Seu nó aparece no mapa ao vivo assim que começar a enviar dados.",
+    "ctaGithub": "Dê uma estrela no GitHub ↗",
+    "blogEyebrow": "Do blog",
+    "blogTitle": "Notícias, pesquisa e como funciona",
+    "blogAll": "Todos os posts →",
+    "flow": {
+      "label": "Como uma leitura percorre a ROInt: do nó sensor, pelas verificações da rede, até uma prova na blockchain Peaq, chegando a dados abertos e IA, com recompensas para o dono",
+      "node": "Seu nó ROInt",
+      "nodeDetail": "Um ESP32 e um sensor de gás leem o ar a cada 10 segundos.",
+      "network": "Rede ROInt",
+      "networkDetail": "Verifica a assinatura do chip e a qualidade da leitura, e detecta eventos de cheiro.",
+      "chain": "Blockchain Peaq",
+      "chainDetail": "Sela cada envio em uma prova Merkle a cada 10 minutos. A propriedade também fica registrada aqui.",
+      "open": "Dados abertos e IA",
+      "openDetail": "Conjuntos de dados diários, uma API gratuita e modelos abertos que qualquer um pode verificar.",
+      "toNetwork": "leitura assinada",
+      "toChain": "prova",
+      "toOpen": "dados abertos",
+      "reward": "Dados válidos rendem tROINT para a carteira do dono do nó, publicados na Peaq todos os dias."
+    },
+    "faqAll": "Todas as perguntas",
+    "why": {
+      "eyebrow": "Por que a ROInt",
+      "title": "O cheiro é local. Seus dados deveriam ser globais e abertos.",
+      "lead": "Cada país, cozinha, rua e estação tem um cheiro diferente. Nenhum laboratório consegue captar isso sozinho, e os narizes eletrônicos de hoje são caros e fechados.",
+      "problems": [
+        {
+          "title": "As máquinas ainda não sentem cheiro",
+          "detail": "Um bom nariz eletrônico custa milhares e é treinado em uma sala, com um único aparelho."
+        },
+        {
+          "title": "O cheiro muda em todo lugar",
+          "detail": "Comida, temperos, trânsito, chuva e indústria deixam o ar de cada cidade diferente, e ele muda com as estações."
+        },
+        {
+          "title": "Os dados são fechados",
+          "detail": "Não existe um conjunto de dados de cheiros aberto e mundial para os pesquisadores aprenderem."
+        }
+      ],
+      "answerTitle": "Milhares de narizes simples, um conjunto de dados aberto",
+      "answers": [
+        {
+          "title": "Sensores de gás",
+          "detail": "O MQ-135 e o MQ-3 reagem a gases e vapores no ar: um sinal barato e real de cada nó."
+        },
+        {
+          "title": "Eventos de cheiro",
+          "detail": "Mudanças bruscas são detectadas automaticamente e nomeadas por quem estava lá."
+        },
+        {
+          "title": "Temperatura e umidade",
+          "detail": "Um BME280 acrescenta as condições de que cada cheiro depende, para comparar leituras entre lugares."
+        },
+        {
+          "title": "Aberto a todo pesquisador",
+          "detail": "CSV e Parquet diários, uma API gratuita, CC BY 4.0: aprenda, treine modelos e publique."
+        }
+      ],
+      "next": "Em breve",
+      "note": "Sensores de baixo custo são qualitativos: mostram mudanças e padrões, não concentrações de laboratório nem um índice de qualidade do ar.",
+      "smells": [
+        "Café",
+        "Temperos",
+        "Chuva na terra",
+        "Trânsito",
+        "Mercado",
+        "Flores"
+      ],
+      "dataset": "Um conjunto de dados aberto",
+      "researchers": "Pesquisadores do mundo todo",
+      "artLabel": "Nós no mundo todo captam cheiros locais, e todos alimentam um conjunto de dados aberto que qualquer pesquisador pode usar"
+    },
+    "guideLink": "Ler o guia completo"
+  },
+  "status": {
+    "live": "Funciona hoje com hardware real, na testnet Peaq Agung.",
+    "inResearch": "Em construção agora.",
+    "notAvailable": "Planejado para depois.",
+    "labelLive": "No ar (beta)",
+    "labelNext": "Próximo",
+    "labelLater": "Depois",
+    "liveItems": [
+      "Entre com ESP32 + MQ-135 / MQ-3: ligação gerada, gravação pelo navegador, verificação de hardware",
+      "Envios assinados, explorador ao vivo, mapa-múndi",
+      "Recompensas de teste (tROINT), níveis e ranking",
+      "Detecção de eventos de cheiro e o modelo aberto de nomes",
+      "Provas de dados na Peaq: cada envio em uma raiz de Merkle, o conjunto de dados aberto de cada dia com hash on-chain",
+      "Registro de nós on-chain: a chave e o dono de cada chip, verificados pelo contrato",
+      "Resgate de tROINT on-chain na Peaq",
+      "Conjuntos de dados diários abertos (CSV + Parquet, hash on-chain)",
+      "ROInt Open API com chaves gratuitas e portal para desenvolvedores",
+      "Módulo de IA air-anomaly: ar incomum agora e sua impressão digital na Peaq"
+    ],
+    "nextItems": [
+      "Temperatura e umidade (BME280) e correção de deriva",
+      "Evidência de rótulos de amostras: comparar gravações entre donos (fase 2)",
+      "Resgates sem taxa de gás (retransmitidos pela rede)",
+      "Cópias no IPFS de cada conjunto de dados aberto"
+    ],
+    "laterItems": [
+      "BME688 e mais tipos de sensores",
+      "Modelos de cheiro calibrados e validados em laboratório",
+      "Detecção de cheiros no próprio dispositivo (TinyML)"
+    ]
+  },
+  "faq": [
+    {
+      "question": "O que é a ROInt.network?",
+      "answer": "A ROInt (Real-time Olfactory Intelligence Network) é um projeto de código aberto que constrói uma rede mundial de narizes eletrônicos de baixo custo. Os nós ROInt (dispositivos sensores) coletam leituras, a blockchain Peaq dá a cada nó uma identidade verificável e registra as recompensas, e a pesquisa aberta em IA transforma os dados em modelos que reconhecem cheiros."
+    },
+    {
+      "question": "O que é um nó ROInt? É um nó de blockchain?",
+      "answer": "Um nó ROInt é o seu dispositivo sensor: um ESP32 com seus sensores e uma chave privada criada no próprio chip, que mede o ambiente e assina cada leitura. É um nó de dados, não um nó de blockchain: não armazena nem valida a cadeia, não minera e não precisa de tokens. Quem opera a cadeia são os validadores da própria Peaq, que guardam as provas dos dados e a identidade e o dono de cada nó."
+    },
+    {
+      "question": "O que significa “beta pública” agora?",
+      "answer": "Tudo neste site funciona hoje com hardware real: entre com um ESP32 e um sensor MQ, envie leituras assinadas, ganhe recompensas de teste, dê nome a cheiros para a IA aberta e veja seu nó no explorador ao vivo. Tudo roda na testnet Peaq Agung: provas de dados, identidades dos nós e resgates de tROINT ficam on-chain."
+    },
+    {
+      "question": "Eu ganho recompensas?",
+      "answer": "Sim, recompensas de teste. Cada envio válido rende 0,01 tROINT para a sua carteira (até 50 por nó por dia), e seu nível e sua posição aparecem no ranking. Uma vez por dia seus ganhos são publicados na Peaq e você os resgata para a sua carteira na página Rewards do app. O AGUNG do faucet da Peaq é um gás de teste gratuito, à parte."
+    },
+    {
+      "question": "Quem pode contribuir?",
+      "answer": "Qualquer pessoa, de qualquer lugar. Você pode montar hardware, escrever código, projetar experimentos, melhorar a documentação ou traduzir. Não precisa de permissão para começar: tudo é de código aberto."
+    },
+    {
+      "question": "Por que juntar IoT, blockchain e IA?",
+      "answer": "Os sensores (IoT) produzem os dados. A blockchain comprova qual dispositivo os produziu e de quem ele é, sem um intermediário central. A IA transforma os dados revisados em modelos úteis. As leituras brutas ficam fora da cadeia; um registro em blockchain não prova que uma medição está cientificamente correta, e por isso a revisão importa."
+    },
+    {
+      "question": "O que é publicado sobre o meu nó?",
+      "answer": "As leituras do seu nó são públicas, como valores brutos do sensor. A localização aparece só como país e cidade, detectados pelo IP quando você entra; seu endereço exato e os dados do seu Wi-Fi nunca são enviados à ROInt."
+    },
+    {
+      "question": "Posso usar os dados ou criar algo com eles?",
+      "answer": "Sim. A ROInt Open API oferece nós, leituras com suas provas on-chain, conjuntos de dados diários (CSV e Parquet, CC BY 4.0), recompensas e módulos de IA. É gratuita sem chave; uma chave gratuita, criada ao entrar com sua carteira, aumenta os limites. Comece em /developers."
+    },
+    {
+      "question": "É um instrumento de segurança ou de qualidade do ar?",
+      "answer": "Não. Os sensores MQ são qualitativos e não calibrados: os valores são brutos, e o sinal do ar é relativo à linha de base de cada nó, não uma concentração em ppm, um índice oficial de qualidade do ar nem uma avaliação de segurança."
+    }
+  ],
+  "live": {
+    "nodes": "Nós",
+    "onlineNow": "Online agora",
+    "contributors": "Colaboradores",
+    "countries": "Países",
+    "validUploads": "Envios válidos · 24 h",
+    "rewarded": "tROINT distribuídos",
+    "liveBadge": "Ao vivo",
+    "real": "{count} reais",
+    "share": "{percent}% de {total}",
+    "mapTitle": "Nós ao vivo no mundo",
+    "openExplorer": "Abrir o explorador →",
+    "activityTitle": "Atividade da rede",
+    "noActivity": "Ainda não há atividade."
+  },
+  "ai": {
+    "eyebrow": "ROInt Intelligence · pesquisa aberta",
+    "title": "Ensinando uma rede de sensores baratos",
+    "titleAccent": "a sentir cheiros",
+    "lead": "Centenas de sensores de gás baratos e diferentes entre si, em casas e cidades do mundo todo, conseguem aprender a reconhecer cheiros com confiabilidade, mesmo mudando de dispositivo, lugar e momento? Estamos descobrindo em público: cada leitura, rótulo, modelo e resultado é aberto, e cada modelo é comprovado na Peaq.",
+    "contribute": "Contribua com dados →",
+    "useModels": "Use os modelos",
+    "pulseModules": "Módulos de IA no ar",
+    "pulseOf": "de {total} planejados",
+    "pulseJudged": "Nós reais avaliados agora",
+    "pulseLabels": "Eventos de cheiro rotulados",
+    "pulseSessions": "Sessões de amostras aceitas",
+    "questionEyebrow": "A pergunta de pesquisa",
+    "questionTitle": "Por que o olfato das máquinas ainda não foi resolvido",
+    "questionLead": "Narizes eletrônicos de laboratório custam milhares e são treinados em uma única sala, com um único aparelho. A ROInt pergunta se o oposto pode funcionar: muitas placas baratas, ambientes reais e um modelo que aprenda o que continua valendo em todas elas.",
+    "questionLink": "Ler as perguntas de pesquisa →",
+    "challenges": [
+      {
+        "title": "Sensores baratos não são específicos",
+        "detail": "Um MQ-135 reage a dezenas de gases ao mesmo tempo. Uma leitura sozinha não separa café de fumaça: só o formato da resposta ao longo do tempo, entre sensores, carrega o sinal."
+      },
+      {
+        "title": "Não existem duas placas iguais",
+        "detail": "Cada sensor tem sua própria sensibilidade, deriva com temperatura, umidade e idade, e fica em um cômodo diferente. Um modelo que aprende as manias de uma placa falha na próxima."
+      },
+      {
+        "title": "Rótulos são poucos e ruidosos",
+        "detail": "Não existe um conjunto de dados de cheiros aberto e com vários dispositivos. Cada rótulo precisa vir de uma pessoa, e as pessoas discordam. Por isso os dados precisam ser coletados, verificados e compartilhados em público."
+      }
+    ],
+    "pipelineEyebrow": "Como o nariz aberto aprende",
+    "pipelineTitle": "De uma leitura assinada a um modelo comprovado",
+    "pipelineLead": "Seis etapas, todas abertas. Os números vêm ao vivo da rede.",
+    "pipeline": [
+      {
+        "step": "Sentir",
+        "title": "Leituras assinadas",
+        "detail": "Os nós ROInt assinam leituras MQ brutas a cada 10 s com uma chave criada no chip."
+      },
+      {
+        "step": "Detectar",
+        "title": "Eventos e anomalias",
+        "detail": "Cada placa é comparada com as próprias últimas 2 horas. Uma alta contínua vira um evento de cheiro."
+      },
+      {
+        "step": "Rotular",
+        "title": "Pessoas dão nome aos cheiros",
+        "detail": "Os donos nomeiam eventos e gravam amostras conhecidas em sessões guiadas, verificadas com um branco e uma referência de etanol."
+      },
+      {
+        "step": "Aprender",
+        "title": "Modelos abertos",
+        "detail": "Os modelos só treinam com dados rotulados e aceitos e são avaliados entre placas, nunca dentro de uma só."
+      },
+      {
+        "step": "Comprovar",
+        "title": "Impressões digitais na Peaq",
+        "detail": "O método e os parâmetros exatos de cada versão de modelo viram um hash registrado on-chain."
+      },
+      {
+        "step": "Servir",
+        "title": "API gratuita e aberta",
+        "detail": "Todo módulo pode ser chamado por /v1/models, com uma ficha de modelo pública."
+      }
+    ],
+    "statOnline": "{online} de {total} nós online hoje",
+    "statEvents": "{count} eventos de cheiro",
+    "statLabels": "{labels} rótulos · {samples} amostras",
+    "statModules": "{count} módulos",
+    "statCommitted": "{count} registrados on-chain",
+    "statFree": "Grátis, sem chave",
+    "modulesEyebrow": "Módulos de IA",
+    "modulesTitle": "O que roda hoje e o que vem depois",
+    "apiReference": "Referência da API →",
+    "modulesUnavailable": "O registro de módulos está indisponível agora. Ele também é servido em {path}.",
+    "loading": "Carregando…",
+    "statusLive": "No ar",
+    "statusLearning": "Aprendendo",
+    "learningNote": "Começa a responder depois de {min} eventos rotulados pelos donos em nós reais ({count} até agora).",
+    "limits": "Limites.",
+    "modelCard": "Ficha do modelo ↗",
+    "howToCall": "Como chamar",
+    "fingerprint": "Impressão digital na Peaq ↗",
+    "fingerprintBlock": "Impressão digital na Peaq · bloco {block} ↗",
+    "fingerprintPending": "Impressão digital pendente",
+    "fingerprintLater": "Impressão digital quando os dados de treino forem congelados",
+    "metricRecall": "Revocação",
+    "metricPrecision": "Precisão",
+    "metricFalseAlarms": "Alarmes falsos / sensor-dia",
+    "metricBenchmark": "Benchmark",
+    "metricEpisodes": "{count} episódios plantados",
+    "metricLabels": "Rótulos de treino",
+    "metricAccuracy": "Acurácia leave-one-out",
+    "metricNotYet": "ainda não",
+    "roadmapModules": "No roadmap",
+    "needs": "Precisa de: {what}",
+    "planned": [
+      {
+        "letter": "B",
+        "name": "Calibração de sensores",
+        "detail": "MQ bruto mais temperatura e umidade → um sinal corrigido da deriva e comparável entre placas.",
+        "needs": "Suporte ao BME280 no firmware",
+        "status": "next"
+      },
+      {
+        "letter": "C",
+        "name": "Classificador de cheiros v2",
+        "detail": "A resposta de uma sessão de amostra, normalizada pela referência de etanol do nó → cheiro e confiança.",
+        "needs": "O marco da biblioteca de amostras",
+        "status": "planned"
+      },
+      {
+        "letter": "D",
+        "name": "Evidência de rótulos",
+        "detail": "Uma nova gravação comparada às de outros donos para o mesmo cheiro → verificada, provável ou não verificável.",
+        "needs": "5+ nós por cheiro",
+        "status": "planned"
+      },
+      {
+        "letter": "E",
+        "name": "Pontuação de confiança do nó",
+        "detail": "O histórico de um nó → uma pontuação de confiabilidade que pondera seus dados e aponta placas com defeito ou falsificadas.",
+        "needs": "Meses de histórico por nó",
+        "status": "planned"
+      },
+      {
+        "letter": "F",
+        "name": "Detecção no dispositivo",
+        "detail": "Um modelo pequeno rodando no próprio ESP32-S3 (TinyML): offline e privado.",
+        "needs": "C e B em produção",
+        "status": "later"
+      }
+    ],
+    "statusNext": "Próximo",
+    "statusPlanned": "Planejado",
+    "statusLater": "Depois",
+    "nowEyebrow": "Ao vivo",
+    "nowTitle": "O que a rede está sentindo agora",
+    "liveUnavailable": "Os dados ao vivo estão indisponíveis agora.",
+    "unusualTitle": "Ar incomum agora",
+    "unusualNone": "Nenhum nó real enviou leituras recentes suficientes para ser avaliado (são necessários cerca de 20 minutos).",
+    "unusualNormal": "Todos os {count} nós reais com leituras recentes estão normais em relação a si mesmos.",
+    "since": "desde {time}",
+    "now": "agora",
+    "eventsTitle": "Eventos de cheiro recentes",
+    "eventsNone": "Ainda não há eventos de cheiro em nós reais.",
+    "eventsUnnamed": "{count} eventos de cheiro detectados, nenhum nomeado ainda.",
+    "eventsHint": "Os donos podem nomear eventos na página do nó no app.",
+    "namedByOwner": "nomeado pelo dono",
+    "modelGuess": "palpite do modelo · {percent}%",
+    "libraryEyebrow": "A biblioteca aberta de cheiros",
+    "libraryTitle": "Os dados de que um primeiro modelo de cheiros honesto precisa",
+    "libraryLead": "Um modelo de cheiros é tão bom quanto seus dados rotulados e de vários dispositivos. Estas são as metas que precisam ser atingidas, só com hardware real, antes de publicarmos qualquer precisão de reconhecimento de cheiros.",
+    "libraryUnavailable": "A biblioteca está indisponível agora.",
+    "goalNodes": "Nós reais ativos",
+    "goalNodesDetail": "Enviando dados nas últimas 24 horas, em pelo menos 5 cidades.",
+    "goalLabels": "Eventos de cheiro rotulados pelos donos",
+    "goalLabelsDetail": "Eventos nomeados pelo dono do nó, assinados com a carteira.",
+    "goalSessions": "Sessões de amostras aceitas",
+    "goalSessionsDetail": "Gravações que passaram pelas verificações de integridade e físicas.",
+    "goalSessionsRejected": "Gravações que passaram pelas verificações de integridade e físicas ({count} rejeitadas até agora).",
+    "goalSmells": "Cheiros gravados por {count}+ nós",
+    "goalSmellsDetail": "O que permite testar um modelo em placas que ele nunca viu.",
+    "samplesTitle": "Amostras até agora",
+    "catalogue": "{count} cheiros no catálogo",
+    "samplesNone": "Ainda não há amostras aceitas de nós reais. As primeiras gravações definem a referência para todos: um branco, uma referência de etanol e depois qualquer cheiro da lista.",
+    "colSmell": "Cheiro",
+    "colSessions": "Sessões",
+    "colNodes": "Nós",
+    "samplesHow": "Como as sessões de amostras são verificadas →",
+    "roadmapEyebrow": "Roadmap de pesquisa",
+    "roadmapTitle": "Cada fase tem um teste de saída",
+    "roadmapLead": "Avançamos quando as evidências chegam, não quando o calendário manda.",
+    "phaseDone": "Concluído",
+    "phaseNow": "Em andamento",
+    "phaseLater": "Depois",
+    "phases": [
+      {
+        "phase": "Fase 0",
+        "title": "Hardware estável",
+        "status": "now",
+        "items": [
+          {
+            "text": "Firmware 0.4.1 em todas as placas"
+          },
+          {
+            "text": "7 dias de envios estáveis"
+          },
+          {
+            "text": "CI em todos os repositórios",
+            "done": true
+          }
+        ]
+      },
+      {
+        "phase": "Fase 1",
+        "title": "Fazer os dados crescerem",
+        "status": "now",
+        "items": [
+          {
+            "text": "25 nós ativos em 5 cidades"
+          },
+          {
+            "text": "500 eventos rotulados"
+          },
+          {
+            "text": "300 sessões de amostras"
+          },
+          {
+            "text": "10 cheiros, cada um vindo de 5+ nós"
+          }
+        ]
+      },
+      {
+        "phase": "Fase 2",
+        "title": "Dados abertos e API",
+        "status": "done",
+        "items": [
+          {
+            "text": "Open API v1 com especificação OpenAPI",
+            "done": true
+          },
+          {
+            "text": "Chaves gratuitas e limites justos",
+            "done": true
+          },
+          {
+            "text": "Docs, guias e referência ao vivo",
+            "done": true
+          },
+          {
+            "text": "CSV + Parquet diários com fichas de dados",
+            "done": true
+          },
+          {
+            "text": "SDKs de Python e TypeScript",
+            "done": true
+          }
+        ]
+      },
+      {
+        "phase": "Fase 3",
+        "title": "Módulos de IA",
+        "status": "now",
+        "items": [
+          {
+            "text": "A · air-anomaly no ar, comprovado na Peaq",
+            "done": true
+          },
+          {
+            "text": "B–D com fichas de modelo e procedência on-chain"
+          },
+          {
+            "text": "Um ranking público de benchmarks"
+          },
+          {
+            "text": "AI Studio: treinar, avaliar, publicar"
+          }
+        ]
+      },
+      {
+        "phase": "Fase 4",
+        "title": "Comunidade e escala",
+        "status": "later",
+        "items": [
+          {
+            "text": "tROINT para rótulos e modelos que superem o benchmark"
+          },
+          {
+            "text": "Um ROInt Verifier que qualquer pessoa pode rodar"
+          },
+          {
+            "text": "Modelos enviados pela comunidade"
+          },
+          {
+            "text": "Auditoria e depois a mainnet da Peaq"
+          }
+        ]
+      }
+    ],
+    "methodEyebrow": "Método",
+    "methodTitle": "Ciência feita em aberto",
+    "principles": [
+      {
+        "title": "Testar entre placas, nunca dentro de uma",
+        "detail": "Os modelos são avaliados deixando de fora nós e cidades inteiros. Uma divisão aleatória vazaria as manias de uma placa para o conjunto de teste e inflaria o resultado."
+      },
+      {
+        "title": "Benchmarks públicos e congelados",
+        "detail": "Todo modelo reporta no mesmo snapshot de dados com hash. Benchmarks sintéticos são identificados como tais e tratados como limites superiores."
+      },
+      {
+        "title": "Uma ficha de modelo por versão",
+        "detail": "Método, dados de treino, métricas, falhas conhecidas e usos previstos e fora de escopo, publicados junto com o modelo."
+      },
+      {
+        "title": "Comprovado, não prometido",
+        "detail": "A impressão digital de cada versão está na Peaq, então qualquer pessoa pode conferir se o modelo que responde é o que foi publicado."
+      },
+      {
+        "title": "Real e simulado nunca se misturam",
+        "detail": "O simulador aberto existe para construir ferramentas. Seus dados são marcados em todo lugar e nunca contam para resultados em hardware real."
+      },
+      {
+        "title": "Não é um instrumento de laboratório",
+        "detail": "Os sensores MQ são qualitativos. Os resultados são relativos à linha de base de cada placa, nunca uma concentração, um índice de qualidade do ar ou uma avaliação de segurança."
+      }
+    ],
+    "questionsEyebrow": "Perguntas em aberto",
+    "questionsTitle": "Ajude a responder estas perguntas",
+    "questionsLead": "Cada uma precisa de dados de muitas placas e de protocolos cuidadosos. Propostas, análises e contraevidências são todas bem-vindas.",
+    "protocols": "Protocolos de pesquisa",
+    "discuss": "Discutir no GitHub ↗",
+    "questions": [
+      {
+        "title": "Heterogeneidade dos dispositivos",
+        "detail": "A calibração com uma referência de etanol compartilhada consegue tornar placas diferentes comparáveis?"
+      },
+      {
+        "title": "Tempo e ambiente",
+        "detail": "Quanto a temperatura, a umidade, o fluxo de ar e o envelhecimento do sensor deslocam o sinal, e um modelo consegue corrigir isso?"
+      },
+      {
+        "title": "Cheiros desconhecidos",
+        "detail": "Como um modelo deve dizer \"não sei\" e encaminhar um cheiro novo para pessoas em vez de chutar?"
+      },
+      {
+        "title": "Confiança nos rótulos",
+        "detail": "Quando os donos discordam, como o acordo entre nós e as verificações físicas decidem o que uma amostra realmente é?"
+      },
+      {
+        "title": "Procedência",
+        "detail": "O que um registro on-chain acrescenta em relação a arquivos assinados, e a que custo?"
+      }
+    ],
+    "joinEyebrow": "Participe",
+    "joinTitle": "Quatro formas de construir o nariz aberto",
+    "join": [
+      {
+        "title": "Dê nome a eventos de cheiro",
+        "detail": "Tem um nó? Quando ele sinalizar um evento, diga o que você sentiu. Cada rótulo treina o modelo aberto.",
+        "link": "Abrir o app →"
+      },
+      {
+        "title": "Grave amostras",
+        "detail": "Sessões guiadas de cinco minutos com café, vodca, vinagre… verificadas com o seu branco e a sua referência de etanol.",
+        "link": "Gravar uma amostra →"
+      },
+      {
+        "title": "Crie um modelo",
+        "detail": "Baixe os conjuntos de dados diários (CC BY 4.0), supere o benchmark e proponha seu modelo com a ficha dele.",
+        "link": "Baixar os dados →"
+      },
+      {
+        "title": "Use os módulos",
+        "detail": "Chame o air-anomaly em um nó ou nas suas próprias leituras pela API gratuita, em Python, JavaScript ou curl.",
+        "link": "Docs da API →"
+      }
+    ],
+    "moduleText": {
+      "air-anomaly": {
+        "name": "Detector de anomalias do ar",
+        "task": "Diz se o ar de um nó está incomum agora em comparação com o próprio ar recente, e desde quando.",
+        "limits": "Precisa de cerca de 20 minutos de boas leituras antes de avaliar. Detecta mudança, não qual é o cheiro nem se ele faz mal. Mudanças lentas ao longo de horas (clima, deriva) são absorvidas pela linha de base de propósito. As leituras MQ são brutas e não calibradas."
+      },
+      "smell-events": {
+        "name": "Nomeador de eventos de cheiro",
+        "task": "Classifica um evento de cheiro (uma alta contínua acima da linha de base do próprio nó) em um rótulo de cheiro.",
+        "limits": "Os sensores MQ são qualitativos e derivam com temperatura e umidade; os rótulos refletem o julgamento dos donos; há poucos exemplos por rótulo."
+      }
+    },
+    "visualLabel": "Os nós sensores enviam leituras assinadas para um modelo aberto cuja impressão digital fica registrada na Peaq."
+  },
+  "support": {
+    "eyebrow": "Apoie o projeto",
+    "title": "Que o nariz aberto",
+    "titleAccent": "continue aberto",
+    "uses": [
+      {
+        "title": "Servidores e dados",
+        "detail": "Hospedagem, o banco de dados e seus backups, e os conjuntos de dados abertos diários."
+      },
+      {
+        "title": "Domínios e disponibilidade",
+        "detail": "roint.network, monitoramento e manter a API pública gratuita."
+      },
+      {
+        "title": "Kits de sensores",
+        "detail": "Placas ESP32 e sensores para novos colaboradores e escolas, para a rede crescer além de quem pode comprar as peças."
+      },
+      {
+        "title": "Pesquisa",
+        "detail": "Amostras de referência, hardware de calibração e o trabalho rumo ao primeiro modelo de cheiros honesto."
+      }
+    ],
+    "other": [
+      {
+        "title": "Rode um nó",
+        "detail": "Um ESP32 e um sensor de gás acrescentam um lugar ao mapa.",
+        "link": "Adicionar um nó →"
+      },
+      {
+        "title": "Dê nome aos cheiros",
+        "detail": "Rotule eventos de cheiro e grave amostras para treinar o modelo aberto.",
+        "link": "Abrir o app →"
+      },
+      {
+        "title": "Contribua com código ou docs",
+        "detail": "Firmware, contratos, apps, traduções: tudo é aberto.",
+        "link": "Guia de contribuição →"
+      },
+      {
+        "title": "Divulgue",
+        "detail": "Dê estrelas aos repositórios e compartilhe o projeto com makers e pesquisadores.",
+        "link": "Estrela no GitHub ↗"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "Sobre a ROInt",
+    "title": "Ensinando máquinas a cheirar,",
+    "titleAccent": "de forma aberta",
+    "lead": "A ROInt (Real-time Olfactory Intelligence Network) é um projeto de pesquisa aberto. Pessoas do mundo todo constroem narizes eletrônicos de baixo custo, cada leitura é assinada e pode ser conferida na blockchain Peaq, e os dados e os modelos de IA pertencem a todos.",
+    "whyTitle": "Por que o olfato?",
+    "why": [
+      "O cheiro traz informações sobre o ar que respiramos, a comida que comemos e os lugares onde vivemos, mas as máquinas ainda o percebem mal. Bons narizes eletrônicos são caros, e os dados por trás deles costumam ser fechados.",
+      "A ROInt segue o caminho oposto: sensores que qualquer pessoa pode montar por poucos dólares, um registro público e verificável de cada medição e modelos treinados com dados abertos, com avaliações honestas e publicadas."
+    ],
+    "factsTitle": "Onde estamos hoje",
+    "facts": [
+      {
+        "label": "Fase",
+        "value": "Beta pública"
+      },
+      {
+        "label": "Rede",
+        "value": "Peaq Agung testnet"
+      },
+      {
+        "label": "Hardware",
+        "value": "ESP32 + MQ-135 / MQ-3"
+      },
+      {
+        "label": "Licenças",
+        "value": "Apache-2.0 · CC BY 4.0"
+      }
+    ],
+    "principlesTitle": "No que acreditamos",
+    "principles": [
+      {
+        "title": "Aberto por padrão",
+        "detail": "Código, dados, modelos e provas são públicos. O código é Apache-2.0; a documentação e os conjuntos de dados abertos são CC BY 4.0."
+      },
+      {
+        "title": "Verificável, não baseado em confiança",
+        "detail": "Cada nó assina suas leituras com uma chave criada no próprio chip, e a rede as sela na Peaq, para que qualquer pessoa possa conferir os dados."
+      },
+      {
+        "title": "Honestos sobre o que é real",
+        "detail": "Só chamamos algo de ativo quando funciona com hardware real e dados reais. Sensores MQ são qualitativos, e dizemos isso."
+      },
+      {
+        "title": "Conduzido pela comunidade"
+      }
+    ],
+    "contactTitle": "Fale conosco",
+    "contactLead": "Dúvidas, colaborações de pesquisa, imprensa, parcerias ou só um olá: escreva para nós. Lemos todas as mensagens.",
+    "emailButton": "Envie um e-mail",
+    "copy": "Copiar endereço",
+    "copied": "Copiado",
+    "copyFailed": "Não foi possível copiar",
+    "security": "Encontrou uma vulnerabilidade? Relate em particular, como descrito na nossa política de segurança.",
+    "securityLink": "Política de segurança",
+    "safety": "A ROInt nunca vai pedir dinheiro, frase-semente ou chave privada, nem por e-mail nem por mensagem direta.",
+    "involvedTitle": "Participe",
+    "involved": [
+      {
+        "title": "Adicione um nó",
+        "detail": "Um ESP32 e um sensor de gás colocam um novo ponto no mapa."
+      },
+      {
+        "title": "Leia a documentação",
+        "detail": "Como funcionam a rede, os dados e as provas."
+      },
+      {
+        "title": "Construa com a API",
+        "detail": "Acesso livre e aberto a leituras, provas e módulos de IA."
+      },
+      {
+        "title": "Apoie o projeto"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contato",
+    "title": "Fale com a",
+    "titleAccent": "equipe da ROInt",
+    "lead": "Um só endereço para dúvidas, colaborações de pesquisa, imprensa e parcerias. Lemos todas as mensagens. Para bugs e relatos de segurança, use os caminhos mais rápidos abaixo.",
+    "emailLabel": "Escreva para nós",
+    "emailButton": "Enviar e-mail",
+    "copy": "Copiar endereço",
+    "copied": "Copiado",
+    "copyFailed": "Falha ao copiar",
+    "safety": "A ROInt nunca vai pedir dinheiro, frase de recuperação ou chave privada, nem por e-mail nem por mensagem direta.",
+    "topicsEyebrow": "Escolha um assunto",
+    "topicsTitle": "O caminho mais rápido até a pessoa certa",
+    "topics": [
+      {
+        "title": "Dúvidas gerais",
+        "detail": "Tudo sobre o projeto, a rede ou como participar.",
+        "link": "Enviar mensagem"
+      },
+      {
+        "title": "Colaboração de pesquisa",
+        "detail": "Conjuntos de dados, protocolos, sensores ou estudos conjuntos sobre olfato artificial.",
+        "link": "Propor uma colaboração"
+      },
+      {
+        "title": "Imprensa",
+        "detail": "Entrevistas, matérias e informações sobre a ROInt. Os logos estão no kit da marca.",
+        "link": "Contato para imprensa"
+      },
+      {
+        "title": "Parcerias",
+        "detail": "Escolas, makerspaces, laboratórios e projetos que querem operar nós ou usar os dados.",
+        "link": "Falar sobre parcerias"
+      },
+      {
+        "title": "Bugs e ideias",
+        "detail": "Algo quebrado no site, no app ou em um nó? Conte o que aconteceu e onde.",
+        "link": "Relatar"
+      },
+      {
+        "title": "Relatos de segurança",
+        "detail": "Encontrou uma vulnerabilidade? Relate em privado, nunca em uma issue pública.",
+        "link": "Política de segurança"
+      }
+    ],
+    "helpEyebrow": "Autoatendimento",
+    "helpTitle": "Precisa de ajuda com um nó ou uma carteira?",
+    "helpLead": "A maioria das dúvidas de configuração já tem resposta, passo a passo e com capturas de tela.",
+    "help": [
+      {
+        "title": "Primeiros passos",
+        "detail": "Monte, ligue e grave o firmware do seu primeiro nó."
+      },
+      {
+        "title": "Configurar a MetaMask",
+        "detail": "Crie uma carteira e conecte-a ao app."
+      },
+      {
+        "title": "Adicionar a testnet da Peaq",
+        "detail": "Dados da rede, tokens de teste e tROINT."
+      },
+      {
+        "title": "Documentação para desenvolvedores",
+        "detail": "A API aberta, os conjuntos de dados e os SDKs."
+      }
+    ],
+    "allWays": "Todas as formas de falar conosco"
+  },
+  "faqPage": {
+    "title": "Perguntas frequentes",
+    "lead": "Tudo o que perguntam sobre a ROInt: nós, recompensas, blockchain, dados abertos e o que a ROInt não é.",
+    "more": "Ainda tem uma dúvida?",
+    "moreLead": "Escreva para nós ou pergunte abertamente no GitHub."
+  },
+  "testnet": {
+    "pill": "Beta na testnet · Peaq Agung",
+    "badge": "A ROInt.network roda na testnet Agung da Peaq. Veja o que isso significa."
+  },
+  "testnetPage": {
+    "title": "Testnet | ROInt.network",
+    "description": "A ROInt roda na testnet Peaq Agung: sensores e dados reais, recompensas de teste sem valor e contratos não auditados. Dados da rede, contratos e o caminho até a mainnet.",
+    "eyebrow": "Testnet",
+    "heading": "A ROInt roda na",
+    "headingAccent": "testnet Peaq Agung",
+    "lead": "A rede, os nós e os dados são reais. As recompensas são de teste. Aqui explicamos o que isso significa, os dados da rede e o que precisa acontecer antes da mainnet.",
+    "addNode": "Adicione seu nó →",
+    "addWallet": "Adicione a testnet à sua carteira",
+    "meansEyebrow": "O que isso significa",
+    "meansTitle": "Rede real, recompensas de teste",
+    "means": [
+      {
+        "title": "Hardware real, dados reais",
+        "detail": "Os nós são placas ESP32 reais com sensores de gás reais. As leituras assinadas, as provas e os datasets abertos são dados de pesquisa reais."
+      },
+      {
+        "title": "Recompensas de teste, sem valor",
+        "detail": "tROINT é um token de teste. Não tem valor monetário, não está à venda e não é promessa de nenhum token futuro."
+      },
+      {
+        "title": "Pode mudar ou ser reiniciado",
+        "detail": "Regras de recompensa, contratos e saldos da testnet podem mudar ou ser reiniciados à medida que aprendemos, por exemplo quando os contratos são atualizados."
+      },
+      {
+        "title": "Contratos não auditados",
+        "detail": "Os contratos inteligentes são de código aberto, mas ainda não passaram por auditoria de segurança. Isso acontece antes de qualquer lançamento na mainnet."
+      }
+    ],
+    "networkEyebrow": "Rede",
+    "networkTitle": "Dados da rede e contratos",
+    "walletGuide": "Guia passo a passo da carteira →",
+    "unavailable": "Os dados da rede não estão disponíveis agora. Veja o",
+    "walletGuideShort": "guia da carteira",
+    "fields": {
+      "name": "Nome da rede",
+      "chainId": "ID da chain",
+      "rpc": "URL do RPC",
+      "currency": "Moeda",
+      "explorer": "Explorador de blocos",
+      "testTokens": "Tokens de teste",
+      "faucet": "Pegue {currency} no faucet ↗"
+    },
+    "contracts": {
+      "registry": "A chave do chip e o dono de cada nó",
+      "token": "O token de recompensa de teste",
+      "distributor": "Raízes diárias de recompensa e resgates",
+      "notDeployed": "Não implantado",
+      "source": "Código dos contratos no GitHub ↗"
+    },
+    "roadEyebrow": "Caminho até a mainnet",
+    "roadTitle": "Mainnet quando estiver pronta, não antes",
+    "road": [
+      {
+        "title": "Testnet pública",
+        "detail": "Nós reais, dados assinados, provas na Peaq Agung, recompensas de teste, datasets abertos e API."
+      },
+      {
+        "title": "Crescer e reforçar",
+        "detail": "Mais nós em mais cidades, firmware estável, mais sensores e o aprendizado de funcionar em público."
+      },
+      {
+        "title": "Auditoria de segurança",
+        "detail": "Uma auditoria independente dos contratos, com o relatório publicado."
+      },
+      {
+        "title": "Mainnet da Peaq",
+        "detail": "Só depois da auditoria e quando a rede estiver pronta. Ainda não há data, e não vamos definir uma antes de ter evidências."
+      }
+    ],
+    "status": {
+      "now": "Agora",
+      "next": "Depois",
+      "later": "Mais tarde"
+    },
+    "termsBefore": "Ao usar a ROInt você concorda com os",
+    "terms": "Termos de Uso",
+    "termsAfter": ", que cobrem a testnet e o tROINT."
+  },
+  "useCasesPage": {
+    "title": "Casos de uso | ROInt.network",
+    "description": "Onde uma rede aberta de narizes eletrônicos de baixo custo pode ajudar, país por país: a situação local, o primeiro uso útil, o setor, o quanto está pronto e os nós ativos.",
+    "eyebrow": "Casos de uso",
+    "heading": "Onde um nariz global e aberto pode ajudar",
+    "lead": "{count} países, uma linha cada: a situação local, o primeiro uso mais útil e o quanto está pronto. Escolha um país no mapa ou na tabela.",
+    "partner": "Seja parceiro →",
+    "liveNetwork": "Rede ao vivo",
+    "limitsTitle": "O que a ROInt é, e o que não é",
+    "limits": [
+      {
+        "label": "É",
+        "text": "uma rede de sensores de gás de baixo custo que mostra mudanças, padrões e eventos de cheiro, com cada leitura assinada e verificável."
+      },
+      {
+        "label": "Não é",
+        "text": "um instrumento certificado: não mede concentrações, não tem índice de qualidade do ar e nunca serve de alarme de segurança ou de vazamento de gás."
+      },
+      {
+        "label": "Próximo",
+        "text": "temperatura e umidade, calibração de deriva e mais tipos de sensores, que liberam os usos marcados como “Precisa de sensores novos”."
+      }
+    ],
+    "ctaEyebrow": "Parceiros e financiadores",
+    "ctaTitle": "Leve a ROInt para sua cidade, fazenda, laboratório ou escola",
+    "ctaText": "Parceiros de piloto, colaboradores de pesquisa, instituições de fomento e financiadores de kits de sensores. A ROInt é de código aberto; não há venda de tokens e o tROINT não é um investimento.",
+    "ctaButton": "Fale sobre parcerias →",
+    "ctaSupport": "Apoie o projeto",
+    "ui": {
+      "countries": "Países",
+      "liveNodes": "Nós ativos",
+      "search": "Busque um país ou uso…",
+      "searchLabel": "Buscar países e usos",
+      "allRegions": "Todas as regiões",
+      "allSectors": "Todos os setores",
+      "region": "Região",
+      "sector": "Setor",
+      "countOne": "{count} país",
+      "countMany": "{count} países",
+      "reset": "Limpar filtros",
+      "mapLabel": "Mapa-múndi de {count} países",
+      "situation": "Situação",
+      "helps": "Como a ROInt ajuda",
+      "beFirst": "seja o primeiro",
+      "pilotIn": "Comece um piloto: {country} →",
+      "country": "País",
+      "readiness": "Prontidão",
+      "nodes": "Nós",
+      "empty": "Nenhum país encontrado. Tente usar menos filtros.",
+      "pilotSubject": "Piloto: {country}",
+      "yourCountry": "Seu país"
+    },
+    "readiness": {
+      "today": {
+        "label": "Funciona hoje",
+        "detail": "Com os nós e o software que já estão rodando."
+      },
+      "pilot": {
+        "label": "Pronto para piloto",
+        "detail": "Possível agora com um parceiro local e um protocolo de estudo."
+      },
+      "future": {
+        "label": "Precisa de sensores novos",
+        "detail": "Requer sensores calibrados ou adicionais do roadmap."
+      }
+    },
+    "regions": {
+      "South Asia": "Sul da Ásia",
+      "Southeast Asia": "Sudeste Asiático",
+      "East Asia": "Leste Asiático",
+      "Oceania": "Oceania",
+      "Africa": "África",
+      "Middle East": "Oriente Médio",
+      "Europe": "Europa",
+      "Americas": "Américas"
+    },
+    "sectors": {
+      "City air": "Ar urbano",
+      "Fire and smoke": "Incêndios e fumaça",
+      "Food and farming": "Alimentos e agricultura",
+      "Odour nuisance": "Incômodo por odores",
+      "Indoor air": "Ar interno",
+      "Education": "Educação",
+      "Research and AI": "Pesquisa e IA"
+    },
+    "entries": {
+      "NP": {
+        "situation": "Trânsito no vale de Katmandu, olarias e queimadas a céu aberto; fermentação caseira nas montanhas.",
+        "use": "Um mapa comunitário das mudanças no ar e de eventos de cheiro com nome em Katmandu e Pokhara."
+      },
+      "IN": {
+        "situation": "Smog de inverno nas cidades do norte e estações oficiais muito distantes.",
+        "use": "Redes comunitárias densas que mostram onde e quando o ar muda entre as estações."
+      },
+      "BD": {
+        "situation": "As olarias e o trânsito de Daca, e o armazenamento úmido de alimentos.",
+        "use": "Episódios de fumaça e odor com data e hora em torno das olarias, selados na blockchain."
+      },
+      "PK": {
+        "situation": "A temporada de smog de inverno em Lahore e a queima de restos de colheita.",
+        "use": "Datar queimadas em várias cidades ao mesmo tempo com nós de baixo custo."
+      },
+      "ID": {
+        "situation": "Névoa sazonal causada por incêndios em turfeiras e desmatamento.",
+        "use": "Detecção de episódios de névoa e linhas do tempo a partir de muitas cidades."
+      },
+      "VN": {
+        "situation": "A poluição de inverno em Hanói; a fermentação faz parte da cozinha do dia a dia.",
+        "use": "Aprender as assinaturas de cheiro do molho de peixe, dos mercados e da fermentação."
+      },
+      "TH": {
+        "situation": "A temporada de queimadas em Chiang Mai, de fevereiro a abril.",
+        "use": "Mapas comunitários de eventos de fumaça durante a temporada de queimadas."
+      },
+      "PH": {
+        "situation": "O trânsito pesado da Grande Manila e a queima informal de lixo.",
+        "use": "Mapas de mudanças no ar por bairro, feitos com escolas e barangays."
+      },
+      "KR": {
+        "situation": "Forte preocupação pública com poeira fina e ar interno.",
+        "use": "Pesquisa sobre ar interno e externo com sensores de partículas e de clima."
+      },
+      "JP": {
+        "situation": "Pesquisa de ponta em narizes eletrônicos e atenção à qualidade do ar interno.",
+        "use": "Dados de cheiro abertos e de vários dispositivos para laboratórios de olfato artificial testarem."
+      },
+      "KE": {
+        "situation": "Perdas pós-colheita no armazenamento úmido de grãos e produtos.",
+        "use": "Sinais precoces de deterioração pelo aumento das leituras de álcool e COV nos armazéns."
+      },
+      "NG": {
+        "situation": "A queima de gás no delta do Níger e cidades que crescem rápido.",
+        "use": "Registros comunitários de eventos de odor da queima de gás, verificáveis por qualquer pessoa."
+      },
+      "GH": {
+        "situation": "A queima a céu aberto de lixo eletrônico perto de Acra.",
+        "use": "Evidências de eventos de fumaça com data e hora a partir de nós comunitários."
+      },
+      "ET": {
+        "situation": "O berço do café; torra e processamento em todas as escalas.",
+        "use": "Assinaturas de cheiro do processamento do café para o dataset aberto."
+      },
+      "EG": {
+        "situation": "O trânsito do Cairo e a queima sazonal de palha de arroz no delta.",
+        "use": "Linhas do tempo sazonais da fumaça em todo o delta do Nilo."
+      },
+      "TR": {
+        "situation": "Grandes mercados de alimentos, comércio de especiarias e cidades que crescem rápido.",
+        "use": "Dados de cheiro abertos dos mercados para treinar modelos."
+      },
+      "NL": {
+        "situation": "Incômodo por odores há muito tempo perto de criações intensivas de animais.",
+        "use": "Registros verificáveis de eventos de odor de muitos nós ao redor das fazendas."
+      },
+      "DE": {
+        "situation": "Normas rígidas para o ar interno e uma comunidade maker forte.",
+        "use": "Projetos de escolas e universidades que constroem e estudam nós."
+      },
+      "FR": {
+        "situation": "Uma indústria de perfumes e reclamações de odor de esgoto.",
+        "use": "Pesquisa sobre reconhecimento de cheiros com muitos dispositivos baratos."
+      },
+      "IT": {
+        "situation": "Fermentação de vinho e queijo em pequenos produtores.",
+        "use": "Acompanhar a fermentação com sensores de álcool MQ-3."
+      },
+      "US": {
+        "situation": "Fumaça de incêndios florestais no oeste e comunidades vizinhas a refinarias.",
+        "use": "Linhas do tempo verificáveis de fumaça e odor para moradores e pesquisadores."
+      },
+      "BR": {
+        "situation": "A temporada de incêndios na Amazônia e grandes armazéns agrícolas.",
+        "use": "Mapas de fumaça na temporada de incêndios a partir de nós comunitários."
+      },
+      "CN": {
+        "situation": "Smog de inverno causado pelo aquecimento nas cidades do norte e uma rica cultura de alimentos fermentados.",
+        "use": "Dados abertos de odores de mercados e fermentação para treinar modelos em muitos dispositivos."
+      },
+      "SG": {
+        "situation": "Uma cidade densa, névoa sazonal e forte pesquisa universitária.",
+        "use": "Estudos universitários que comparam lado a lado muitos narizes baratos."
+      },
+      "MY": {
+        "situation": "Névoa sazonal de incêndios em turfa e odor em torno das usinas de óleo de palma.",
+        "use": "Linhas do tempo de episódios de névoa e odor das usinas em muitas cidades."
+      },
+      "LK": {
+        "situation": "Murcha e processamento do chá nas colinas; o trânsito de Colombo.",
+        "use": "Assinaturas de cheiro do processamento do chá, da folha à secagem."
+      },
+      "AU": {
+        "situation": "Fumaça de incêndios florestais e queimadas planejadas de redução de risco.",
+        "use": "Linhas do tempo da chegada da fumaça para cidades perto de áreas de queima."
+      },
+      "GB": {
+        "situation": "Reclamações de odor perto de aterros e estações de esgoto; ciência cidadã ativa.",
+        "use": "Registros de odor feitos por vizinhos perto de aterros e estações, com carimbo de tempo on-chain."
+      },
+      "ES": {
+        "situation": "Lagares de azeite, grandes granjas de suínos e incêndios no verão.",
+        "use": "Registros de episódios de odor e fumaça em torno de granjas e áreas de risco de incêndio."
+      },
+      "PT": {
+        "situation": "Incêndios florestais de verão no centro e no norte.",
+        "use": "Linhas do tempo de episódios de fumaça a partir de nós nas aldeias."
+      },
+      "CA": {
+        "situation": "Fumaça de incêndios florestais que atravessa províncias todo verão.",
+        "use": "Linhas do tempo da chegada da fumaça a partir de nós comunitários longe das estações oficiais."
+      },
+      "MX": {
+        "situation": "O trânsito e os episódios de ozônio da Cidade do México; queimadas agrícolas na primavera.",
+        "use": "Mapas por bairro das mudanças no ar de uma cidade muito grande."
+      },
+      "CO": {
+        "situation": "Café cultivado e processado em pequenas fazendas andinas.",
+        "use": "Assinaturas de cheiro da fermentação e da secagem do café."
+      },
+      "AR": {
+        "situation": "Regiões vinícolas, grandes armazéns de grãos e confinamentos de gado.",
+        "use": "Acompanhar a fermentação do vinho e os grãos armazenados com nós MQ-3 e MQ-135."
+      },
+      "ZA": {
+        "situation": "Usinas a carvão e indústria no Highveld; vinho no Cabo.",
+        "use": "Registros comunitários de fumaça e odor perto de áreas industriais, verificáveis por qualquer pessoa."
+      },
+      "MA": {
+        "situation": "Mercados de especiarias, os curtumes de Fez e o processamento de azeitonas.",
+        "use": "Dados abertos de odores de mercados e curtumes para treinar modelos."
+      },
+      "SA": {
+        "situation": "Clima quente e grandes armazéns de tâmaras.",
+        "use": "Primeiros sinais de deterioração em tâmaras e alimentos armazenados."
+      },
+      "AE": {
+        "situation": "Grande parte do ano passada em prédios fechados e climatizados.",
+        "use": "Registros de mudanças no ar interno de escritórios, casas e escolas."
+      }
+    }
+  },
+  "leaderboardPage": {
+    "title": "Classificação | ROInt.network",
+    "description": "Colaboradores ordenados pelas recompensas de teste ganhas com dados válidos de sensores na testnet Peaq Agung.",
+    "pill": "Recompensas · testnet Peaq Agung",
+    "heading": "Classificação de",
+    "headingAccent": "colaboradores",
+    "lead": "Cada envio válido rende tROINT para a carteira do nó. Os ganhos são publicados na Peaq todo dia e resgatados na blockchain pelo app.",
+    "addNode": "Adicione seu nó →",
+    "howRewards": "Como funcionam as recompensas",
+    "climbEyebrow": "Como subir",
+    "climbTitle": "Só dados bons rendem.",
+    "climbLead": "As recompensas seguem leituras válidas de sensores reais, não poder computacional nem staking. Mantenha o nó ligado, conectado e com o firmware atualizado.",
+    "fullMath": "A conta completa, exemplos e cada transação na blockchain →",
+    "tiersTitle": "Níveis",
+    "tiersLead": "Seu nível depende do total de tROINT que uma carteira já ganhou.",
+    "noRewardTitle": "O que não rende nada",
+    "setupLink": "Configure um nó que rende →",
+    "ctaEyebrow": "Temporada da testnet",
+    "ctaTitle": "Coloque seu nó na classificação",
+    "ctaText": "Basta um ESP32, um sensor de gás e o gravador no navegador. tROINT é um token de teste sem valor monetário.",
+    "ctaWallet": "Configure uma carteira",
+    "rates": {
+      "unavailable": "As taxas atuais não estão disponíveis agora.",
+      "paused": "Os operadores da rede pausaram as recompensas. Os envios continuam registrados.",
+      "perUpload": "Por envio válido",
+      "perUploadNote": "Um nó envia dados a cada 10 segundos por padrão.",
+      "cap": "Limite diário por nó",
+      "capNote": "Reinicia todo dia às 00:00 UTC.",
+      "firmware": "Firmware mínimo",
+      "firmwareNote": "Placas antigas são guardadas, mas não rendem."
+    },
+    "noReward": [
+      {
+        "title": "Aquecendo",
+        "detail": "O aquecedor do sensor precisa dos primeiros minutos após ligar. As leituras são guardadas, sem recompensa."
+      },
+      {
+        "title": "Travado",
+        "detail": "O mesmo valor em muitos envios seguidos parece fio solto ou entrada congelada."
+      },
+      {
+        "title": "No máximo ou sem sinal",
+        "detail": "Uma leitura presa no topo ou no fundo da escala significa que o sensor não está medindo."
+      },
+      {
+        "title": "Firmware desatualizado",
+        "detail": "Placas abaixo do firmware mínimo da rede são guardadas, mas nunca contam."
+      },
+      {
+        "title": "Acima do limite diário",
+        "detail": "Cada nó ganha até um limite por dia UTC, para que um nó rápido não domine."
+      }
+    ],
+    "board": {
+      "contributors": "Colaboradores",
+      "earned": "tROINT ganhos",
+      "uploads": "Envios válidos",
+      "countries": "Países",
+      "live": "Ao vivo · atualiza a cada 15 s",
+      "ranking": "Classificação",
+      "wallets": "Carteiras",
+      "all": "Todas",
+      "real": "Reais",
+      "simulated": "Simuladas",
+      "find": "Encontrar uma carteira",
+      "findPlaceholder": "Encontrar uma carteira (0x…)",
+      "simulatedNote": "Carteiras simuladas só ganham fora da blockchain; o tROINT delas nunca pode ser resgatado.",
+      "unavailable": "Classificação indisponível.",
+      "emptyTitle": "Ainda não há recompensas",
+      "emptyText": "O primeiro envio válido coloca a carteira em 1º lugar.",
+      "rank": "Posição",
+      "wallet": "Carteira",
+      "tier": "Nível",
+      "nodes": "Nós",
+      "you": "Você",
+      "noMatch": "Nenhuma carteira corresponde a “{query}”.",
+      "top3": "Os três primeiros",
+      "podiumMeta": "{uploads} envios válidos · {nodes} nós",
+      "openSpot": "Vaga aberta",
+      "loading": "Carregando…",
+      "claimSpot": "Adicione um nó para ocupá-la →"
+    }
+  },
+  "whitepaperPage": {
+    "title": "Proposta de pesquisa | ROInt.network",
+    "description": "A proposta de pesquisa da ROInt: uma rede de narizes eletrônicos de baixo custo consegue reconhecer cheiros de forma confiável em diferentes dispositivos, lugares e épocas? O que já existe, o que ainda falta provar e como vamos testar.",
+    "pill": "Proposta de pesquisa · versão 0.2",
+    "heading": "Sensores baratos conseguem aprender a",
+    "headingAccent": "sentir cheiros",
+    "headingEnd": "?",
+    "lead": "A ROInt quer saber se uma rede mundial de narizes eletrônicos de baixo custo consegue reconhecer cheiros de forma confiável em diferentes dispositivos, lugares e épocas. Esta página mostra o que já existe, o que ainda falta provar e como planejamos testar.",
+    "readQuestions": "Leia as perguntas de pesquisa →",
+    "seeAi": "Veja o trabalho de IA",
+    "factsLabel": "Situação da pesquisa",
+    "questionTitle": "A pergunta",
+    "question": "Como uma rede distribuída de narizes eletrônicos de baixo custo pode reconhecer cheiros de forma confiável com sensores, dispositivos, ambientes e estações diferentes?",
+    "questionText": "Bons narizes eletrônicos custam milhares e são treinados em um laboratório, com um único dispositivo. Os dados quase nunca são compartilhados. Sensores de gás baratos estão em todo lugar, mas cada um mede um pouco diferente e deriva com o tempo. Se muitos deles, em muitos lugares, registrarem de forma aberta e honesta, as diferenças viram objeto de estudo em vez de algo a esconder.",
+    "questionNote": "Esta é uma proposta de pesquisa, não um relatório de resultados. A rede funciona e coleta dados hoje; ainda não há nenhum modelo de cheiro validado, e vamos dizer isso até que haja.",
+    "statusTitle": "Onde estamos",
+    "builtTitle": "Construído e funcionando",
+    "openTitle": "Ainda falta provar",
+    "planTitle": "O que vamos testar",
+    "planLead": "Cada pergunta tem um teste que pode falhar. Métodos, código e dados são publicados para que outros possam conferir a resposta.",
+    "hardwareTitle": "Caminho do hardware",
+    "hardwareLead": "Começar com peças que qualquer pessoa compra por poucos dólares e só adicionar sensores quando os dados mostrarem que são necessários.",
+    "hardwareGuide": "Guia de hardware →",
+    "readTitle": "Leia os detalhes",
+    "facts": [
+      {
+        "label": "Etapa",
+        "value": "Beta pública, coletando dados"
+      },
+      {
+        "label": "Hardware",
+        "value": "ESP32 + MQ-135 / MQ-3"
+      },
+      {
+        "label": "Blockchain",
+        "value": "Testnet Peaq Agung"
+      },
+      {
+        "label": "Modelo de cheiro",
+        "value": "Ainda não validado"
+      }
+    ],
+    "built": [
+      "Nós ESP32 com sensores MQ-135 e MQ-3, com a fiação conferida em placas reais",
+      "Leituras assinadas pela chave própria de cada chip, verificadas na chegada e marcadas por qualidade",
+      "Cada envio selado em uma raiz de Merkle na Peaq; cada dia publicado como dataset aberto",
+      "Detecção automática de eventos de cheiro e um primeiro modelo treinado com os rótulos dos donos",
+      "Uma API gratuita, para qualquer pessoa baixar os dados e repetir a análise"
+    ],
+    "open": [
+      "Se os sensores MQ baratos dão um sinal repetível de um dispositivo para outro",
+      "Quanto a temperatura, a umidade e o envelhecimento do sensor mudam as leituras",
+      "Se um modelo treinado em um lugar continua funcionando em outro",
+      "Quantos eventos rotulados são necessários até as previsões serem úteis",
+      "Se um registro em blockchain vale o custo em comparação com arquivos assinados"
+    ],
+    "questions": [
+      {
+        "title": "Reconhecimento entre dispositivos",
+        "detail": "Um modelo treinado em alguns nós consegue nomear o mesmo cheiro em nós que nunca viu? Testamos deixando de fora dispositivos inteiros, não leituras aleatórias."
+      },
+      {
+        "title": "Deriva e condições",
+        "detail": "Quanto as leituras mudam com a temperatura, a umidade e a idade do sensor? O BME280 acrescenta as condições para medir e corrigir isso."
+      },
+      {
+        "title": "Qualidade dos dados",
+        "detail": "Quais verificações pegam leituras travadas, saturadas, em aquecimento ou falsas? Cada marcação e sua regra são públicas, então os limites podem ser contestados."
+      },
+      {
+        "title": "Cheiros desconhecidos",
+        "detail": "Quando um padrão não corresponde a nada que o modelo conhece, ele deve dizer isso e pedir um rótulo, não forçar um palpite."
+      },
+      {
+        "title": "Rótulos da comunidade",
+        "detail": "Quão confiáveis são os rótulos dos donos de nós? Sessões guiadas de amostras registram amostras conhecidas com um protocolo fixo para conferir."
+      },
+      {
+        "title": "O registro vale a pena?",
+        "detail": "Comparamos os compromissos na Peaq com manifestos assinados simples em custo, atraso, privacidade e facilidade de auditoria por terceiros."
+      }
+    ],
+    "hardware": [
+      {
+        "label": "Agora:",
+        "text": "ESP32 ou ESP32-S3 com MQ-135 e MQ-3. Esses sensores são qualitativos: mostram mudanças e padrões, não concentrações."
+      },
+      {
+        "label": "Depois:",
+        "text": "um BME280 para temperatura e umidade, e calibração da deriva."
+      },
+      {
+        "label": "Mais tarde:",
+        "text": "BME688 e outros conjuntos de sensores, comparados com a referência MQ nas mesmas amostras."
+      }
+    ],
+    "read": [
+      {
+        "title": "Perguntas de pesquisa",
+        "detail": "A lista completa, com o que contaria como resposta."
+      },
+      {
+        "title": "Protocolos de pesquisa",
+        "detail": "Como as amostras são coletadas para que os resultados possam ser repetidos."
+      },
+      {
+        "title": "IA: dar nome aos cheiros",
+        "detail": "Eventos, características, o modelo e seus limites conhecidos."
+      },
+      {
+        "title": "Procedência dos dados",
+        "detail": "O que as provas na blockchain mostram, e o que não mostram."
+      }
+    ]
+  },
+  "engage": {
+    "feedback": {
+      "button": "Opinião",
+      "title": "Como o ROInt está funcionando para você?",
+      "lead": "Conte o que está confuso, quebrado ou faltando. Lemos todas as mensagens.",
+      "ratingLabel": "Sua experiência",
+      "ratings": {
+        "bad": "Ruim",
+        "ok": "Razoável",
+        "great": "Ótima"
+      },
+      "messageLabel": "O que devemos saber?",
+      "messagePlaceholder": "O que você tentou e o que aconteceu?",
+      "emailLabel": "E-mail, se quiser resposta",
+      "send": "Enviar opinião",
+      "sending": "Enviando…",
+      "thanks": "Obrigado. Sua opinião vai direto para a equipe.",
+      "close": "Fechar",
+      "error": "Não foi possível enviar. Tente de novo ou escreva para hello@roint.network."
+    },
+    "contactForm": {
+      "title": "Envie uma mensagem",
+      "lead": "Escolha um assunto para chegar à pessoa certa. Costumamos responder em dois dias úteis.",
+      "topicLabel": "Assunto",
+      "topics": {
+        "question": "Pergunta geral",
+        "research": "Colaboração de pesquisa",
+        "press": "Imprensa",
+        "partnership": "Parceria",
+        "funding": "Financiamento ou bolsas",
+        "bug": "Erro ou ideia"
+      },
+      "nameLabel": "Nome (opcional)",
+      "emailLabel": "Seu e-mail",
+      "messageLabel": "Mensagem",
+      "send": "Enviar mensagem",
+      "sending": "Enviando…",
+      "thanks": "Obrigado. Vamos responder para {email}.",
+      "error": "Não foi possível enviar. Tente de novo ou escreva para hello@roint.network.",
+      "privacy": "Usamos seu e-mail só para responder.",
+      "privacyLink": "Política de privacidade",
+      "or": "Prefere e-mail?"
+    },
+    "newsletter": {
+      "title": "O relatório mensal da rede",
+      "lead": "Novos nós e países, o que a IA aprendeu e para onde foram as doações. Um e-mail por mês.",
+      "label": "Endereço de e-mail",
+      "placeholder": "voce@exemplo.com",
+      "button": "Inscrever-se",
+      "thanks": "Inscrição feita. O próximo relatório chega no início do mês.",
+      "error": "Confira o e-mail e tente de novo.",
+      "note": "Sem spam. Cancele com um clique."
+    },
+    "community": {
+      "title": "Entre na comunidade",
+      "lead": "Tire dúvidas, mostre seu nó e acompanhe o crescimento da rede.",
+      "discord": "Discord",
+      "discordDetail": "Tire dúvidas, mostre seu nó e conheça outros makers.",
+      "online": "{n} online",
+      "x": "X",
+      "xDetail": "Novidades, marcos da rede e novos conjuntos de dados.",
+      "github": "GitHub",
+      "githubDetail": "Código, issues e o manual.",
+      "soon": "Nosso Discord e X abrem em breve."
+    },
+    "involved": {
+      "eyebrow": "Participe",
+      "title": "Quatro formas de ajudar o nariz aberto a crescer",
+      "cards": [
+        {
+          "title": "Rode um nó",
+          "detail": "Um ESP32 e um sensor de gás colocam um novo lugar no mapa e ganham recompensas de teste.",
+          "link": "Adicionar um nó"
+        },
+        {},
+        {
+          "title": "Construa com a gente",
+          "detail": "Firmware, documentação, traduções e pesquisa estão abertos a todos.",
+          "link": "Guia de contribuição"
+        },
+        {
+          "title": "Diga o que corrigir",
+          "detail": "Dois minutos de opinião definem o que construímos a seguir.",
+          "link": "Dar opinião"
+        }
+      ]
+    },
+    "spotlight": {
+      "close": "Fechar",
+      "later": "Agora não",
+      "proofs": "Confira você mesmo",
+      "kinds": {
+        "milestone": "Marco",
+        "release": "Nova versão",
+        "partner": "Parceria",
+        "award": "Prêmio"
+      }
+    }
+  },
+  "guidePage": {
+    "title": "Como o ROInt funciona: o guia completo",
+    "description": "O guia do ROInt: por que uma rede aberta de cheiros, como um nó se conecta, o que conta como dado válido, como funcionam amostras e recompensas, o que vai para a blockchain Peaq e cada transação explicada.",
+    "eyebrow": "O guia do ROInt",
+    "heading": "Como funciona o",
+    "headingAccent": "nariz aberto",
+    "headingEnd": "",
+    "lead": "Tudo em um só lugar: de um sensor de US$ 10 na sua mesa a uma leitura assinada, uma prova na blockchain Peaq, uma recompensa na sua carteira e um conjunto de dados aberto que qualquer pessoa pode usar. Leia do início ao fim ou vá direto a um capítulo.",
+    "meta": "Cerca de 15 minutos de leitura",
+    "tocLabel": "Capítulos",
+    "chapters": [
+      "Por que o olfato precisa de uma rede aberta",
+      "O ROInt é uma DePIN",
+      "As quatro camadas",
+      "O nó: por que ESP32",
+      "Conecte seu nó",
+      "Reconectar, religar, atualizar",
+      "O que conta como dado válido",
+      "Colete amostras de cheiro",
+      "Ganhe e resgate recompensas",
+      "O que vai para a blockchain",
+      "Cada transação, explicada",
+      "Por que Peaq, e onde ficam os dados",
+      "Confira você mesmo"
+    ],
+    "screenshot": "Captura de tela do app ROInt",
+    "why": {
+      "lead": "Cada cozinha, rua, feira e estação tem um cheiro diferente. As máquinas ainda não sabem distinguir esses cheiros, porque os dados para aprender não existem de forma aberta.",
+      "paragraphs": [
+        "Bons narizes eletrônicos custam milhares de dólares e são treinados em um único laboratório, em um único aparelho. Os dados ficam fechados. Um modelo treinado em uma sala falha na próxima cidade.",
+        "O ROInt inverte isso: milhares de sensores baratos em lugares reais, cada leitura assinada e pública, e modelos abertos que qualquer um pode testar. A meta é o primeiro conjunto de dados de cheiros aberto e mundial."
+      ],
+      "usesTitle": "Onde isso pode ajudar",
+      "uses": [
+        {
+          "title": "Frescor dos alimentos",
+          "detail": "O que estraga solta gases muito antes de dar para ver. Dados abertos podem ensinar sensores baratos a perceber isso em feiras e cozinhas."
+        },
+        {
+          "title": "Reclamações de mau cheiro",
+          "detail": "Aterros, granjas e fábricas causam cheiros que as pessoas denunciam mas não conseguem provar. Um mapa de leituras assinadas dá evidências às comunidades."
+        },
+        {
+          "title": "Fumaça e vazamentos",
+          "detail": "Fumaça, solventes e vapores de combustível mudam o ar de um jeito que um sensor barato consegue sinalizar, como pista inicial, não como alarme."
+        },
+        {
+          "title": "Ciência e escolas",
+          "detail": "Pesquisadores ganham dados reais de muitos países; estudantes montam um nó e aprendem eletrônica, dados e IA."
+        }
+      ],
+      "honest": "Limites honestos: os sensores de hoje mostram que o ar mudou, não exatamente qual substância era. O ROInt é uma rede de pesquisa, não um dispositivo de segurança."
+    },
+    "depin": {
+      "lead": "DePIN significa rede de infraestrutura física descentralizada: hardware real de muitas pessoas, coordenado por uma rede, com uma blockchain que torna o trabalho verificável.",
+      "points": [
+        {
+          "title": "As pessoas são donas do hardware",
+          "detail": "Nenhuma empresa instala os sensores. Os participantes montam e operam nós onde vivem, então a rede cresce em qualquer lugar."
+        },
+        {
+          "title": "A rede confere o trabalho",
+          "detail": "Cada leitura é assinada pelo chip que a gerou e conferida na chegada. Falsificações, repetições e sensores quebrados não contam."
+        },
+        {
+          "title": "A blockchain mantém todos honestos",
+          "detail": "As provas dos dados, a posse dos nós e as recompensas são públicas na Peaq. Ninguém, nem nós, pode alterá-las às escondidas."
+        }
+      ],
+      "note": "Ao contrário de muitas DePINs, o ROInt não tem venda de tokens nem investidores. O tROINT é uma recompensa de teste em uma testnet, sem valor monetário."
+    },
+    "layers": {
+      "lead": "Uma leitura passa por quatro camadas. Cada uma tem uma função, e qualquer pessoa pode conferir cada uma.",
+      "items": [
+        {
+          "title": "Nó ROInt",
+          "detail": "Um ESP32 com sensores de gás lê o ar a cada 10 segundos e assina cada leitura com uma chave que nunca sai do chip."
+        },
+        {
+          "title": "Servidor da rede",
+          "detail": "Confere a assinatura, o tempo e a qualidade de cada leitura, detecta eventos de cheiro e mantém o registro de recompensas."
+        },
+        {
+          "title": "Blockchain Peaq",
+          "detail": "Guarda as provas: uma raiz Merkle dos novos envios a cada 10 minutos, identidades dos nós, conjuntos diários e raízes de recompensa."
+        },
+        {
+          "title": "Dados abertos e IA",
+          "detail": "Conjuntos diários (CSV e Parquet), uma API gratuita e modelos abertos com impressão digital na blockchain."
+        }
+      ],
+      "packet": "leitura assinada"
+    },
+    "node": {
+      "lead": "Um nó ROInt é um pequeno dispositivo sensor: uma placa ESP32 e um ou dois sensores de gás MQ. É um nó de dados, não um nó de blockchain: não armazena nem valida a cadeia.",
+      "whyTitle": "Por que o ESP32",
+      "why": [
+        {
+          "title": "Custa poucos dólares",
+          "detail": "Uma placa custa cerca de US$ 5 e um sensor cerca de US$ 3, então qualquer pessoa, em qualquer lugar, pode participar."
+        },
+        {
+          "title": "Wi-Fi embutido",
+          "detail": "Sem módulos extras: o nó envia os dados direto pelo Wi-Fi da sua casa."
+        },
+        {
+          "title": "Guarda um segredo",
+          "detail": "O gerador aleatório de hardware cria a chave do nó na primeira inicialização, e a chave fica no armazenamento protegido do chip. É ela que torna cada leitura confiável."
+        },
+        {
+          "title": "Instale pelo navegador",
+          "detail": "O Chrome ou o Edge instalam o firmware por USB em cerca de um minuto. Nenhuma ferramenta para instalar."
+        }
+      ],
+      "sensorsTitle": "Os sensores",
+      "sensors": [
+        {
+          "title": "MQ-135",
+          "detail": "Reage a amônia, fumaça e gases do tipo benzeno: cozinha, trânsito, queimadas, produtos de limpeza."
+        },
+        {
+          "title": "MQ-3",
+          "detail": "Reage principalmente a gases do tipo álcool: álcool em gel, perfume, cerveja, destilados, gasolina."
+        }
+      ],
+      "inside": "O que o firmware faz: cria a chave do chip, prova que a placa é real assinando desafios, lê os sensores, assina cada envio, guarda cerca de 12 horas de leituras quando o Wi-Fi cai e abre um ponto de acesso de configuração quando você precisa trocar o Wi-Fi.",
+      "next": "Em breve: um sensor de temperatura e umidade (BME280) e depois o sensor de gás BME688."
+    },
+    "connect": {
+      "lead": "Cerca de 15 minutos, no navegador, com a placa ligada por USB. O app guia cada passo e desenha a fiação para as suas peças exatas.",
+      "steps": [
+        {
+          "title": "Escolha as peças",
+          "detail": "Escolha um ESP32 clássico ou um ESP32-S3, e MQ-135, MQ-3 ou ambos. O app desenha um diagrama para os seus pinos, com os dois resistores que protegem a placa."
+        },
+        {
+          "title": "Faça a fiação",
+          "detail": "Alimente o aquecedor do sensor com uma fonte de 5 V própria, una todos os terras e ligue a saída do sensor à placa pelo divisor de resistores."
+        },
+        {
+          "title": "Grave e teste",
+          "detail": "No Chrome ou Edge, instale o firmware do nó por USB. As leituras ao vivo aparecem na hora e você vê o sensor reagir."
+        },
+        {
+          "title": "Prove o hardware",
+          "detail": "A placa assina um desafio de uso único com a chave do chip. Isso prova que esta placa física é sua."
+        },
+        {
+          "title": "Dê um nome e reivindique",
+          "detail": "Escolha um nome, um avatar e uma localização no nível da cidade e assine com sua carteira. A rede registra o nó na Peaq e paga a taxa por você."
+        },
+        {
+          "title": "No ar",
+          "detail": "Informe seu Wi-Fi. O nó envia a primeira leitura assinada e aparece no mapa ao vivo."
+        }
+      ],
+      "need": "Você precisa de: uma placa ESP32, um módulo MQ-135 ou MQ-3, dois resistores (12 kΩ e 20 kΩ), um cabo USB de dados, Chrome ou Edge e uma carteira como a MetaMask.",
+      "cta": "Adicionar seu nó",
+      "caption": "O fluxo Adicionar nó do app: escolha a placa, os sensores e depois ligue, teste, dê um nome e coloque no ar."
+    },
+    "reconnect": {
+      "lead": "Seu nó mantém o mesmo ID para sempre, porque o ID vem da chave do chip. Quedas de energia, Wi-Fi novo e atualizações nunca o mudam.",
+      "head": [
+        "Situação",
+        "O que fazer",
+        "O que acontece"
+      ],
+      "rows": [
+        [
+          "Roteador ou senha de Wi-Fi novos",
+          "Segure o botão BOOT por 3 segundos. Conecte o celular ao ponto de acesso ROInt-xxxxxx e escolha sua rede. Ou: App → Adicionar nó → Um nó que já tenho → Trocar Wi-Fi.",
+          "O nó se reconecta e envia as leituras guardadas enquanto estava offline."
+        ],
+        [
+          "Um fio do sensor soltou, ou você refez a fiação",
+          "Coloque cada sensor de volta no pino mostrado na página do seu nó (por exemplo MQ-135 no GPIO 34) e confira o terra.",
+          "Uma entrada desconectada aparece como dead e não ganha nada. Volta a contar no próximo envio depois do conserto."
+        ],
+        [
+          "Queda de energia ou reinício",
+          "Nada. O nó liga sozinho quando a energia volta.",
+          "Os primeiros 60 segundos são aquecimento e não ganham. O histórico de funcionamento mostra cada reinício e o motivo."
+        ],
+        [
+          "Firmware novo disponível",
+          "App → Adicionar nó → Um nó que já tenho → Atualizar firmware, por USB.",
+          "ID, chave, sensores e Wi-Fi são mantidos."
+        ],
+        [
+          "Você mudou o nó de lugar",
+          "App → Adicionar nó → Um nó que já tenho → Atualizar localização.",
+          "A nova cidade vai para o mapa; o nó é conferido de novo."
+        ],
+        [
+          "Dar o nó para alguém",
+          "Na página do nó, ofereça-o à carteira da pessoa. Ela aceita com a carteira em até 7 dias.",
+          "A posse muda na blockchain com as duas assinaturas. As recompensas já ganhas continuam suas."
+        ]
+      ]
+    },
+    "valid": {
+      "lead": "Só dados bons e autênticos ganham. Cada envio passa pelas mesmas verificações assim que chega, e o resultado é público na página do nó.",
+      "checksTitle": "Verificado na chegada",
+      "checks": [
+        {
+          "title": "Assinatura",
+          "detail": "Assinado pela chave do chip deste nó, sobre os bytes exatos enviados."
+        },
+        {
+          "title": "Sem repetições",
+          "detail": "Um ID por inicialização e um número de sequência impedem que cópias sejam enviadas duas vezes."
+        },
+        {
+          "title": "Tempo",
+          "detail": "No máximo um envio a cada 4 segundos, e leituras de até 24 horas."
+        },
+        {
+          "title": "Qualidade",
+          "detail": "Cada leitura recebe um indicador. Só conta um envio com todas as leituras ok."
+        }
+      ],
+      "flagsTitle": "Indicadores de qualidade",
+      "head": [
+        "Indicador",
+        "Significado",
+        "Ganha"
+      ],
+      "flags": [
+        [
+          "ok",
+          "Uma leitura normal",
+          "Sim"
+        ],
+        [
+          "warming",
+          "Os primeiros 60 segundos após ligar: o aquecedor do sensor precisa de tempo",
+          "Não"
+        ],
+        [
+          "saturated",
+          "A entrada está no máximo (valor 4.090 ou mais)",
+          "Não"
+        ],
+        [
+          "dead",
+          "Nada conectado ou fio rompido (valor 5 ou menos)",
+          "Não"
+        ],
+        [
+          "flatline",
+          "O mesmo valor em 30 envios seguidos: entrada travada",
+          "Não"
+        ],
+        [
+          "outdated",
+          "Firmware mais antigo que o mínimo da rede",
+          "Não"
+        ]
+      ],
+      "note": "Envios sinalizados continuam guardados e visíveis; só não ganham. Envios depois do teto diário continuam sendo dados válidos: entram no conjunto aberto e nas provas."
+    },
+    "samples": {
+      "lead": "Além de medir o ar o dia todo, você pode gravar amostras com nome, como café, vodca ou fumaça, em sessões guiadas curtas. Elas formam a biblioteca aberta de cheiros que ensina o modelo.",
+      "timelineTitle": "Uma sessão de amostra",
+      "phases": [
+        {
+          "title": "Ar limpo",
+          "time": "60 s",
+          "detail": "Amostra fechada, a pelo menos 1 m."
+        },
+        {
+          "title": "Amostra",
+          "time": "45 s",
+          "detail": "Aberta a cerca de 2 cm abaixo dos sensores."
+        },
+        {
+          "title": "Recuperação",
+          "time": "120 s",
+          "detail": "Retirada; a leitura volta a cair."
+        }
+      ],
+      "how": "Inicie uma sessão no app (Amostras). O nó a recebe no próximo envio, grava cada canal e assina a gravação inteira com sua chave e o código de sessão de uso único. Não precisa de USB.",
+      "calibrate": "Calibre uma vez antes: um branco (um pote vazio enxaguado) e uma referência de etanol (uma tampinha de vodca). O branco pega gravações falsas; a referência torna um nó no Nepal comparável a um no Japão.",
+      "gatesTitle": "Cada gravação passa por três filtros",
+      "gates": [
+        {
+          "title": "Integridade",
+          "detail": "Assinada com o código da sessão, firmware 0.4.1 ou mais novo, aquecido, sem reinício, todos os pontos presentes, nada no máximo."
+        },
+        {
+          "title": "Física",
+          "detail": "Uma linha de base estável, uma resposta real (pelo menos 5× o ruído), subindo com a amostra e caindo depois, e claramente acima do seu branco."
+        },
+        {
+          "title": "Normalização",
+          "detail": "Convertida em resistência do sensor e dividida pelo ar limpo, depois comparada com sua referência de etanol."
+        }
+      ],
+      "events": "Eventos de cheiro: quando uma leitura sobe acima do nível habitual, a rede abre um evento de cheiro. O dono do nó dá um nome (cozinha, fumaça, perfume…) com uma assinatura da carteira, e cada rótulo treina o modelo aberto.",
+      "rewardNote": "Amostras e rótulos não ganham tROINT hoje; são a sua forma de ensinar o modelo. Nós de coleta de amostras também não ganham pelos envios de ambiente, porque gravações de bancada não são dados de ambiente.",
+      "caption": "Amostras no app: calibre uma vez e depois grave amostras com nome."
+    },
+    "rewards": {
+      "lead": "As recompensas pagam por dados constantes e honestos. Ganhar é grátis e instantâneo; resgatar é uma transação quando você quiser.",
+      "stats": [
+        {
+          "value": "0,01",
+          "label": "tROINT por envio válido"
+        },
+        {
+          "value": "50",
+          "label": "tROINT no máximo por nó por dia UTC"
+        },
+        {
+          "value": "5.000",
+          "label": "envios válidos para chegar ao teto, cerca de 14 horas"
+        },
+        {
+          "value": "1 tx",
+          "label": "para resgatar tudo o que está esperando"
+        }
+      ],
+      "flowTitle": "De uma leitura à sua carteira",
+      "flow": [
+        {
+          "title": "Ganhar",
+          "detail": "Cada envio válido soma 0,01 tROINT ao seu total no registro público de recompensas. Fora da blockchain, grátis, na hora."
+        },
+        {
+          "title": "Publicar",
+          "detail": "Uma vez por dia, o total de cada carteira vira uma raiz Merkle no contrato RewardDistributor."
+        },
+        {
+          "title": "Esperar 10 minutos",
+          "detail": "Uma margem de segurança: uma raiz errada pode ser cancelada antes de alguém resgatar."
+        },
+        {
+          "title": "Resgatar",
+          "detail": "App → Recompensas → Resgatar. Uma transação; o contrato confere sua prova e cunha o que você ainda não resgatou."
+        }
+      ],
+      "whoPays": "Quem paga a recompensa? Ninguém paga dinheiro. O tROINT é um token de teste: o contrato RewardDistributor o cunha quando você resgata. Não tem valor monetário e não está à venda.",
+      "cumulative": "As raízes guardam seu total desde que você entrou, então esperar nunca faz perder nada: um resgate pega tudo. Vários nós em uma carteira se somam.",
+      "tiers": "Os níveis crescem com o que você ganha: Sniffer, Scout (10), Tracker (100), Nose (1.000), Master Nose (10.000 tROINT). Nunca diminuem.",
+      "more": "A matemática completa das recompensas, com exemplos",
+      "caption": "Recompensas no app: hoje, o teto diário, os ganhos por nó e o botão Resgatar."
+    },
+    "chain": {
+      "lead": "A blockchain é usada só onde um registro público e permanente traz confiança. As leituras brutas ficam fora da blockchain; as provas delas vão para a blockchain.",
+      "onTitle": "Na Peaq (público, permanente)",
+      "on": [
+        "Uma raiz Merkle de todos os novos envios, a cada 10 minutos",
+        "Cada nó reivindicado: seu ID, a chave pública do chip e a carteira do dono",
+        "Transferências de posse, assinadas pelas duas carteiras",
+        "Um hash do conjunto de dados aberto de cada dia encerrado",
+        "Uma raiz diária do total de recompensas de cada carteira, e cada resgate",
+        "A impressão digital de cada modelo de IA publicado"
+      ],
+      "offTitle": "Fora da blockchain (no servidor da rede)",
+      "off": [
+        "As leituras em si, a cada 10 segundos por nó",
+        "Indicadores de qualidade, eventos de cheiro, rótulos e gravações de amostras",
+        "O registro de recompensas entre raízes diárias",
+        "Nomes, avatares e localizações no nível da cidade dos nós",
+        "Fotos de verificação (privadas, só revisores)",
+        "Conjuntos diários em CSV e Parquet, com cópias no IPFS sendo adicionadas"
+      ],
+      "merkleTitle": "Como uma raiz prova milhares de envios",
+      "merkle": "Cada envio vira um hash. Os hashes são combinados em pares, de novo e de novo, até sobrar uma raiz. Essa raiz vai para a Peaq. Depois, qualquer pessoa pode pegar um envio e uma lista curta de hashes (a prova dele) e reconstruir a raiz. Se um único byte tivesse mudado, a raiz não bateria.",
+      "leaf": "envio",
+      "root": "raiz na Peaq",
+      "caption": "A aba On-chain do explorador: cada lote selado e conjunto diário, com sua transação na Peaq."
+    },
+    "tx": {
+      "lead": "Existem sete tipos de transação. Seis são enviadas e pagas pela rede. Só o resgate é enviado por você.",
+      "head": [
+        "Transação",
+        "Quando",
+        "Enviada e paga por",
+        "Por quê"
+      ],
+      "rows": [
+        [
+          "Selagem de lote",
+          "A cada 10 minutos, se houver novos envios",
+          "Carteira de ancoragem da rede",
+          "Prova que nenhum envio foi alterado ou removido depois de chegar"
+        ],
+        [
+          "Hash do conjunto",
+          "Uma vez por dia UTC encerrado",
+          "Carteira de ancoragem da rede",
+          "Liga o conjunto aberto daquele dia a um hash que qualquer um pode conferir"
+        ],
+        [
+          "Impressão do modelo",
+          "Quando uma nova versão do modelo de IA é publicada",
+          "Carteira de ancoragem da rede",
+          "Mostra qual modelo exato fez uma previsão"
+        ],
+        [
+          "Registrar nó",
+          "Uma vez, quando você reivindica um nó novo",
+          "A rede (paga a taxa por você)",
+          "Coloca a chave do chip e o dono na blockchain; o contrato confere as duas assinaturas"
+        ],
+        [
+          "Transferir nó",
+          "Quando um nó passa para outra carteira",
+          "A rede (paga a taxa por você)",
+          "Registra o novo dono, assinado pelas duas carteiras"
+        ],
+        [
+          "Publicar recompensas",
+          "Uma vez por dia, se algum total mudou",
+          "Carteira de publicação da rede",
+          "Torna cada saldo conferível e resgatável"
+        ],
+        [
+          "Resgatar recompensas",
+          "Quando você clica em Resgatar",
+          "Você (uma taxa mínima em AGUNG)",
+          "Cunha seus tROINT não resgatados no seu endereço"
+        ]
+      ],
+      "dayTitle": "Um dia na blockchain",
+      "day": {
+        "seal": "selagem de lote a cada 10 min",
+        "dataset": "00:00 UTC: hash do conjunto de ontem",
+        "publish": "raiz diária de recompensas",
+        "claim": "seu resgate, quando quiser"
+      },
+      "gas": "As carteiras da rede pagam suas taxas com tokens de teste gratuitos do faucet da Peaq. Para o seu resgate, pegue AGUNG no mesmo faucet: não custa nada.",
+      "free": "Todo o resto, enviar, ganhar, rotular e gravar amostras, acontece fora da blockchain e é grátis."
+    },
+    "peaq": {
+      "lead": "A Peaq é uma blockchain de camada 1 feita para DePIN: redes de máquinas reais e das pessoas que as operam.",
+      "why": [
+        {
+          "title": "Feita para máquinas",
+          "detail": "Pensada para identidade de dispositivos e dados de máquinas, exatamente o que uma rede de sensores precisa."
+        },
+        {
+          "title": "Compatível com EVM",
+          "detail": "Carteiras padrão como a MetaMask e contratos Solidity padrão. Nada exótico para aprender."
+        },
+        {
+          "title": "Taxas baixas",
+          "detail": "Selar um lote a cada 10 minutos continua acessível mesmo com a rede crescendo."
+        }
+      ],
+      "network": "Hoje o ROInt roda na Peaq Agung, a rede de testes (cadeia 9990). Os contratos são abertos e não auditados; a mudança para a rede principal da Peaq vem depois dos testes.",
+      "storageTitle": "Onde ficam os dados",
+      "storage": [
+        {
+          "title": "Servidor da rede",
+          "detail": "Leituras, eventos, rótulos e o registro, em um banco de dados com backup diário."
+        },
+        {
+          "title": "Conjuntos abertos",
+          "detail": "Cada dia encerrado em CSV e Parquet, grátis sob CC BY 4.0, com o hash na Peaq."
+        },
+        {
+          "title": "Peaq",
+          "detail": "Provas, identidades e raízes de recompensa: pequenas, públicas e permanentes."
+        }
+      ]
+    },
+    "verify": {
+      "lead": "Você não precisa confiar em nós. Cada afirmação desta página pode ser conferida com ferramentas públicas.",
+      "items": [
+        {
+          "title": "Abra qualquer envio",
+          "detail": "O explorador mostra a verificação da assinatura, os indicadores de qualidade e o lote e a transação na Peaq que o selaram."
+        },
+        {
+          "title": "Reconstrua uma raiz de recompensas",
+          "detail": "Baixe a lista completa de um dia pela API e reconstrua a árvore Merkle; a raiz precisa bater com a transação."
+        },
+        {
+          "title": "Baixe os dados",
+          "detail": "Conjuntos diários e a API gratuita, com hashes para comparar com a Peaq."
+        },
+        {
+          "title": "Leia o código",
+          "detail": "O firmware do nó e o manual são código aberto no GitHub."
+        }
+      ],
+      "links": [
+        "Abrir o explorador",
+        "Reconstruir uma raiz",
+        "Documentação para desenvolvedores",
+        "Firmware no GitHub"
+      ],
+      "caption": "A página de um envio no explorador: assinatura, indicadores e sua prova."
+    },
+    "cta": {
+      "title": "Pronto para colocar sua cidade no mapa?",
+      "lead": "Um ESP32, um sensor de gás, cerca de 15 minutos.",
+      "primary": "Adicionar seu nó",
+      "secondary": "Ler a documentação"
+    },
+    "start": {
+      "title": "Por onde começar",
+      "items": [
+        {
+          "title": "Novo no ROInt?",
+          "detail": "Comece por por que o olfato precisa de uma rede aberta."
+        },
+        {
+          "title": "Vai montar um nó?",
+          "detail": "Vá para conectar, reconectar e dados válidos."
+        },
+        {
+          "title": "Veio pela blockchain?",
+          "detail": "Veja o que vai para a cadeia e cada transação."
+        }
+      ]
+    },
+    "parts": [
+      "A ideia",
+      "Seu nó",
+      "Dados e recompensas",
+      "Na blockchain"
+    ],
+    "partLabel": "Parte {n}",
+    "chapterCount": "13 capítulos"
+  }
+}

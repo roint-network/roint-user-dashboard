@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 850" role="img" aria-labelledby="title description">
+  <title id="title">Proposed ROInt research data path</title>
+  <desc id="description">A concept diagram showing odor sampling, electronic-nose sensing, ESP32 edge capture, data validation, dataset curation, model evaluation, and human review. All ROInt stages are proposed and are not yet connected as a deployed system.</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfcf8"/>
+      <stop offset="1" stop-color="#eff4ef"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c8a76"/>
+      <stop offset="1" stop-color="#2e6154"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#d7e2d9"/>
+    </pattern>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="11" flood-color="#345748" flood-opacity=".08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#82a393" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .eyebrow { font: 700 13px Arial, sans-serif; letter-spacing: 2px; fill: #658074; }
+      .title { font: 600 28px Arial, sans-serif; letter-spacing: -.6px; fill: #293633; }
+      .subtitle { font: 15px Arial, sans-serif; fill: #78857f; }
+      .card-title { font: 700 16px Arial, sans-serif; fill: #35443e; }
+      .card-body { font: 13px Arial, sans-serif; fill: #74817b; }
+      .step { font: 700 11px Arial, sans-serif; letter-spacing: 1.1px; fill: #71867b; }
+      .badge { font: 700 9px Arial, sans-serif; letter-spacing: 1px; fill: #507361; }
+      .note { font: 13px Arial, sans-serif; fill: #697871; }
+      .icon-line { fill: none; stroke: #4f806d; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="850" rx="24" fill="url(#surface)"/>
+  <rect width="1440" height="850" rx="24" fill="url(#dots)" opacity=".48"/>
+  <text x="54" y="52" class="eyebrow">ROINT · RESEARCH SYSTEM DESIGN</text>
+  <text x="54" y="91" class="title">A measurement becomes useful when its context travels with it.</text>
+  <text x="54" y="119" class="subtitle">Proposed data path · research pipeline not yet deployed</text>
+
+  <g fill="none" stroke="#8da998" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M342 272H382"/>
+    <path d="M692 272H732"/>
+    <path d="M1042 272H1082"/>
+    <path d="M1240 392V465"/>
+    <path d="M1082 570H1042"/>
+    <path d="M732 570H692"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="54" y="166" width="288" height="226" rx="16" fill="#fffefa" stroke="#dce5dd"/>
+    <rect x="382" y="166" width="310" height="226" rx="16" fill="#fffefa" stroke="#dce5dd"/>
+    <rect x="732" y="166" width="310" height="226" rx="16" fill="#fffefa" stroke="#dce5dd"/>
+    <rect x="1082" y="166" width="304" height="226" rx="16" fill="#fffefa" stroke="#dce5dd"/>
+    <rect x="1082" y="464" width="304" height="226" rx="16" fill="#fffefa" stroke="#dce5dd"/>
+    <rect x="732" y="464" width="310" height="226" rx="16" fill="#fffefa" stroke="#dce5dd"/>
+    <rect x="382" y="464" width="310" height="226" rx="16" fill="#fffefa" stroke="#dce5dd"/>
+  </g>
+
+  <g>
+    <circle cx="86" cy="202" r="17" fill="#eaf2ec"/>
+    <path class="icon-line" d="M78 203c5-7 12-7 17 0M81 207c3-4 7-4 10 0M86 211h.1"/>
+    <text x="114" y="207" class="step">01 · DEFINE</text>
+    <text x="76" y="250" class="card-title">Odor sample</text>
+    <text x="76" y="278" class="card-body"><tspan x="76">Known source, label, controls,</tspan><tspan x="76" dy="19">and repeatable procedure.</tspan></text>
+    <rect x="76" y="342" width="112" height="22" rx="11" fill="#edf3ed"/>
+    <text x="89" y="357" class="badge">RESEARCH PLAN</text>
+  </g>
+
+  <g>
+    <circle cx="414" cy="202" r="17" fill="#eaf2ec"/>
+    <path class="icon-line" d="M406 207c0-8 4-12 8-12s8 4 8 12M410 207v5M418 207v5M414 191v3"/>
+    <text x="442" y="207" class="step">02 · SENSE</text>
+    <text x="404" y="250" class="card-title">Sensor chamber &amp; array</text>
+    <text x="404" y="278" class="card-body"><tspan x="404">Capture response patterns plus</tspan><tspan x="404" dy="19">temperature, humidity, and context.</tspan></text>
+    <rect x="404" y="342" width="132" height="22" rx="11" fill="#f5f0e5"/>
+    <text x="417" y="357" class="badge" fill="#896f45">CANDIDATE DESIGN</text>
+  </g>
+
+  <g>
+    <circle cx="764" cy="202" r="17" fill="#eaf2ec"/>
+    <rect x="756" y="194" width="16" height="16" rx="3" class="icon-line"/>
+    <path class="icon-line" d="M760 190v4M768 190v4M760 210v4M768 210v4M752 198h4M752 206h4M772 198h4M772 206h4"/>
+    <text x="792" y="207" class="step">03 · RECORD</text>
+    <text x="754" y="250" class="card-title">ESP32 nose node</text>
+    <text x="754" y="278" class="card-body"><tspan x="754">Timestamp readings and attach</tspan><tspan x="754" dy="19">device, protocol, and run metadata.</tspan></text>
+    <rect x="754" y="342" width="122" height="22" rx="11" fill="#f5f0e5"/>
+    <text x="767" y="357" class="badge" fill="#896f45">NOT BUILT YET</text>
+  </g>
+
+  <g>
+    <circle cx="1114" cy="202" r="17" fill="#eaf2ec"/>
+    <path class="icon-line" d="m1106 202 5 5 11-12M1106 211h16"/>
+    <text x="1142" y="207" class="step">04 · CHECK</text>
+    <text x="1104" y="250" class="card-title">Ingest &amp; validate</text>
+    <text x="1104" y="278" class="card-body"><tspan x="1104">Check schema, timestamps, quality,</tspan><tspan x="1104" dy="19">duplicates, and submission context.</tspan></text>
+    <rect x="1104" y="342" width="122" height="22" rx="11" fill="#f5f0e5"/>
+    <text x="1117" y="357" class="badge" fill="#896f45">PLANNED SERVICE</text>
+  </g>
+
+  <g>
+    <circle cx="1114" cy="500" r="17" fill="#eaf2ec"/>
+    <path class="icon-line" d="M1106 502h16M1108 497h12M1110 492h8M1108 507h12"/>
+    <text x="1142" y="505" class="step">05 · CURATE</text>
+    <text x="1104" y="548" class="card-title">Research dataset</text>
+    <text x="1104" y="576" class="card-body"><tspan x="1104">Keep labeled samples, provenance,</tspan><tspan x="1104" dy="19">and exclusions reviewable.</tspan></text>
+    <rect x="1104" y="640" width="122" height="22" rx="11" fill="#f5f0e5"/>
+    <text x="1117" y="655" class="badge" fill="#896f45">NO LIVE SAMPLES</text>
+  </g>
+
+  <g>
+    <circle cx="764" cy="500" r="17" fill="#eaf2ec"/>
+    <path class="icon-line" d="M756 508v-8l5-5 5 3 6-8M756 512h17"/>
+    <text x="792" y="505" class="step">06 · EVALUATE</text>
+    <text x="754" y="548" class="card-title">Features &amp; models</text>
+    <text x="754" y="576" class="card-body"><tspan x="754">Test baselines and generalization</tspan><tspan x="754" dy="19">across devices and environments.</tspan></text>
+    <rect x="754" y="640" width="122" height="22" rx="11" fill="#f5f0e5"/>
+    <text x="767" y="655" class="badge" fill="#896f45">NO RESULTS YET</text>
+  </g>
+
+  <g>
+    <circle cx="414" cy="500" r="17" fill="#eaf2ec"/>
+    <path class="icon-line" d="M406 506c0-7 3-11 8-11s8 4 8 11M411 497v-3M417 497v-3M410 508h8"/>
+    <text x="442" y="505" class="step">07 · REVIEW</text>
+    <text x="404" y="548" class="card-title">Human interpretation</text>
+    <text x="404" y="576" class="card-body"><tspan x="404">Review uncertain samples; document</tspan><tspan x="404" dy="19">limits before updating a dataset.</tspan></text>
+    <rect x="404" y="640" width="112" height="22" rx="11" fill="#edf3ed"/>
+    <text x="417" y="655" class="badge">RESEARCH PLAN</text>
+  </g>
+
+  <rect x="54" y="742" width="1332" height="58" rx="12" fill="#e7efe8"/>
+  <circle cx="82" cy="771" r="8" fill="url(#accent)"/>
+  <text x="102" y="776" class="note">Public Agung blocks are live today. ROInt devices, sample submissions, and research results are not yet available.</text>
+</svg>

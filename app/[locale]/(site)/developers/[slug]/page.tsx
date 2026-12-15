@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { DocsArticle } from "@/app/components/docs/DocsArticle";
+import { DEV_DOCS, devDocHref } from "@/app/lib/dev-docs";
+import { renderDoc } from "@/app/lib/dev-render";
+
+type Props = PageProps<"/[locale]/developers/[slug]">;
+
+const articles = DEV_DOCS.filter((doc) => doc.section !== "guides");
+
+export function generateStaticParams() {
+  return articles.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const doc = articles.find((item) => item.slug === slug);
+  if (!doc) return {};
+  return {
+    title: `${doc.title} | ROInt developer docs`,
+    description: doc.description,
+    alternates: { canonical: devDocHref(doc) },
+  };
+}
+
+export default function DevDocPage({ params }: Props) {
+  return (
+    <Suspense fallback={<p className="dx-loading" role="status">Loading…</p>}>
+      <Content params={params} />
+    </Suspense>
+  );
+}
+
+async function Content({ params }: Pick<Props, "params">) {
+  const { slug } = await params;
+  const doc = articles.find((item) => item.slug === slug);
+  if (!doc) notFound();
+  const { html, headings } = renderDoc(doc.body);
+  return <DocsArticle href={devDocHref(doc)} title={doc.title} description={doc.description} html={html} headings={headings} markdown={doc.body} source="app/lib/dev-docs.ts" />;
+}

@@ -1,0 +1,2001 @@
+{
+  "meta": {
+    "homeTitle": "ROInt.network | Makine kokusu için açık ağ",
+    "homeDescription": "Bir sensör düğümü kurun, Peaq test ağına katılın ve kokuyu anlayan açık bir yapay zekânın eğitilmesine yardım edin. Açık kaynak, herkese açık beta aşamasında.",
+    "aiTitle": "ROInt Intelligence | Makine kokusu üzerine açık araştırma",
+    "aiDescription": "Ucuz ve birbirinden farklı gaz sensörlerinden oluşan bir ağ, kokuları güvenilir biçimde tanımayı öğrenebilir mi? ROInt'in açık yapay zekâ araştırması: çalışan modüller, açık koku kütüphanesi, dürüst değerlendirme ve Peaq üzerinde kanıtlanmış modeller.",
+    "aboutTitle": "ROInt hakkında | Real-time Olfactory Intelligence Network",
+    "aboutDescription": "ROInt, makinelere koku almayı öğreten açık bir araştırma projesidir: topluluğun yaptığı elektronik burunlar, Peaq üzerinde doğrulanabilen imzalı veriler ve açık yapay zekâ. İletişim: hello@roint.network.",
+    "contactTitle": "İletişim | ROInt.network",
+    "contactDescription": "ROInt ekibine hello@roint.network adresinden yazın: sorular, araştırma iş birlikleri, basın ve ortaklıklar. Hatalar GitHub'a, güvenlik bildirimleri gizli politikamıza.",
+    "faqTitle": "SSS | ROInt.network",
+    "faqDescription": "ROInt.network hakkında yanıtlar: düğümler, ödüller, Peaq blok zinciri, açık veri, gizlilik ve güvenlik."
+  },
+  "nav": {
+    "explorer": "Gezgin",
+    "leaderboard": "Sıralama",
+    "ai": "Zekâ",
+    "docs": "Belgeler",
+    "blog": "Blog",
+    "home": "Ana sayfa",
+    "openApp": "Uygulamayı aç",
+    "addNode": "Düğüm ekle",
+    "launchApp": "Uygulamayı aç",
+    "homeLabel": "ROInt.network ana sayfa",
+    "mainNav": "Ana menü",
+    "mobileNav": "Mobil menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "github": "GitHub'da ROInt",
+    "language": "Dil",
+    "themeSystem": "Tema: sistem",
+    "themeLight": "Tema: açık",
+    "themeDark": "Tema: koyu",
+    "themeChange": "{label}. Değiştirmek için tıklayın.",
+    "useCases": "Kullanım alanları"
+  },
+  "footer": {
+    "about": "Topluluğun kurduğu sensör düğümlerinin, Peaq blokzincirinin ve açık yapay zekâ araştırmasının kokuyu anlamak için bir araya geldiği açık bir ağ. Herkes tarafından, herkes için.",
+    "build": "Kur",
+    "network": "Ağ",
+    "research": "Araştırma",
+    "community": "Topluluk",
+    "joinNetwork": "Ağa katıl",
+    "wiringGuide": "Kablolama rehberi",
+    "hardwareGuide": "Donanım rehberi",
+    "firmware": "Donanım yazılımı",
+    "liveNetwork": "Canlı ağ",
+    "contributorApp": "Katkıcı uygulaması",
+    "contracts": "Sözleşmeler",
+    "apiDocs": "API belgeleri",
+    "sdk": "TypeScript SDK",
+    "blog": "Blog ve haberler",
+    "proposal": "Araştırma önerisi",
+    "aiPlan": "Yapay zekâ / ML planı",
+    "dataSchema": "Veri şeması",
+    "openQuestions": "Açık sorular",
+    "github": "GitHub",
+    "contributing": "Katkıda bulunma",
+    "security": "Güvenlik",
+    "conduct": "Davranış kuralları",
+    "brand": "Marka kiti",
+    "status": "Herkese açık beta · Peaq Agung test ağı · Sözleşmeler denetlenmedi",
+    "licence": "Apache-2.0 lisanslı açık kaynak",
+    "translation": "Yapay zekâ desteğiyle çevrildi ve topluluk tarafından gözden geçiriliyor. Bir hata mı gördünüz? Çeviriye yardım edin.",
+    "support": "Projeyi destekleyin",
+    "aboutUs": "Hakkında",
+    "contact": "İletişim",
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "legal": "Yasal",
+    "faq": "SSS",
+    "useCases": "Kullanım alanları",
+    "getInvolved": "Katılın",
+    "feedback": "Geri bildirim ver",
+    "donate": "Bağış yap",
+    "guide": "Nasıl çalışır: rehber"
+  },
+  "i18n": {
+    "notTranslated": "Bu sayfa henüz {language} diline çevrilmedi, bu yüzden İngilizce gösteriliyor.",
+    "helpTranslate": "Çeviriye yardım edin",
+    "maintenance": "Bakım: yüklemeler duraklatıldı. Düğümler verilerini saklar ve kendiliğinden devam eder."
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "lead": "Bu sayfa yok ya da taşındı.",
+    "home": "Ana sayfaya dön",
+    "docs": "Belgelere göz at"
+  },
+  "home": {
+    "heroTitle": "Makinelere",
+    "heroTitleAccent": "koku almayı öğreten açık ağ",
+    "heroLead": "Topluluğun kurduğu ROInt düğümleri (sensör cihazları), Peaq blokzinciri ve açık yapay zekâ, kokuyu haritalamak ve anlamak için birlikte çalışıyor. Açık kaynak, herkes tarafından, herkes için.",
+    "addNode": "Düğümünüzü ekleyin →",
+    "exploreData": "Canlı verileri keşfedin",
+    "liveEyebrow": "Canlı ağ",
+    "liveTitle": "Dünyanın dört bir yanından koku verisi, canlı",
+    "liveLead": "Her nokta, imzalı ölçümler gönderen bir düğümdür; tam adresinde değil, şehir düzeyinde gösterilir.",
+    "howEyebrow": "Nasıl çalışır",
+    "howTitle": "Masanızdan küresel bir veri setine",
+    "steps": [
+      {
+        "title": "Donanımı seçin",
+        "detail": "MQ-135 ve/veya MQ-3 ile ESP32 ya da ESP32-S3. Parçalarınıza özel bir kablolama şeması alın."
+      },
+      {
+        "title": "Yükleyin ve test edin",
+        "detail": "Düğüm yazılımını USB ile kurun ve sensörünüzün canlı ölçümlerini izleyin."
+      },
+      {
+        "title": "Adlandırın ve sahiplenin",
+        "detail": "Düğümünüze bir ad verin; kart kendi anahtarıyla bir doğrulama mesajını imzalar ve cüzdanınız onu sahiplenir."
+      },
+      {
+        "title": "İmzalı veri gönderin",
+        "detail": "Wi-Fi üzerinden her 10 saniyede bir, düğüm tarafından imzalanır ve varışta kontrol edilir."
+      },
+      {
+        "title": "Kazanın ve yapay zekâyı eğitin",
+        "detail": "Geçerli veriler tROINT kazandırır ve sıralamada yükseltir; etiketli koku olayları açık modeli eğitir."
+      }
+    ],
+    "statusEyebrow": "Beta durumu",
+    "statusTitle": "Bugün ne çalışıyor, sırada ne var",
+    "statusLead": "Bir şeye ancak gerçek donanım ve gerçek verilerle kullanılabildiğinde \"yayında\" diyoruz.",
+    "faqEyebrow": "SSS",
+    "faqTitle": "Sorular ve yanıtlar",
+    "ctaTitle": "Dünyanın açık burnunu birlikte kuralım.",
+    "ctaLead": "Bir ESP32, bir gaz sensörü, yaklaşık 15 dakika. Düğümünüz yükleme yapar yapmaz canlı haritada görünür.",
+    "ctaGithub": "GitHub'da yıldız verin ↗",
+    "blogEyebrow": "Blogdan",
+    "blogTitle": "Haberler, araştırma ve işleyiş",
+    "blogAll": "Tüm yazılar →",
+    "flow": {
+      "label": "Bir ölçümün ROInt içindeki yolculuğu: sensör düğümünden ağın kontrollerine, Peaq blok zincirindeki kanıta, açık veri ve yapay zekâya; ödüller sahibine döner",
+      "node": "ROInt düğümünüz",
+      "nodeDetail": "Bir ESP32 ve bir gaz sensörü havayı her 10 saniyede bir ölçer.",
+      "network": "ROInt ağı",
+      "networkDetail": "Çip imzasını ve ölçümün kalitesini kontrol eder, koku olaylarını yakalar.",
+      "chain": "Peaq blok zinciri",
+      "chainDetail": "Her yüklemeyi 10 dakikada bir Merkle kanıtına mühürler. Sahiplik de burada kayıtlıdır.",
+      "open": "Açık veri ve yapay zekâ",
+      "openDetail": "Günlük veri setleri, ücretsiz bir API ve herkesin doğrulayabileceği açık modeller.",
+      "toNetwork": "imzalı ölçüm",
+      "toChain": "kanıt",
+      "toOpen": "açık veri",
+      "reward": "Geçerli veriler düğüm sahibinin cüzdanına tROINT kazandırır; her gün Peaq'ta yayımlanır."
+    },
+    "faqAll": "Tüm sorular",
+    "why": {
+      "eyebrow": "Neden ROInt",
+      "title": "Koku yereldir. Verisi küresel ve açık olmalı.",
+      "lead": "Her ülkenin, mutfağın, sokağın ve mevsimin kokusu farklıdır. Hiçbir laboratuvar bunu tek başına yakalayamaz; bugünün elektronik burunları ise pahalı ve kapalı.",
+      "problems": [
+        {
+          "title": "Makineler hâlâ koku alamıyor",
+          "detail": "İyi bir elektronik burun binlerce dolara mal olur ve tek bir odada, tek bir cihazla eğitilir."
+        },
+        {
+          "title": "Koku her yerde değişir",
+          "detail": "Yemek, baharat, trafik, yağmur ve sanayi her şehrin havasını farklı kılar; mevsimlerle de değişir."
+        },
+        {
+          "title": "Veriler kapalı",
+          "detail": "Araştırmacıların öğrenebileceği açık, dünya çapında bir koku veri seti yok."
+        }
+      ],
+      "answerTitle": "Binlerce basit burun, tek bir açık veri seti",
+      "answers": [
+        {
+          "title": "Gaz sensörleri",
+          "detail": "MQ-135 ve MQ-3 havadaki gaz ve buharlara tepki verir: her düğümden ucuz ama gerçek bir sinyal."
+        },
+        {
+          "title": "Koku olayları",
+          "detail": "Ani değişiklikler otomatik olarak yakalanır ve orada olan kişiler tarafından adlandırılır."
+        },
+        {
+          "title": "Sıcaklık ve nem",
+          "detail": "Bir BME280, her kokunun bağlı olduğu koşulları ekler; böylece ölçümler yerler arasında karşılaştırılabilir."
+        },
+        {
+          "title": "Her araştırmacıya açık",
+          "detail": "Günlük CSV ve Parquet, ücretsiz API, CC BY 4.0: öğrenin, model eğitin ve yayımlayın."
+        }
+      ],
+      "next": "Sırada",
+      "note": "Düşük maliyetli sensörler niteldir: laboratuvar düzeyinde konsantrasyon ya da hava kalitesi endeksi değil, değişimleri ve örüntüleri gösterir.",
+      "smells": [
+        "Kahve",
+        "Baharat",
+        "Toprağa yağmur",
+        "Trafik",
+        "Pazar",
+        "Çiçekler"
+      ],
+      "dataset": "Tek bir açık veri seti",
+      "researchers": "Her yerden araştırmacılar",
+      "artLabel": "Dünyanın dört bir yanındaki düğümler yerel kokuları yakalar ve hepsi, her araştırmacının kullanabileceği tek bir açık veri setini besler"
+    },
+    "guideLink": "Rehberin tamamını okuyun"
+  },
+  "status": {
+    "live": "Bugün gerçek donanımla, Peaq Agung test ağında çalışıyor.",
+    "inResearch": "Şu anda geliştiriliyor.",
+    "notAvailable": "Sonrası için planlandı.",
+    "labelLive": "Betada yayında",
+    "labelNext": "Sırada",
+    "labelLater": "Daha sonra",
+    "liveItems": [
+      "ESP32 + MQ-135 / MQ-3 ile katılım: oluşturulan kablolama, tarayıcıdan yükleme, donanım doğrulaması",
+      "İmzalı yüklemeler, canlı gezgin, dünya haritası",
+      "Test ödülleri (tROINT), seviyeler ve sıralama",
+      "Koku olayı algılama ve açık adlandırma modeli",
+      "Peaq üzerinde veri kanıtları: her yükleme bir Merkle kökünde, her günün açık veri setinin özeti zincir üzerinde",
+      "Zincir üzerinde düğüm kaydı: her çipin anahtarı ve sahibi, sözleşme tarafından doğrulanır",
+      "Peaq üzerinde zincir üstü tROINT talebi",
+      "Açık günlük veri setleri (CSV + Parquet, özeti zincir üzerinde)",
+      "Ücretsiz anahtarlar ve geliştirici portalıyla ROInt Open API",
+      "Yapay zekâ modülü air-anomaly: şu anki olağandışı hava ve Peaq üzerindeki parmak izi"
+    ],
+    "nextItems": [
+      "Sıcaklık ve nem (BME280) ile kayma kalibrasyonu",
+      "Örnek etiket kanıtı: sahipler arasında kayıtları karşılaştırma (2. aşama)",
+      "Gaz ücretsiz talepler (ağ tarafından iletilir)",
+      "Her açık veri setinin IPFS kopyası"
+    ],
+    "laterItems": [
+      "BME688 ve daha fazla sensör türü",
+      "Kalibre edilmiş, laboratuvarda doğrulanmış koku modelleri",
+      "Cihaz üzerinde (TinyML) koku algılama"
+    ]
+  },
+  "faq": [
+    {
+      "question": "ROInt.network nedir?",
+      "answer": "ROInt (Real-time Olfactory Intelligence Network), düşük maliyetli elektronik burunlardan oluşan dünya çapında bir ağ kuran açık kaynaklı bir projedir. ROInt düğümleri (sensör cihazları) ölçüm toplar, Peaq blokzinciri her düğüme doğrulanabilir bir kimlik verir ve ödülleri kaydeder, açık yapay zekâ araştırması da verileri kokuları tanıyan modellere dönüştürür."
+    },
+    {
+      "question": "ROInt düğümü nedir? Bir blokzincir düğümü mü?",
+      "answer": "ROInt düğümü sizin sensör cihazınızdır: sensörleri olan, özel anahtarı kendi çipinde oluşturulan, ortamı ölçen ve her ölçümü imzalayan bir ESP32. Bir veri düğümüdür, blokzincir düğümü değildir: zinciri saklamaz veya doğrulamaz, madencilik yapmaz ve token gerektirmez. Zinciri Peaq'in kendi doğrulayıcıları çalıştırır; zincirde verilerin kanıtları ile her düğümün kimliği ve sahibi tutulur."
+    },
+    {
+      "question": "\"Herkese açık beta\" şu anda ne anlama geliyor?",
+      "answer": "Bu sitedeki her şey bugün gerçek donanımla çalışıyor: bir ESP32 ve MQ sensörüyle katılın, imzalı ölçümler gönderin, test ödülleri kazanın, açık yapay zekâ için kokulara ad verin ve düğümünüzü canlı gezginde görün. Her şey Peaq Agung test ağında çalışır: veri kanıtları, düğüm kimlikleri ve tROINT talepleri zincir üzerindedir."
+    },
+    {
+      "question": "Ödül kazanır mıyım?",
+      "answer": "Evet, test ödülleri. Her geçerli yükleme cüzdanınıza 0,01 tROINT kazandırır (düğüm başına günde en fazla 50) ve seviyeniz ile sıranız sıralamada görünür. Kazançlarınız günde bir kez Peaq'te yayımlanır ve bunları uygulamanın Rewards sayfasından cüzdanınıza talep edersiniz. Peaq faucet'inden alınan AGUNG ayrı, ücretsiz bir test gazıdır."
+    },
+    {
+      "question": "Kimler katkıda bulunabilir?",
+      "answer": "Her yerden herkes. Donanım kurabilir, kod yazabilir, deney tasarlayabilir, belgeleri iyileştirebilir ya da çeviri yapabilirsiniz. Başlamak için izin gerekmez: her şey açık kaynaktır."
+    },
+    {
+      "question": "IoT, blokzincir ve yapay zekâ neden bir arada?",
+      "answer": "Sensörler (IoT) veriyi üretir. Blokzincir, merkezi bir aracı olmadan veriyi hangi cihazın ürettiğini ve kime ait olduğunu kanıtlar. Yapay zekâ, gözden geçirilmiş veriyi işe yarar modellere dönüştürür. Ham ölçümler zincir dışında kalır; bir blokzincir kaydı bir ölçümün bilimsel olarak doğru olduğunu kanıtlayamaz, bu yüzden gözden geçirme önemlidir."
+    },
+    {
+      "question": "Düğümüm hakkında neler yayımlanır?",
+      "answer": "Düğümünüzün ölçümleri ham sensör değerleri olarak herkese açıktır. Konumu yalnızca ülke ve şehir olarak gösterilir; bu, katıldığınızda IP adresinden belirlenir. Tam adresiniz ve Wi-Fi bilgileriniz asla ROInt'e gönderilmez."
+    },
+    {
+      "question": "Verileri kullanabilir veya üzerine bir şey geliştirebilir miyim?",
+      "answer": "Evet. ROInt Open API; düğümleri, zincir üstü kanıtlarıyla ölçümleri, günlük veri setlerini (CSV ve Parquet, CC BY 4.0), ödülleri ve yapay zekâ modüllerini sunar. Anahtarsız ücretsizdir; cüzdanınızla giriş yaparak oluşturduğunuz ücretsiz bir anahtar limitleri yükseltir. /developers adresinden başlayın."
+    },
+    {
+      "question": "Bu bir güvenlik veya hava kalitesi ölçüm cihazı mı?",
+      "answer": "Hayır. MQ sensörleri niteldir ve kalibre edilmemiştir: değerler ham değerlerdir ve hava sinyali her düğümün kendi temel seviyesine göredir; ppm cinsinden bir derişim, resmî bir hava kalitesi endeksi ya da bir güvenlik değerlendirmesi değildir."
+    }
+  ],
+  "live": {
+    "nodes": "Düğümler",
+    "onlineNow": "Şu an çevrimiçi",
+    "contributors": "Katkıcılar",
+    "countries": "Ülkeler",
+    "validUploads": "Geçerli yüklemeler · 24 sa",
+    "rewarded": "Verilen tROINT",
+    "liveBadge": "Canlı",
+    "real": "{count} gerçek",
+    "share": "{total} içinden %{percent}",
+    "mapTitle": "Dünya genelinde canlı düğümler",
+    "openExplorer": "Gezgini aç →",
+    "activityTitle": "Ağ etkinliği",
+    "noActivity": "Henüz etkinlik yok."
+  },
+  "ai": {
+    "eyebrow": "ROInt Intelligence · açık araştırma",
+    "title": "Ucuz sensörlerden oluşan bir ağa",
+    "titleAccent": "koku almayı öğretmek",
+    "lead": "Dünyanın dört bir yanındaki evlerde ve şehirlerdeki yüzlerce ucuz ve birbirinden farklı gaz sensörü, cihaz, yer ve zaman değişse de kokuları güvenilir biçimde tanımayı öğrenebilir mi? Bunu herkesin gözü önünde araştırıyoruz: her ölçüm, etiket, model ve sonuç açıktır ve her model Peaq üzerinde kanıtlanır.",
+    "contribute": "Veri katkısı yapın →",
+    "useModels": "Modelleri kullanın",
+    "pulseModules": "Yayındaki yapay zekâ modülleri",
+    "pulseOf": "planlanan {total} modülden",
+    "pulseJudged": "Şu an değerlendirilen gerçek düğümler",
+    "pulseLabels": "Etiketli koku olayları",
+    "pulseSessions": "Kabul edilen örnek oturumları",
+    "questionEyebrow": "Araştırma sorusu",
+    "questionTitle": "Makine kokusu neden hâlâ çözülmedi",
+    "questionLead": "Laboratuvar elektronik burunları binlerce dolara mal olur ve tek bir odada, tek bir cihazla eğitilir. ROInt bunun tersinin işe yarayıp yaramayacağını soruyor: çok sayıda ucuz kart, gerçek ortamlar ve hepsinde geçerli kalanı öğrenen bir model.",
+    "questionLink": "Araştırma sorularını okuyun →",
+    "challenges": [
+      {
+        "title": "Ucuz sensörler seçici değildir",
+        "detail": "Bir MQ-135 aynı anda onlarca gaza tepki verir. Tek bir ölçüm kahveyi dumandan ayıramaz: sinyali yalnızca tepkinin zaman içindeki ve sensörler arasındaki şekli taşır."
+      },
+      {
+        "title": "Hiçbir iki kart aynı değildir",
+        "detail": "Her sensörün kendi hassasiyeti vardır; sıcaklık, nem ve yaşla kayar ve farklı bir odada durur. Bir kartın huylarını öğrenen model bir sonrakinde başarısız olur."
+      },
+      {
+        "title": "Etiketler az ve gürültülüdür",
+        "detail": "Açık, çok cihazlı bir koku veri seti yoktur. Her etiket bir insandan gelmek zorundadır ve insanlar her zaman aynı fikirde değildir. Bu yüzden veriler herkesin önünde toplanmalı, kontrol edilmeli ve paylaşılmalıdır."
+      }
+    ],
+    "pipelineEyebrow": "Açık burun nasıl öğrenir",
+    "pipelineTitle": "İmzalı bir ölçümden kanıtlanmış bir modele",
+    "pipelineLead": "Altı adım, hepsi açık. Sayılar ağdan canlı olarak gelir.",
+    "pipeline": [
+      {
+        "step": "Algıla",
+        "title": "İmzalı ölçümler",
+        "detail": "ROInt düğümleri, çipte oluşturulan bir anahtarla her 10 saniyede bir ham MQ ölçümlerini imzalar."
+      },
+      {
+        "step": "Tespit et",
+        "title": "Olaylar ve anomaliler",
+        "detail": "Her kart kendi son 2 saatiyle karşılaştırılır. Kalıcı bir yükseliş, bir koku olayına dönüşür."
+      },
+      {
+        "step": "Etiketle",
+        "title": "İnsanlar kokuları adlandırır",
+        "detail": "Sahipler olayları adlandırır ve bilinen örnekleri, bir boş ölçüm ve bir etanol referansıyla kontrol edilen rehberli oturumlarda kaydeder."
+      },
+      {
+        "step": "Öğren",
+        "title": "Açık modeller",
+        "detail": "Modeller yalnızca etiketli ve kabul edilmiş verilerle eğitilir ve tek bir kartta değil, kartlar arasında değerlendirilir."
+      },
+      {
+        "step": "Kanıtla",
+        "title": "Peaq üzerindeki parmak izleri",
+        "detail": "Her model sürümünün yöntemi ve parametreleri birebir özetlenir ve zincire kaydedilir."
+      },
+      {
+        "step": "Sun",
+        "title": "Ücretsiz ve açık API",
+        "detail": "Her modül, herkese açık bir model kartıyla /v1/models üzerinden çağrılabilir."
+      }
+    ],
+    "statOnline": "Bugün {total} düğümden {online} tanesi çevrimiçi",
+    "statEvents": "{count} koku olayı",
+    "statLabels": "{labels} etiket · {samples} örnek",
+    "statModules": "{count} modül",
+    "statCommitted": "{count} tanesi zincire kaydedildi",
+    "statFree": "Ücretsiz, anahtar gerekmez",
+    "modulesEyebrow": "Yapay zekâ modülleri",
+    "modulesTitle": "Bugün ne çalışıyor, sırada ne var",
+    "apiReference": "API referansı →",
+    "modulesUnavailable": "Modül kaydı şu anda kullanılamıyor. {path} adresinden de sunulur.",
+    "loading": "Yükleniyor…",
+    "statusLive": "Yayında",
+    "statusLearning": "Öğreniyor",
+    "learningNote": "Gerçek düğümlerde sahiplerin etiketlediği {min} olaydan sonra yanıt vermeye başlar (şimdiye kadar {count}).",
+    "limits": "Sınırlar.",
+    "modelCard": "Model kartı ↗",
+    "howToCall": "Nasıl çağrılır",
+    "fingerprint": "Peaq üzerindeki parmak izi ↗",
+    "fingerprintBlock": "Peaq üzerindeki parmak izi · blok {block} ↗",
+    "fingerprintPending": "Parmak izi bekleniyor",
+    "fingerprintLater": "Eğitim verisi sabitlenince parmak izi",
+    "metricRecall": "Duyarlılık",
+    "metricPrecision": "Kesinlik",
+    "metricFalseAlarms": "Yanlış alarm / sensör-gün",
+    "metricBenchmark": "Kıyaslama",
+    "metricEpisodes": "{count} yerleştirilmiş olay",
+    "metricLabels": "Eğitim etiketleri",
+    "metricAccuracy": "Leave-one-out doğruluğu",
+    "metricNotYet": "henüz yok",
+    "roadmapModules": "Yol haritasında",
+    "needs": "Gerekli: {what}",
+    "planned": [
+      {
+        "letter": "B",
+        "name": "Sensör kalibrasyonu",
+        "detail": "Ham MQ artı sıcaklık ve nem → kayması düzeltilmiş ve kartlar arasında karşılaştırılabilir bir sinyal.",
+        "needs": "Donanım yazılımında BME280 desteği",
+        "status": "next"
+      },
+      {
+        "letter": "C",
+        "name": "Koku sınıflandırıcı v2",
+        "detail": "Bir örnek oturumunun tepkisi, düğümün etanol referansıyla normalleştirilerek → koku ve güven.",
+        "needs": "Örnek kütüphanesi kilometre taşı",
+        "status": "planned"
+      },
+      {
+        "letter": "D",
+        "name": "Etiket kanıtı",
+        "detail": "Yeni bir kaydın, aynı koku için diğer sahiplerin kayıtlarıyla karşılaştırılması → doğrulandı, olası ya da doğrulanamaz.",
+        "needs": "Koku başına 5+ düğüm",
+        "status": "planned"
+      },
+      {
+        "letter": "E",
+        "name": "Düğüm güven puanı",
+        "detail": "Bir düğümün geçmişi → verilerini ağırlıklandıran ve bozuk ya da sahte kartları işaretleyen bir güvenilirlik puanı.",
+        "needs": "Düğüm başına aylarca geçmiş",
+        "status": "planned"
+      },
+      {
+        "letter": "F",
+        "name": "Cihaz üzerinde algılama",
+        "detail": "Doğrudan ESP32-S3 üzerinde çalışan küçük bir model (TinyML): çevrimdışı ve gizli.",
+        "needs": "C ve B'nin üretimde olması",
+        "status": "later"
+      }
+    ],
+    "statusNext": "Sırada",
+    "statusPlanned": "Planlandı",
+    "statusLater": "Daha sonra",
+    "nowEyebrow": "Canlı",
+    "nowTitle": "Ağ şu anda neyi algılıyor",
+    "liveUnavailable": "Canlı veriler şu anda kullanılamıyor.",
+    "unusualTitle": "Şu anki olağandışı hava",
+    "unusualNone": "Hiçbir gerçek düğüm değerlendirme için yeterince yeni ölçüm göndermedi (yaklaşık 20 dakika gerekir).",
+    "unusualNormal": "Yeni ölçümü olan {count} gerçek düğümün tümü kendine göre normal görünüyor.",
+    "since": "{time} beri",
+    "now": "şimdi",
+    "eventsTitle": "Son koku olayları",
+    "eventsNone": "Gerçek düğümlerde henüz koku olayı yok.",
+    "eventsUnnamed": "{count} koku olayı algılandı, henüz hiçbiri adlandırılmadı.",
+    "eventsHint": "Sahipler olayları uygulamadaki düğüm sayfalarından adlandırabilir.",
+    "namedByOwner": "sahibi tarafından adlandırıldı",
+    "modelGuess": "model tahmini · %{percent}",
+    "libraryEyebrow": "Açık koku kütüphanesi",
+    "libraryTitle": "İlk dürüst koku modelinin ihtiyaç duyduğu veriler",
+    "libraryLead": "Bir koku modeli, etiketli ve çok cihazlı verisi kadar iyidir. Herhangi bir koku tanıma doğruluğu yayımlamadan önce, yalnızca gerçek donanımla ulaşılması gereken hedefler bunlar.",
+    "libraryUnavailable": "Kütüphane şu anda kullanılamıyor.",
+    "goalNodes": "Etkin gerçek düğümler",
+    "goalNodesDetail": "Son 24 saatte yükleme yapan, en az 5 şehre dağılmış.",
+    "goalLabels": "Sahiplerin etiketlediği koku olayları",
+    "goalLabelsDetail": "Düğüm sahibinin adlandırdığı, cüzdanıyla imzaladığı olaylar.",
+    "goalSessions": "Kabul edilen örnek oturumları",
+    "goalSessionsDetail": "Bütünlük ve fiziksel kontrollerden geçen kayıtlar.",
+    "goalSessionsRejected": "Bütünlük ve fiziksel kontrollerden geçen kayıtlar (şimdiye kadar {count} reddedildi).",
+    "goalSmells": "{count}+ düğümün kaydettiği kokular",
+    "goalSmellsDetail": "Bir modelin hiç görmediği kartlarda test edilmesini sağlayan şey.",
+    "samplesTitle": "Şimdiye kadarki örnekler",
+    "catalogue": "Katalogda {count} koku",
+    "samplesNone": "Gerçek düğümlerden henüz kabul edilmiş örnek yok. İlk kayıtlar herkes için temeli oluşturur: bir boş ölçüm, bir etanol referansı, ardından listedeki herhangi bir koku.",
+    "colSmell": "Koku",
+    "colSessions": "Oturumlar",
+    "colNodes": "Düğümler",
+    "samplesHow": "Örnek oturumları nasıl kontrol edilir →",
+    "roadmapEyebrow": "Araştırma yol haritası",
+    "roadmapTitle": "Her aşamanın bir çıkış testi var",
+    "roadmapLead": "Takvim öyle dediği için değil, kanıtlar hazır olduğunda ilerliyoruz.",
+    "phaseDone": "Tamamlandı",
+    "phaseNow": "Devam ediyor",
+    "phaseLater": "Daha sonra",
+    "phases": [
+      {
+        "phase": "0. aşama",
+        "title": "Kararlı donanım",
+        "status": "now",
+        "items": [
+          {
+            "text": "Her kartta 0.4.1 sürümlü yazılım"
+          },
+          {
+            "text": "7 gün kesintisiz yükleme"
+          },
+          {
+            "text": "Her depoda CI",
+            "done": true
+          }
+        ]
+      },
+      {
+        "phase": "1. aşama",
+        "title": "Veriyi büyütmek",
+        "status": "now",
+        "items": [
+          {
+            "text": "5 şehirde 25 etkin düğüm"
+          },
+          {
+            "text": "500 etiketli olay"
+          },
+          {
+            "text": "300 örnek oturumu"
+          },
+          {
+            "text": "Her biri 5+ düğümden gelen 10 koku"
+          }
+        ]
+      },
+      {
+        "phase": "2. aşama",
+        "title": "Açık veri ve API",
+        "status": "done",
+        "items": [
+          {
+            "text": "OpenAPI belirtimiyle Open API v1",
+            "done": true
+          },
+          {
+            "text": "Ücretsiz anahtarlar ve adil limitler",
+            "done": true
+          },
+          {
+            "text": "Belgeler, rehberler ve canlı referans",
+            "done": true
+          },
+          {
+            "text": "Veri kartlarıyla günlük CSV + Parquet",
+            "done": true
+          },
+          {
+            "text": "Python ve TypeScript SDK'ları",
+            "done": true
+          }
+        ]
+      },
+      {
+        "phase": "3. aşama",
+        "title": "Yapay zekâ modülleri",
+        "status": "now",
+        "items": [
+          {
+            "text": "A · air-anomaly yayında, Peaq üzerinde kanıtlandı",
+            "done": true
+          },
+          {
+            "text": "Model kartları ve zincir üstü kökenle B–D"
+          },
+          {
+            "text": "Herkese açık bir kıyaslama sıralaması"
+          },
+          {
+            "text": "AI Studio: eğit, değerlendir, yayımla"
+          }
+        ]
+      },
+      {
+        "phase": "4. aşama",
+        "title": "Topluluk ve ölçek",
+        "status": "later",
+        "items": [
+          {
+            "text": "Kıyaslamayı geçen etiketler ve modeller için tROINT"
+          },
+          {
+            "text": "Herkesin çalıştırabileceği ROInt Verifier"
+          },
+          {
+            "text": "Topluluğun gönderdiği modeller"
+          },
+          {
+            "text": "Denetim, ardından Peaq ana ağı"
+          }
+        ]
+      }
+    ],
+    "methodEyebrow": "Yöntem",
+    "methodTitle": "Açıkta yapılan bilim",
+    "principles": [
+      {
+        "title": "Kartlar arasında test et, tek kartta değil",
+        "detail": "Modeller, düğümler ve şehirler tümüyle dışarıda bırakılarak puanlanır. Rastgele bir bölme, bir kartın huylarını test setine sızdırır ve sonucu olduğundan iyi gösterir."
+      },
+      {
+        "title": "Sabitlenmiş, açık kıyaslamalar",
+        "detail": "Her model, özeti alınmış aynı veri seti anlık görüntüsü üzerinde sonuç bildirir. Sentetik kıyaslamalar sentetik olarak belirtilir ve üst sınır kabul edilir."
+      },
+      {
+        "title": "Her sürüm için bir model kartı",
+        "detail": "Yöntem, eğitim verisi, metrikler, bilinen hatalar ve amaçlanan ile kapsam dışı kullanımlar modelle birlikte yayımlanır."
+      },
+      {
+        "title": "Söz değil, kanıt",
+        "detail": "Her sürümün parmak izi Peaq üzerindedir; böylece yanıt veren modelin yayımlanan model olduğunu herkes kontrol edebilir."
+      },
+      {
+        "title": "Gerçek ve simüle veri asla karışmaz",
+        "detail": "Açık simülatör araç geliştirmek içindir. Verileri her yerde işaretlidir ve gerçek donanımdaki sonuçlara asla dahil edilmez."
+      },
+      {
+        "title": "Laboratuvar cihazı değildir",
+        "detail": "MQ sensörleri niteldir. Çıktılar her kartın kendi temel seviyesine görelidir; asla bir derişim, hava kalitesi endeksi ya da güvenlik kararı değildir."
+      }
+    ],
+    "questionsEyebrow": "Açık sorular",
+    "questionsTitle": "Bunları yanıtlamamıza yardım edin",
+    "questionsLead": "Her biri birçok karttan veri ve özenli protokoller gerektirir. Tasarımlar, analizler ve karşı kanıtlar memnuniyetle karşılanır.",
+    "protocols": "Araştırma protokolleri",
+    "discuss": "GitHub'da tartışın ↗",
+    "questions": [
+      {
+        "title": "Cihaz çeşitliliği",
+        "detail": "Ortak bir etanol referansıyla kalibrasyon, farklı kartları karşılaştırılabilir kılabilir mi?"
+      },
+      {
+        "title": "Zaman ve ortam",
+        "detail": "Sıcaklık, nem, hava akışı ve sensörün yaşlanması sinyali ne kadar kaydırır ve bir model bunu düzeltebilir mi?"
+      },
+      {
+        "title": "Bilinmeyen kokular",
+        "detail": "Bir model tahmin yürütmek yerine nasıl \"bilmiyorum\" demeli ve yeni bir kokuyu insanlara yönlendirmeli?"
+      },
+      {
+        "title": "Etiket güveni",
+        "detail": "Sahipler aynı fikirde olmadığında, düğümler arası uzlaşma ve fiziksel kontroller bir örneğin gerçekte ne olduğuna nasıl karar verir?"
+      },
+      {
+        "title": "Köken",
+        "detail": "Zincir üstü bir kayıt, imzalı dosyalara göre ne katar ve bunun bedeli nedir?"
+      }
+    ],
+    "joinEyebrow": "Katılın",
+    "joinTitle": "Açık burnu kurmanın dört yolu",
+    "join": [
+      {
+        "title": "Koku olaylarını adlandırın",
+        "detail": "Bir düğümünüz mü var? Bir olay işaretlediğinde ne kokladığınızı söyleyin. Her etiket açık modeli eğitir.",
+        "link": "Uygulamayı aç →"
+      },
+      {
+        "title": "Örnek kaydedin",
+        "detail": "Kahve, votka, sirke… ile beş dakikalık rehberli oturumlar; boş ölçümünüz ve etanol referansınızla kontrol edilir.",
+        "link": "Örnek kaydet →"
+      },
+      {
+        "title": "Model geliştirin",
+        "detail": "Günlük veri setlerini (CC BY 4.0) indirin, kıyaslamayı geçin ve modelinizi kartıyla birlikte önerin.",
+        "link": "Verileri al →"
+      },
+      {
+        "title": "Modülleri kullanın",
+        "detail": "Ücretsiz API ile Python, JavaScript veya curl üzerinden bir düğümde ya da kendi ölçümlerinizde air-anomaly çağırın.",
+        "link": "API belgeleri →"
+      }
+    ],
+    "moduleText": {
+      "air-anomaly": {
+        "name": "Hava anomalisi dedektörü",
+        "task": "Bir düğümün havasının, kendi yakın geçmişine göre şu anda olağandışı olup olmadığını ve ne zamandan beri öyle olduğunu söyler.",
+        "limits": "Değerlendirme yapabilmesi için yaklaşık 20 dakikalık iyi ölçüm gerekir. Değişimi algılar; kokunun ne olduğunu ya da zararlı olup olmadığını değil. Saatler süren yavaş değişimler (hava durumu, kayma) bilinçli olarak temel seviyeye katılır. MQ ölçümleri ham ve kalibre edilmemiştir."
+      },
+      "smell-events": {
+        "name": "Koku olayı adlandırıcı",
+        "task": "Bir koku olayını (düğümün kendi temel seviyesinin üzerinde kalıcı bir yükseliş) bir koku etiketine sınıflandırır.",
+        "limits": "MQ sensörleri niteldir ve sıcaklık ile nemle kayar; etiketler sahiplerin yargısıdır; etiket başına az örnek vardır."
+      }
+    },
+    "visualLabel": "Sensör düğümleri imzalı ölçümleri, parmak izi Peaq'ta kayıtlı açık bir modele gönderir."
+  },
+  "support": {
+    "eyebrow": "Projeyi destekleyin",
+    "title": "Açık burun",
+    "titleAccent": "açık kalsın",
+    "uses": [
+      {
+        "title": "Sunucular ve veri",
+        "detail": "Barındırma, veritabanı ve yedekleri, günlük açık veri setleri."
+      },
+      {
+        "title": "Alan adları ve erişilebilirlik",
+        "detail": "roint.network, izleme ve herkese açık API'nin ücretsiz kalması."
+      },
+      {
+        "title": "Sensör kitleri",
+        "detail": "Yeni katkıcılar ve okullar için ESP32 kartları ve sensörler; ağ, parça alabilenlerin ötesine geçsin diye."
+      },
+      {
+        "title": "Araştırma",
+        "detail": "Referans örnekler, kalibrasyon donanımı ve ilk dürüst koku modeline doğru yapılan çalışma."
+      }
+    ],
+    "other": [
+      {
+        "title": "Bir düğüm çalıştırın",
+        "detail": "Bir ESP32 ve bir gaz sensörü haritaya yeni bir yer ekler.",
+        "link": "Düğüm ekle →"
+      },
+      {
+        "title": "Kokuları adlandırın",
+        "detail": "Açık modeli eğitmek için koku olaylarını etiketleyin ve örnek kaydedin.",
+        "link": "Uygulamayı aç →"
+      },
+      {
+        "title": "Kod veya belgeyle katkı verin",
+        "detail": "Donanım yazılımı, sözleşmeler, uygulamalar, çeviriler: her şey açık.",
+        "link": "Katkı rehberi →"
+      },
+      {
+        "title": "Duyurun",
+        "detail": "Depolara yıldız verin ve projeyi üreticiler ve araştırmacılarla paylaşın.",
+        "link": "GitHub'da yıldız verin ↗"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "ROInt hakkında",
+    "title": "Makinelere koku almayı öğretiyoruz,",
+    "titleAccent": "açık bir şekilde",
+    "lead": "ROInt (Real-time Olfactory Intelligence Network) açık bir araştırma projesidir. Dünyanın dört bir yanındaki insanlar düşük maliyetli elektronik burunlar yapar; her ölçüm imzalanır ve Peaq blokzincirinde doğrulanabilir; veriler ve yapay zekâ modelleri herkese aittir.",
+    "whyTitle": "Neden koku?",
+    "why": [
+      "Koku; soluduğumuz hava, yediğimiz yiyecekler ve yaşadığımız yerler hakkında bilgi taşır, ama makineler bu konuda hâlâ zayıftır. İyi elektronik burunlar pahalıdır ve arkalarındaki veriler genellikle kapalıdır.",
+      "ROInt tam tersini yapar: herkesin birkaç dolara yapabileceği sensörler, her ölçümün herkese açık ve doğrulanabilir kaydı, ve açık verilerle eğitilip dürüstçe değerlendirilen, sonuçları yayımlanan modeller."
+    ],
+    "factsTitle": "Bugün neredeyiz",
+    "facts": [
+      {
+        "label": "Aşama",
+        "value": "Açık beta"
+      },
+      {
+        "label": "Zincir",
+        "value": "Peaq Agung testnet"
+      },
+      {
+        "label": "Donanım",
+        "value": "ESP32 + MQ-135 / MQ-3"
+      },
+      {
+        "label": "Lisanslar",
+        "value": "Apache-2.0 · CC BY 4.0"
+      }
+    ],
+    "principlesTitle": "Neyi savunuyoruz",
+    "principles": [
+      {
+        "title": "Varsayılan olarak açık",
+        "detail": "Kod, veriler, modeller ve kanıtlar herkese açıktır. Kod Apache-2.0; belgeler ve açık veri setleri CC BY 4.0 lisanslıdır."
+      },
+      {
+        "title": "Güvene değil doğrulamaya dayalı",
+        "detail": "Her düğüm ölçümlerini kendi çipinde oluşturulan bir anahtarla imzalar, ağ da bunları Peaq üzerinde mühürler; böylece herkes verileri kendisi kontrol edebilir."
+      },
+      {
+        "title": "Gerçek olan konusunda dürüst",
+        "detail": "Bir şeye ancak gerçek donanım ve gerçek verilerle çalışıyorsa canlı diyoruz. MQ sensörleri niteliksel ölçüm yapar ve bunu açıkça söylüyoruz."
+      },
+      {
+        "title": "Topluluğu tarafından yürütülür"
+      }
+    ],
+    "contactTitle": "Bize ulaşın",
+    "contactLead": "Sorular, araştırma iş birlikleri, basın, ortaklıklar ya da sadece bir merhaba: bize yazın. Her mesajı okuyoruz.",
+    "emailButton": "E-posta gönderin",
+    "copy": "Adresi kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "security": "Bir güvenlik açığı mı buldunuz? Lütfen güvenlik politikamızda anlatıldığı gibi gizli olarak bildirin.",
+    "securityLink": "Güvenlik politikası",
+    "safety": "ROInt sizden asla para, kurtarma ifadesi (seed phrase) veya özel anahtar istemez; ne e-postayla ne de doğrudan mesajla.",
+    "involvedTitle": "Katılın",
+    "involved": [
+      {
+        "title": "Düğüm ekleyin",
+        "detail": "Bir ESP32 ve bir gaz sensörü haritaya yeni bir nokta ekler."
+      },
+      {
+        "title": "Belgeleri okuyun",
+        "detail": "Ağın, verilerin ve kanıtların nasıl çalıştığı."
+      },
+      {
+        "title": "API ile geliştirin",
+        "detail": "Ölçümlere, kanıtlara ve yapay zekâ modüllerine ücretsiz ve açık erişim."
+      },
+      {
+        "title": "Projeyi destekleyin"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "İletişim",
+    "title": "Konuşalım:",
+    "titleAccent": "ROInt ekibi",
+    "lead": "Sorular, araştırma iş birlikleri, basın ve ortaklıklar için tek adres. Her mesajı okuyoruz. Hatalar ve güvenlik bildirimleri için aşağıdaki daha hızlı yolları kullanın.",
+    "emailLabel": "Bize yazın",
+    "emailButton": "E-posta gönder",
+    "copy": "Adresi kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "safety": "ROInt sizden asla para, kurtarma ifadesi veya özel anahtar istemez; ne e-postayla ne de özel mesajla.",
+    "topicsEyebrow": "Bir konu seçin",
+    "topicsTitle": "Doğru kişiye en hızlı yol",
+    "topics": [
+      {
+        "title": "Genel sorular",
+        "detail": "Proje, ağ veya nasıl katılacağınız hakkında her şey.",
+        "link": "Mesaj gönder"
+      },
+      {
+        "title": "Araştırma iş birliği",
+        "detail": "Makine kokusu üzerine veri setleri, protokoller, sensörler veya ortak çalışmalar.",
+        "link": "İş birliği önerin"
+      },
+      {
+        "title": "Basın",
+        "detail": "ROInt hakkında röportajlar, makaleler ve bilgiler. Logolar marka kitinde.",
+        "link": "Basın iletişimi"
+      },
+      {
+        "title": "Ortaklıklar",
+        "detail": "Düğüm çalıştırmak veya verileri kullanmak isteyen okullar, maker alanları, laboratuvarlar ve projeler.",
+        "link": "Ortaklık görüşün"
+      },
+      {
+        "title": "Hatalar ve fikirler",
+        "detail": "Sitede, uygulamada ya da bir düğümde bir şey mi bozuk? Ne olduğunu ve nerede olduğunu anlatın.",
+        "link": "Bildir"
+      },
+      {
+        "title": "Güvenlik bildirimleri",
+        "detail": "Bir güvenlik açığı mı buldunuz? Herkese açık bir issue'da değil, gizlice bildirin.",
+        "link": "Güvenlik politikası"
+      }
+    ],
+    "helpEyebrow": "Kendi kendine",
+    "helpTitle": "Bir düğüm veya cüzdan için yardım mı lazım?",
+    "helpLead": "Kurulum sorularının çoğu, adım adım ve ekran görüntüleriyle zaten yanıtlandı.",
+    "help": [
+      {
+        "title": "Başlarken",
+        "detail": "İlk düğümünüzü kurun, bağlayın ve yazılımını yükleyin."
+      },
+      {
+        "title": "MetaMask kurulumu",
+        "detail": "Bir cüzdan oluşturun ve uygulamaya bağlayın."
+      },
+      {
+        "title": "Peaq test ağını ekleyin",
+        "detail": "Ağ bilgileri, test tokenları ve tROINT."
+      },
+      {
+        "title": "Geliştirici belgeleri",
+        "detail": "Açık API, veri setleri ve SDK'lar."
+      }
+    ],
+    "allWays": "Bize ulaşmanın tüm yolları"
+  },
+  "faqPage": {
+    "title": "Sık sorulan sorular",
+    "lead": "ROInt hakkında sorulan her şey: düğümler, ödüller, blok zinciri, açık veri ve ROInt'in ne olmadığı.",
+    "more": "Hâlâ bir sorunuz mu var?",
+    "moreLead": "Bize yazın ya da GitHub'da açıkça sorun."
+  },
+  "testnet": {
+    "pill": "Test ağı betası · Peaq Agung",
+    "badge": "ROInt.network, Peaq Agung test ağında çalışır. Bunun ne anlama geldiğini öğrenin."
+  },
+  "testnetPage": {
+    "title": "Testnet | ROInt.network",
+    "description": "ROInt, Peaq Agung testnet'inde çalışıyor: gerçek sensörler ve gerçek veriler, değeri olmayan test ödülleri, denetlenmemiş sözleşmeler. Ağ bilgileri, sözleşmeler ve mainnet'e giden yol.",
+    "eyebrow": "Testnet",
+    "heading": "ROInt,",
+    "headingAccent": "Peaq Agung testnet'inde çalışıyor",
+    "lead": "Ağ, düğümler ve veriler gerçek. Ödüller test amaçlı. Bunun ne anlama geldiğini, ağ bilgilerini ve mainnet'ten önce neler olması gerektiğini burada anlatıyoruz.",
+    "addNode": "Düğümünü ekle →",
+    "addWallet": "Testnet'i cüzdanına ekle",
+    "meansEyebrow": "Ne anlama geliyor",
+    "meansTitle": "Gerçek ağ, test ödülleri",
+    "means": [
+      {
+        "title": "Gerçek donanım, gerçek veri",
+        "detail": "Düğümler, gerçek gaz sensörlü gerçek ESP32 kartlarıdır. İmzalı ölçümleri, kanıtları ve açık veri setleri gerçek araştırma verisidir."
+      },
+      {
+        "title": "Test ödülleri, değeri yok",
+        "detail": "tROINT bir test token'ıdır. Parasal değeri yoktur, satılmaz ve gelecekteki bir token'ın vaadi değildir."
+      },
+      {
+        "title": "Değişebilir veya sıfırlanabilir",
+        "detail": "Ödül kuralları, sözleşmeler ve testnet bakiyeleri öğrendikçe değişebilir veya sıfırlanabilir; örneğin sözleşmeler güncellendiğinde."
+      },
+      {
+        "title": "Sözleşmeler denetlenmedi",
+        "detail": "Akıllı sözleşmeler açık kaynaklıdır ama henüz güvenlik denetiminden geçmedi. Denetim, mainnet'e çıkmadan önce yapılacak."
+      }
+    ],
+    "networkEyebrow": "Ağ",
+    "networkTitle": "Ağ bilgileri ve sözleşmeler",
+    "walletGuide": "Adım adım cüzdan rehberi →",
+    "unavailable": "Ağ bilgileri şu anda gösterilemiyor. Şuna bakın:",
+    "walletGuideShort": "cüzdan rehberi",
+    "fields": {
+      "name": "Ağ adı",
+      "chainId": "Zincir ID",
+      "rpc": "RPC URL",
+      "currency": "Para birimi",
+      "explorer": "Blok gezgini",
+      "testTokens": "Test token'ları",
+      "faucet": "Musluktan {currency} al ↗"
+    },
+    "contracts": {
+      "registry": "Her düğümün çip anahtarı ve sahibi",
+      "token": "Test ödül token'ı",
+      "distributor": "Günlük ödül kökleri ve talepler",
+      "notDeployed": "Dağıtılmadı",
+      "source": "GitHub'da sözleşme kodu ↗"
+    },
+    "roadEyebrow": "Mainnet'e giden yol",
+    "roadTitle": "Mainnet hazır olduğunda, daha önce değil",
+    "road": [
+      {
+        "title": "Herkese açık testnet",
+        "detail": "Gerçek düğümler, imzalı veriler, Peaq Agung üzerinde kanıtlar, test ödülleri, açık veri setleri ve API."
+      },
+      {
+        "title": "Büyüme ve sağlamlaştırma",
+        "detail": "Daha çok şehirde daha çok düğüm, kararlı yazılım, daha fazla sensör ve herkese açık çalışmanın dersleri."
+      },
+      {
+        "title": "Güvenlik denetimi",
+        "detail": "Sözleşmelerin bağımsız denetimi ve raporun yayımlanması."
+      },
+      {
+        "title": "Peaq mainnet",
+        "detail": "Yalnızca denetimden sonra ve ağ hazır olduğunda. Henüz bir tarih yok; kanıtlar ortaya çıkmadan da belirlemeyeceğiz."
+      }
+    ],
+    "status": {
+      "now": "Şimdi",
+      "next": "Sonra",
+      "later": "Daha sonra"
+    },
+    "termsBefore": "ROInt'i kullanarak testnet'i ve tROINT'i kapsayan",
+    "terms": "Kullanım Koşulları",
+    "termsAfter": "'nı kabul etmiş olursunuz."
+  },
+  "useCasesPage": {
+    "title": "Kullanım alanları | ROInt.network",
+    "description": "Düşük maliyetli elektronik burunlardan oluşan açık bir ağın yardımcı olabileceği yerler, ülke ülke: yerel durum, ilk faydalı kullanım, sektör, hazırlık düzeyi ve aktif düğümler.",
+    "eyebrow": "Kullanım alanları",
+    "heading": "Küresel ve açık bir burnun yardımcı olabileceği yerler",
+    "lead": "{count} ülke, her biri tek satırda: yerel durum, en faydalı ilk kullanım ve hazırlık düzeyi. Haritadan veya tablodan bir ülke seçin.",
+    "partner": "İş ortağımız olun →",
+    "liveNetwork": "Canlı ağ",
+    "limitsTitle": "ROInt ne, ne değil",
+    "limits": [
+      {
+        "label": "Şudur:",
+        "text": "değişimleri, örüntüleri ve koku olaylarını gösteren, her ölçümü imzalı ve doğrulanabilir olan düşük maliyetli gaz sensörü ağı."
+      },
+      {
+        "label": "Şu değildir:",
+        "text": "sertifikalı bir cihaz: konsantrasyon ya da hava kalitesi endeksi vermez, asla güvenlik veya gaz kaçağı alarmı değildir."
+      },
+      {
+        "label": "Sırada:",
+        "text": "sıcaklık ve nem, sapma kalibrasyonu ve daha fazla sensör türü; bunlar “Yeni sensör gerekli” olarak işaretlenen kullanımları mümkün kılar."
+      }
+    ],
+    "ctaEyebrow": "İş ortakları ve destekçiler",
+    "ctaTitle": "ROInt'i şehrinize, çiftliğinize, laboratuvarınıza veya okulunuza getirin",
+    "ctaText": "Pilot ortakları, araştırma iş birlikçileri, hibe kurumları ve sensör kitleri için destekçiler arıyoruz. ROInt açık kaynaklıdır; token satışı yoktur ve tROINT bir yatırım değildir.",
+    "ctaButton": "İş birliğini konuşalım →",
+    "ctaSupport": "Projeyi destekle",
+    "ui": {
+      "countries": "Ülkeler",
+      "liveNodes": "Aktif düğümler",
+      "search": "Ülke veya kullanım ara…",
+      "searchLabel": "Ülke ve kullanım ara",
+      "allRegions": "Tüm bölgeler",
+      "allSectors": "Tüm sektörler",
+      "region": "Bölge",
+      "sector": "Sektör",
+      "countOne": "{count} ülke",
+      "countMany": "{count} ülke",
+      "reset": "Filtreleri temizle",
+      "mapLabel": "{count} ülkenin dünya haritası",
+      "situation": "Durum",
+      "helps": "ROInt nasıl yardımcı olur",
+      "beFirst": "ilk sen ol",
+      "pilotIn": "Pilot başlat: {country} →",
+      "country": "Ülke",
+      "readiness": "Hazırlık",
+      "nodes": "Düğümler",
+      "empty": "Eşleşen ülke yok. Daha az filtre deneyin.",
+      "pilotSubject": "Pilot: {country}",
+      "yourCountry": "Ülkeniz"
+    },
+    "readiness": {
+      "today": {
+        "label": "Bugün çalışıyor",
+        "detail": "Şu anda çalışan düğümler ve yazılımla."
+      },
+      "pilot": {
+        "label": "Pilota hazır",
+        "detail": "Yerel bir ortak ve bir çalışma protokolüyle şimdi mümkün."
+      },
+      "future": {
+        "label": "Yeni sensör gerekli",
+        "detail": "Yol haritasındaki kalibre edilmiş veya ek sensörler gerekiyor."
+      }
+    },
+    "regions": {
+      "South Asia": "Güney Asya",
+      "Southeast Asia": "Güneydoğu Asya",
+      "East Asia": "Doğu Asya",
+      "Oceania": "Okyanusya",
+      "Africa": "Afrika",
+      "Middle East": "Orta Doğu",
+      "Europe": "Avrupa",
+      "Americas": "Amerika"
+    },
+    "sectors": {
+      "City air": "Şehir havası",
+      "Fire and smoke": "Yangın ve duman",
+      "Food and farming": "Gıda ve tarım",
+      "Odour nuisance": "Koku rahatsızlığı",
+      "Indoor air": "İç mekân havası",
+      "Education": "Eğitim",
+      "Research and AI": "Araştırma ve yapay zekâ"
+    },
+    "entries": {
+      "NP": {
+        "situation": "Katmandu vadisinde trafik, tuğla fırınları ve açık yakma; dağlarda evde fermantasyon.",
+        "use": "Katmandu ve Pokhara genelinde hava değişimlerinin ve adlandırılmış koku olaylarının topluluk haritası."
+      },
+      "IN": {
+        "situation": "Kuzey şehirlerinde kış dumanı ve birbirinden uzak resmî ölçüm istasyonları.",
+        "use": "İstasyonlar arasında havanın nerede ve ne zaman değiştiğini gösteren yoğun topluluk ağları."
+      },
+      "BD": {
+        "situation": "Dakka'nın tuğla fırınları ve trafiği, nemli gıda depolama.",
+        "use": "Fırın kuşakları çevresinde zaman damgalı duman ve koku olayları, zincire mühürlenmiş."
+      },
+      "PK": {
+        "situation": "Lahor'un kış dumanı mevsimi ve hasat artığı yakma.",
+        "use": "Düşük maliyetli düğümlerle birçok kasabada yakma olaylarının zamanını aynı anda belirleme."
+      },
+      "ID": {
+        "situation": "Turba ve arazi açma yangınlarından kaynaklanan mevsimsel pus.",
+        "use": "Birçok kasabada pus olaylarını tespit etme ve zaman çizelgesi çıkarma."
+      },
+      "VN": {
+        "situation": "Hanoi'nin kış kirliliği; fermantasyon günlük mutfak kültürünün parçası.",
+        "use": "Balık sosu, pazarlar ve fermantasyonun koku imzalarını öğrenme."
+      },
+      "TH": {
+        "situation": "Chiang Mai'nin yakma mevsimi, şubattan nisana.",
+        "use": "Yakma mevsiminde topluluk duman olayı haritaları."
+      },
+      "PH": {
+        "situation": "Metro Manila'nın yoğun trafiği ve kayıt dışı çöp yakma.",
+        "use": "Okullar ve barangay'larla birlikte oluşturulan mahalle hava değişimi haritaları."
+      },
+      "KR": {
+        "situation": "İnce toz ve iç mekân havası konusunda güçlü kamuoyu kaygısı.",
+        "use": "Partikül ve iklim sensörleriyle iç ve dış mekân hava araştırması."
+      },
+      "JP": {
+        "situation": "Öncü elektronik burun araştırmaları ve iç mekân hava kalitesine ilgi.",
+        "use": "Makine koku alma laboratuvarlarının test edebileceği açık, çok cihazlı koku verisi."
+      },
+      "KE": {
+        "situation": "Nemli tahıl ve ürün depolarında hasat sonrası kayıplar.",
+        "use": "Depolardaki alkol ve VOC değerlerinin yükselmesinden bozulmanın erken işaretleri."
+      },
+      "NG": {
+        "situation": "Nijer Deltası'nda gaz yakma ve hızla büyüyen şehirler.",
+        "use": "Herkesin doğrulayabileceği, gaz yakmaya bağlı koku olaylarının topluluk kayıtları."
+      },
+      "GH": {
+        "situation": "Akra yakınında elektronik atıkların açıkta yakılması.",
+        "use": "Topluluk düğümlerinden zaman damgalı duman olayı kanıtları."
+      },
+      "ET": {
+        "situation": "Kahvenin doğduğu yer; her ölçekte kavurma ve işleme.",
+        "use": "Açık veri seti için kahve işlemenin koku imzaları."
+      },
+      "EG": {
+        "situation": "Kahire'nin trafiği ve Delta'da mevsimsel pirinç sapı yakma.",
+        "use": "Nil Deltası boyunca mevsimsel duman zaman çizelgeleri."
+      },
+      "TR": {
+        "situation": "Büyük gıda pazarları, baharat ticareti ve hızla büyüyen şehirler.",
+        "use": "Model eğitimi için pazarlardan açık koku verisi."
+      },
+      "NL": {
+        "situation": "Yoğun hayvancılık çiftliklerinin çevresinde uzun süredir devam eden koku rahatsızlığı.",
+        "use": "Çiftliklerin çevresindeki birçok düğümden doğrulanabilir koku olayı kayıtları."
+      },
+      "DE": {
+        "situation": "Sıkı iç mekân hava kuralları ve güçlü bir maker topluluğu.",
+        "use": "Düğüm üreten ve inceleyen okul ve üniversite projeleri."
+      },
+      "FR": {
+        "situation": "Parfüm sektörü ve atık su kokusu şikâyetleri.",
+        "use": "Çok sayıda ucuz cihazla koku tanıma araştırması."
+      },
+      "IT": {
+        "situation": "Küçük üreticilerde şarap ve peynir fermantasyonu.",
+        "use": "MQ-3 alkol sensörleriyle fermantasyonu izleme."
+      },
+      "US": {
+        "situation": "Batıda orman yangını dumanı ve rafineri yakınındaki topluluklar.",
+        "use": "Sakinler ve araştırmacılar için doğrulanabilir duman ve koku zaman çizelgeleri."
+      },
+      "BR": {
+        "situation": "Amazon yangın mevsimi ve büyük tarımsal depolar.",
+        "use": "Topluluk düğümlerinden yangın mevsimi duman haritaları."
+      },
+      "CN": {
+        "situation": "Kuzey kentlerinde ısınmadan kaynaklanan kış dumanı ve zengin bir fermente gıda kültürü.",
+        "use": "Pazarlardan ve fermantasyondan açık koku verisi, birçok cihazda model eğitimi için."
+      },
+      "SG": {
+        "situation": "Mevsimsel pus yaşayan yoğun bir şehir ve güçlü üniversite araştırmaları.",
+        "use": "Birçok ucuz burnu yan yana karşılaştıran üniversite çalışmaları."
+      },
+      "MY": {
+        "situation": "Turba yangınlarından mevsimsel pus ve palmiye yağı fabrikaları çevresinde koku.",
+        "use": "Birçok kasabadan pus ve fabrika kokusu olaylarının zaman çizelgeleri."
+      },
+      "LK": {
+        "situation": "Tepelerde çay soldurma ve işleme; Kolombo trafiği.",
+        "use": "Yapraktan kurutmaya, çay işlemenin koku imzaları."
+      },
+      "AU": {
+        "situation": "Orman yangını dumanı ve planlı risk azaltma yakmaları.",
+        "use": "Yakma alanlarına yakın kasabalar için duman varış zaman çizelgeleri."
+      },
+      "GB": {
+        "situation": "Çöp depolama alanları ve atık su tesisleri yakınında koku şikâyetleri; etkin vatandaş bilimi.",
+        "use": "Depolama ve arıtma tesisleri yakınında komşuların tuttuğu, zincirde zaman damgalı koku kayıtları."
+      },
+      "ES": {
+        "situation": "Zeytinyağı fabrikaları, büyük domuz çiftlikleri ve yaz yangınları.",
+        "use": "Çiftlikler ve yangın riski olan bölgeler çevresinde koku ve duman olayı kayıtları."
+      },
+      "PT": {
+        "situation": "Orta ve kuzey bölgelerde yaz orman yangınları.",
+        "use": "Köylerdeki düğümlerden duman olayı zaman çizelgeleri."
+      },
+      "CA": {
+        "situation": "Her yaz eyaletler arasında sürüklenen orman yangını dumanı.",
+        "use": "Resmî istasyonlardan uzak topluluk düğümlerinden duman varış zaman çizelgeleri."
+      },
+      "MX": {
+        "situation": "Mexico City'nin trafiği ve ozon olayları; ilkbaharda tarımsal yakma.",
+        "use": "Çok büyük bir şehirde mahalle mahalle hava değişimi haritaları."
+      },
+      "CO": {
+        "situation": "Küçük And Dağları çiftliklerinde yetiştirilip işlenen kahve.",
+        "use": "Kahve fermantasyonu ve kurutmasının koku imzaları."
+      },
+      "AR": {
+        "situation": "Şarap bölgeleri, büyük tahıl depoları ve besi çiftlikleri.",
+        "use": "MQ-3 ve MQ-135 düğümleriyle şarap fermantasyonunu ve depolanan tahılı izlemek."
+      },
+      "ZA": {
+        "situation": "Highveld'de kömür santralleri ve sanayi; Cape'te şarap.",
+        "use": "Sanayi bölgeleri yakınında, herkesin doğrulayabileceği topluluk duman ve koku kayıtları."
+      },
+      "MA": {
+        "situation": "Baharat pazarları, Fes'in tabakhaneleri ve zeytin işleme.",
+        "use": "Pazarlardan ve tabakhanelerden model eğitimi için açık koku verisi."
+      },
+      "SA": {
+        "situation": "Sıcak iklim ve büyük hurma depoları.",
+        "use": "Depolanan hurma ve gıdalarda bozulmanın ilk işaretleri."
+      },
+      "AE": {
+        "situation": "Yılın çoğu kapalı, klimalı binalarda geçiyor.",
+        "use": "Ofis, ev ve okullar için iç hava değişim kayıtları."
+      }
+    }
+  },
+  "leaderboardPage": {
+    "title": "Sıralama | ROInt.network",
+    "description": "Peaq Agung testnet'inde geçerli sensör verisiyle kazanılan test ödüllerine göre sıralanmış katkıcılar.",
+    "pill": "Ödüller · Peaq Agung testnet",
+    "heading": "Katkıcı",
+    "headingAccent": "sıralaması",
+    "lead": "Her geçerli yükleme, düğümün cüzdanına tROINT kazandırır. Kazançlar her gün Peaq'te yayımlanır ve uygulamadan zincir üzerinde talep edilir.",
+    "addNode": "Düğümünü ekle →",
+    "howRewards": "Ödüller nasıl çalışır",
+    "climbEyebrow": "Nasıl yükselinir",
+    "climbTitle": "Sadece iyi veri kazandırır.",
+    "climbLead": "Ödüller hash gücünü veya stake'i değil, gerçek sensörlerin geçerli ölçümlerini izler. Düğümünü açık, bağlı ve güncel yazılımla tut.",
+    "fullMath": "Ödül hesabının tamamı, örnekler ve tüm zincir üstü işlemler →",
+    "tiersTitle": "Seviyeler",
+    "tiersLead": "Seviyen, cüzdanın toplamda kazandığı tROINT'e göre belirlenir.",
+    "noRewardTitle": "Neler ödül kazandırmaz",
+    "setupLink": "Ödül kazanan bir düğüm kur →",
+    "ctaEyebrow": "Testnet sezonu",
+    "ctaTitle": "Düğümünü sıralamaya taşı",
+    "ctaText": "Bir ESP32, bir gaz sensörü ve tarayıcıdaki yükleyici yeterli. tROINT parasal değeri olmayan bir test token'ıdır.",
+    "ctaWallet": "Cüzdan kur",
+    "rates": {
+      "unavailable": "Güncel ödül oranları şu anda gösterilemiyor.",
+      "paused": "Ağ yöneticileri ödülleri durdurdu. Yüklemeler kaydedilmeye devam ediyor.",
+      "perUpload": "Geçerli yükleme başına",
+      "perUploadNote": "Bir düğüm varsayılan olarak 10 saniyede bir yükleme yapar.",
+      "cap": "Düğüm başına günlük sınır",
+      "capNote": "Her gün 00:00 UTC'de sıfırlanır.",
+      "firmware": "En düşük yazılım sürümü",
+      "firmwareNote": "Eski kartların verisi saklanır ama ödül kazanmaz."
+    },
+    "noReward": [
+      {
+        "title": "Isınıyor",
+        "detail": "Sensörün ısıtıcısı açıldıktan sonra ilk birkaç dakikaya ihtiyaç duyar. Ölçümler saklanır, ödüllendirilmez."
+      },
+      {
+        "title": "Takılı",
+        "detail": "Art arda birçok yüklemede aynı değer, gevşek kablo veya donmuş giriş gibi görünür."
+      },
+      {
+        "title": "Tavan veya sinyal yok",
+        "detail": "Ölçeğin en üstüne veya en altına yapışmış bir değer, sensörün ölçüm yapmadığı anlamına gelir."
+      },
+      {
+        "title": "Eski yazılım",
+        "detail": "Ağın en düşük yazılım sürümünün altındaki kartların verisi saklanır ama hiç sayılmaz."
+      },
+      {
+        "title": "Günlük sınırın üstü",
+        "detail": "Her düğüm UTC gününde bir sınıra kadar kazanır; böylece tek bir hızlı düğüm her şeyi alamaz."
+      }
+    ],
+    "board": {
+      "contributors": "Katkıcılar",
+      "earned": "Kazanılan tROINT",
+      "uploads": "Geçerli yüklemeler",
+      "countries": "Ülkeler",
+      "live": "Canlı · 15 saniyede bir güncellenir",
+      "ranking": "Sıralama",
+      "wallets": "Cüzdanlar",
+      "all": "Tümü",
+      "real": "Gerçek",
+      "simulated": "Simüle",
+      "find": "Cüzdan bul",
+      "findPlaceholder": "Cüzdan bul (0x…)",
+      "simulatedNote": "Simüle cüzdanlar yalnızca zincir dışında kazanır; tROINT'leri asla talep edilemez.",
+      "unavailable": "Sıralama şu anda kullanılamıyor.",
+      "emptyTitle": "Henüz ödül yok",
+      "emptyText": "İlk geçerli yükleme, cüzdanını 1. sıraya taşır.",
+      "rank": "Sıra",
+      "wallet": "Cüzdan",
+      "tier": "Seviye",
+      "nodes": "Düğümler",
+      "you": "Sen",
+      "noMatch": "“{query}” ile eşleşen cüzdan yok.",
+      "top3": "İlk üç",
+      "podiumMeta": "{uploads} geçerli yükleme · {nodes} düğüm",
+      "openSpot": "Boş yer",
+      "loading": "Yükleniyor…",
+      "claimSpot": "Bu yeri almak için düğüm ekle →"
+    }
+  },
+  "whitepaperPage": {
+    "title": "Araştırma önerisi | ROInt.network",
+    "description": "ROInt araştırma önerisi: düşük maliyetli elektronik burunlardan oluşan bir ağ, cihazlar, yerler ve zaman değişse de kokuları güvenilir biçimde tanıyabilir mi? Neler kuruldu, neler henüz kanıtlanmadı ve bunu nasıl test edeceğiz.",
+    "pill": "Araştırma önerisi · sürüm 0.2",
+    "heading": "Ucuz sensörler",
+    "headingAccent": "koku almayı",
+    "headingEnd": " öğrenebilir mi?",
+    "lead": "ROInt, dünya çapında düşük maliyetli elektronik burunlardan oluşan bir ağın cihazlar, yerler ve zaman değişse de kokuları güvenilir biçimde tanıyıp tanıyamayacağını soruyor. Bu sayfa neyin kurulduğunu, neyin henüz kanıtlanmadığını ve bunu nasıl test etmeyi planladığımızı anlatıyor.",
+    "readQuestions": "Araştırma sorularını oku →",
+    "seeAi": "Yapay zekâ çalışmalarına bak",
+    "factsLabel": "Araştırma ne durumda",
+    "questionTitle": "Soru",
+    "question": "Düşük maliyetli elektronik burunlardan oluşan dağıtık bir ağ, farklı sensörler, cihazlar, ortamlar ve mevsimler boyunca kokuları nasıl güvenilir biçimde tanıyabilir?",
+    "questionText": "İyi elektronik burunlar binlerce dolar tutar ve tek bir laboratuvarda, tek bir cihazla eğitilir. Verileri nadiren paylaşılır. Ucuz gaz sensörleri her yerdedir ama her biri biraz farklı ölçer ve zamanla sapar. Birçok yerde birçoğu açıkça ve dürüstçe kayıt tutarsa, bu farklar saklanacak bir şey değil, incelenecek bir konu olur.",
+    "questionNote": "Bu bir araştırma önerisidir, sonuç raporu değil. Ağ bugün çalışıyor ve veri topluyor; henüz doğrulanmış bir koku modeli yok ve olana kadar bunu açıkça söyleyeceğiz.",
+    "statusTitle": "Durum",
+    "builtTitle": "Kuruldu ve çalışıyor",
+    "openTitle": "Henüz kanıtlanacak",
+    "planTitle": "Neyi test edeceğiz",
+    "planLead": "Her sorunun başarısız olabilecek bir testi var. Yöntemler, kod ve veriler yayımlanır; böylece başkaları sonucu kontrol edebilir.",
+    "hardwareTitle": "Donanım yolu",
+    "hardwareLead": "Herkesin birkaç dolara alabileceği parçalarla başla, sensörleri yalnızca veri gerekli olduğunu gösterdiğinde ekle.",
+    "hardwareGuide": "Donanım rehberi →",
+    "readTitle": "Ayrıntıları oku",
+    "facts": [
+      {
+        "label": "Aşama",
+        "value": "Herkese açık beta, veri toplanıyor"
+      },
+      {
+        "label": "Donanım",
+        "value": "ESP32 + MQ-135 / MQ-3"
+      },
+      {
+        "label": "Zincir",
+        "value": "Peaq Agung testnet"
+      },
+      {
+        "label": "Koku modeli",
+        "value": "Henüz doğrulanmadı"
+      }
+    ],
+    "built": [
+      "MQ-135 ve MQ-3 sensörlü ESP32 düğümleri; kablolama gerçek kartlarda kontrol edildi",
+      "Her çipin kendi anahtarıyla imzalanan, gelişte doğrulanan ve kalitesine göre işaretlenen ölçümler",
+      "Her yükleme Peaq'te bir Merkle köküne mühürlenir; her gün açık veri seti olarak yayımlanır",
+      "Otomatik koku olayı tespiti ve sahiplerin etiketleriyle eğitilmiş ilk model",
+      "Herkesin veriyi indirip analizi tekrarlayabileceği ücretsiz bir API"
+    ],
+    "open": [
+      "Ucuz MQ sensörlerinin cihazdan cihaza tekrarlanabilir bir sinyal verip vermediği",
+      "Sıcaklık, nem ve sensör yaşlanmasının ölçümleri ne kadar etkilediği",
+      "Bir yerde eğitilen modelin başka bir yerde de çalışıp çalışmadığı",
+      "Tahminlerin işe yaraması için kaç etiketli olay gerektiği",
+      "Blokzincir kaydının, yalnızca imzalı dosyalara göre maliyetine değip değmediği"
+    ],
+    "questions": [
+      {
+        "title": "Cihazlar arası tanıma",
+        "detail": "Bazı düğümlerle eğitilen bir model, hiç görmediği düğümlerde aynı kokuyu tanıyabilir mi? Rastgele ölçümleri değil, cihazları bütün olarak dışarıda bırakarak test ediyoruz."
+      },
+      {
+        "title": "Sapma ve koşullar",
+        "detail": "Ölçümler sıcaklık, nem ve sensör yaşıyla ne kadar değişiyor? BME280 koşulları ekler; böylece bu ölçülüp düzeltilebilir."
+      },
+      {
+        "title": "Veri kalitesi",
+        "detail": "Hangi kontroller takılı, doymuş, ısınan veya sahte ölçümleri yakalar? Her işaret ve kuralı herkese açıktır; eşiklere itiraz edilebilir."
+      },
+      {
+        "title": "Bilinmeyen kokular",
+        "detail": "Bir örüntü modelin bildiği hiçbir şeye uymuyorsa, zorla tahmin etmek yerine bunu söylemeli ve etiket istemelidir."
+      },
+      {
+        "title": "Topluluk etiketleri",
+        "detail": "Düğüm sahiplerinin etiketleri ne kadar güvenilir? Rehberli örnek oturumları, bilinen örnekleri sabit bir protokolle kaydederek bunu kontrol eder."
+      },
+      {
+        "title": "Defter buna değer mi?",
+        "detail": "Peaq taahhütlerini basit imzalı manifestolarla maliyet, gecikme, gizlilik ve başkalarının denetleme kolaylığı açısından karşılaştırıyoruz."
+      }
+    ],
+    "hardware": [
+      {
+        "label": "Şimdi:",
+        "text": "MQ-135 ve MQ-3 ile ESP32 veya ESP32-S3. Bu sensörler niteldir: konsantrasyonları değil, değişimleri ve örüntüleri gösterir."
+      },
+      {
+        "label": "Sonra:",
+        "text": "sıcaklık ve nem için BME280 ve sapma kalibrasyonu."
+      },
+      {
+        "label": "Daha sonra:",
+        "text": "BME688 ve diğer sensör dizileri, aynı örnekler üzerinde MQ referansıyla karşılaştırılarak."
+      }
+    ],
+    "read": [
+      {
+        "title": "Araştırma soruları",
+        "detail": "Tam liste ve neyin cevap sayılacağı."
+      },
+      {
+        "title": "Araştırma protokolleri",
+        "detail": "Sonuçların tekrarlanabilmesi için örneklerin nasıl toplandığı."
+      },
+      {
+        "title": "Yapay zekâ: kokulara ad vermek",
+        "detail": "Olaylar, özellikler, model ve bilinen sınırları."
+      },
+      {
+        "title": "Veri kökeni",
+        "detail": "Zincir üstü kanıtların neyi gösterdiği ve neyi göstermediği."
+      }
+    ]
+  },
+  "engage": {
+    "feedback": {
+      "button": "Geri bildirim",
+      "title": "ROInt sizin için nasıl çalışıyor?",
+      "lead": "Kafa karıştıran, bozuk ya da eksik olanı bize söyleyin. Her mesajı okuyoruz.",
+      "ratingLabel": "Deneyiminiz",
+      "ratings": {
+        "bad": "Kötü",
+        "ok": "İdare eder",
+        "great": "Harika"
+      },
+      "messageLabel": "Neyi bilmemiz gerekiyor?",
+      "messagePlaceholder": "Ne denediniz ve ne oldu?",
+      "emailLabel": "Yanıt isterseniz e-posta",
+      "send": "Gönder",
+      "sending": "Gönderiliyor…",
+      "thanks": "Teşekkürler. Geri bildiriminiz doğrudan ekibe ulaşır.",
+      "close": "Kapat",
+      "error": "Gönderilemedi. Tekrar deneyin ya da hello@roint.network adresine yazın."
+    },
+    "contactForm": {
+      "title": "Bize mesaj gönderin",
+      "lead": "Doğru kişiye ulaşması için bir konu seçin. Genellikle iki iş günü içinde yanıtlarız.",
+      "topicLabel": "Konu",
+      "topics": {
+        "question": "Genel soru",
+        "research": "Araştırma iş birliği",
+        "press": "Basın",
+        "partnership": "Ortaklık",
+        "funding": "Fon veya hibe",
+        "bug": "Hata veya fikir"
+      },
+      "nameLabel": "Ad (isteğe bağlı)",
+      "emailLabel": "E-postanız",
+      "messageLabel": "Mesaj",
+      "send": "Mesajı gönder",
+      "sending": "Gönderiliyor…",
+      "thanks": "Teşekkürler. {email} adresine yanıt vereceğiz.",
+      "error": "Gönderilemedi. Tekrar deneyin ya da hello@roint.network adresine yazın.",
+      "privacy": "E-postanızı yalnızca size yanıt vermek için kullanırız.",
+      "privacyLink": "Gizlilik politikası",
+      "or": "E-posta mı tercih edersiniz?"
+    },
+    "newsletter": {
+      "title": "Aylık ağ raporu",
+      "lead": "Yeni düğümler ve ülkeler, yapay zekânın öğrendikleri ve bağışların nereye gittiği. Ayda bir e-posta.",
+      "label": "E-posta adresi",
+      "placeholder": "siz@ornek.com",
+      "button": "Abone ol",
+      "thanks": "Abone oldunuz. Bir sonraki rapor ay başında gelir.",
+      "error": "E-posta adresini kontrol edip tekrar deneyin.",
+      "note": "Spam yok. Tek tıkla abonelikten çıkın."
+    },
+    "community": {
+      "title": "Topluluğa katılın",
+      "lead": "Soru sorun, düğümünüzü gösterin ve ağın büyümesini takip edin.",
+      "discord": "Discord",
+      "discordDetail": "Soru sorun, düğümünüzü gösterin, diğer yapımcılarla tanışın.",
+      "online": "{n} çevrimiçi",
+      "x": "X",
+      "xDetail": "Haberler, ağ kilometre taşları ve yeni veri setleri.",
+      "github": "GitHub",
+      "githubDetail": "Kod, sorun kayıtları ve el kitabı.",
+      "soon": "Discord ve X hesabımız yakında açılıyor."
+    },
+    "involved": {
+      "eyebrow": "Katılın",
+      "title": "Açık burnun büyümesine yardım etmenin dört yolu",
+      "cards": [
+        {
+          "title": "Bir düğüm çalıştırın",
+          "detail": "Bir ESP32 ve bir gaz sensörü haritaya yeni bir yer ekler ve test ödülü kazanır.",
+          "link": "Düğüm ekle"
+        },
+        {},
+        {
+          "title": "Bizimle geliştirin",
+          "detail": "Yazılım, dokümantasyon, çeviri ve araştırma herkese açık.",
+          "link": "Katkı rehberi"
+        },
+        {
+          "title": "Neyi düzeltelim, söyleyin",
+          "detail": "İki dakikalık geri bildirim, sırada ne yapacağımızı belirler.",
+          "link": "Geri bildirim ver"
+        }
+      ]
+    },
+    "spotlight": {
+      "close": "Kapat",
+      "later": "Şimdi değil",
+      "proofs": "Kendiniz doğrulayın",
+      "kinds": {
+        "milestone": "Kilometre taşı",
+        "release": "Yeni sürüm",
+        "partner": "İş birliği",
+        "award": "Ödül"
+      }
+    }
+  },
+  "guidePage": {
+    "title": "ROInt nasıl çalışır: eksiksiz rehber",
+    "description": "ROInt rehberi: neden açık bir koku ağı, bir düğüm nasıl bağlanır, hangi veri geçerlidir, numuneler ve ödüller nasıl işler, Peaq blokzincirine ne yazılır ve her işlem açıklamasıyla.",
+    "eyebrow": "ROInt rehberi",
+    "heading": "",
+    "headingAccent": "Açık burun",
+    "headingEnd": " nasıl çalışır",
+    "lead": "Her şey tek yerde: masanızdaki 10 dolarlık bir sensörden imzalı bir ölçüme, Peaq blokzincirinde bir kanıta, cüzdanınızda bir ödüle ve herkesin kullanabileceği açık bir veri setine kadar. Baştan sona okuyun ya da bir bölüme atlayın.",
+    "meta": "Yaklaşık 15 dakikalık okuma",
+    "tocLabel": "Bölümler",
+    "chapters": [
+      "Koku neden açık bir ağa ihtiyaç duyar",
+      "ROInt bir DePIN'dir",
+      "Dört katman",
+      "Düğüm: neden ESP32",
+      "Düğümünüzü bağlayın",
+      "Yeniden bağlama, kablolama, güncelleme",
+      "Geçerli veri nedir",
+      "Koku numunesi toplayın",
+      "Ödül kazanın ve talep edin",
+      "Blokzincire ne yazılır",
+      "Her işlem, açıklamasıyla",
+      "Neden Peaq, veriler nerede durur",
+      "Kendiniz kontrol edin"
+    ],
+    "screenshot": "ROInt uygulamasından ekran görüntüsü",
+    "why": {
+      "lead": "Her mutfak, sokak, pazar ve mevsim farklı kokar. Makineler bu kokuları hâlâ ayırt edemiyor, çünkü öğrenmek için gereken veri açıkta yok.",
+      "paragraphs": [
+        "İyi elektronik burunlar binlerce dolara mal olur ve tek bir laboratuvarda, tek bir cihazla eğitilir. Verileri kapalı kalır. Bir odada eğitilen model bir sonraki şehirde başarısız olur.",
+        "ROInt bunu tersine çevirir: gerçek yerlerde binlerce ucuz sensör, imzalı ve herkese açık her ölçüm ve herkesin test edebileceği açık modeller. Hedef, dünyanın ilk açık ve küresel koku veri seti."
+      ],
+      "usesTitle": "Nerede işe yarayabilir",
+      "uses": [
+        {
+          "title": "Gıda tazeliği",
+          "detail": "Bozulan yiyecek, gözle görülmeden çok önce gaz salar. Açık veri, ucuz sensörlere bunu pazarlarda ve mutfaklarda fark etmeyi öğretebilir."
+        },
+        {
+          "title": "Koku şikâyetleri",
+          "detail": "Çöplükler, çiftlikler ve fabrikalar insanların şikâyet ettiği ama kanıtlayamadığı kokulara yol açar. İmzalı ölçümlerden oluşan bir harita topluluklara kanıt sunar."
+        },
+        {
+          "title": "Duman ve sızıntılar",
+          "detail": "Duman, çözücüler ve yakıt buharları havayı ucuz bir sensörün fark edebileceği şekilde değiştirir; alarm olarak değil, erken bir ipucu olarak."
+        },
+        {
+          "title": "Bilim ve okullar",
+          "detail": "Araştırmacılar birçok ülkeden gerçek veri alır; öğrenciler bir düğüm kurup elektronik, veri ve yapay zekâ öğrenir."
+        }
+      ],
+      "honest": "Dürüst sınırlar: bugünkü sensörler havanın değiştiğini gösterir, tam olarak hangi madde olduğunu değil. ROInt bir araştırma ağıdır, güvenlik cihazı değildir."
+    },
+    "depin": {
+      "lead": "DePIN, Merkeziyetsiz Fiziksel Altyapı Ağı demektir: birçok kişiye ait gerçek donanım, bir ağ tarafından koordine edilir ve bir blokzincir yapılan işi doğrulanabilir kılar.",
+      "points": [
+        {
+          "title": "Donanım insanlara ait",
+          "detail": "Sensörleri hiçbir şirket kurmaz. Katılımcılar yaşadıkları yerde düğüm kurar ve çalıştırır; böylece ağ her yerde büyür."
+        },
+        {
+          "title": "Ağ işi kontrol eder",
+          "detail": "Her ölçüm, onu üreten çip tarafından imzalanır ve geldiğinde kontrol edilir. Sahteler, tekrarlar ve bozuk sensörler sayılmaz."
+        },
+        {
+          "title": "Zincir herkesi dürüst tutar",
+          "detail": "Verinin kanıtları, düğüm sahipliği ve ödüller Peaq'te herkese açıktır. Biz dahil hiç kimse bunları sessizce değiştiremez."
+        }
+      ],
+      "note": "Birçok DePIN'in aksine ROInt'in token satışı ve yatırımcısı yoktur. tROINT, test ağında parasal değeri olmayan bir test ödülüdür."
+    },
+    "layers": {
+      "lead": "Bir ölçüm dört katmandan geçer. Her katmanın tek bir görevi vardır ve her biri herkes tarafından kontrol edilebilir.",
+      "items": [
+        {
+          "title": "ROInt Düğümü",
+          "detail": "Gaz sensörlü bir ESP32 havayı 10 saniyede bir ölçer ve her ölçümü çipinden hiç çıkmayan bir anahtarla imzalar."
+        },
+        {
+          "title": "Ağ sunucusu",
+          "detail": "Her ölçümün imzasını, zamanlamasını ve kalitesini kontrol eder, koku olaylarını yakalar ve ödül defterini tutar."
+        },
+        {
+          "title": "Peaq blokzinciri",
+          "detail": "Kanıtları tutar: 10 dakikada bir yeni yüklemelerin Merkle kökü, düğüm kimlikleri, günlük veri setleri ve ödül kökleri."
+        },
+        {
+          "title": "Açık veri ve yapay zekâ",
+          "detail": "Günlük veri setleri (CSV ve Parquet), ücretsiz bir API ve parmak izi zincirde olan açık modeller."
+        }
+      ],
+      "packet": "imzalı ölçüm"
+    },
+    "node": {
+      "lead": "ROInt Düğümü küçük bir sensör cihazıdır: bir ESP32 kartı ve bir ya da iki MQ gaz sensörü. Bir veri düğümüdür, blokzincir düğümü değil: zinciri saklamaz veya doğrulamaz.",
+      "whyTitle": "Neden ESP32",
+      "why": [
+        {
+          "title": "Birkaç dolara mal olur",
+          "detail": "Bir kart yaklaşık 5 $, bir sensör yaklaşık 3 $; böylece herkes, her yerden katılabilir."
+        },
+        {
+          "title": "Wi-Fi dahili",
+          "detail": "Ek modül yok: düğüm doğrudan evinizin Wi-Fi'si üzerinden yükler."
+        },
+        {
+          "title": "Sır saklayabilir",
+          "detail": "Donanım rastgele sayı üreteci, ilk açılışta düğümün anahtarını oluşturur ve anahtar çipin korumalı belleğinde kalır. Her ölçümü güvenilir kılan bu anahtardır."
+        },
+        {
+          "title": "Tarayıcıdan yüklenir",
+          "detail": "Chrome veya Edge, yazılımı USB üzerinden yaklaşık bir dakikada yükler. Kurulacak araç yok."
+        }
+      ],
+      "sensorsTitle": "Sensörler",
+      "sensors": [
+        {
+          "title": "MQ-135",
+          "detail": "Amonyak, duman ve benzen türü gazlara tepki verir: yemek, trafik, yanma, temizlik ürünleri."
+        },
+        {
+          "title": "MQ-3",
+          "detail": "Çoğunlukla alkol türü gazlara tepki verir: dezenfektan, parfüm, bira, sert içkiler, benzin."
+        }
+      ],
+      "inside": "Yazılımın yaptıkları: çip anahtarını oluşturur, sorgu imzalayarak kartın gerçek olduğunu kanıtlar, sensörleri okur, her yüklemeyi imzalar, Wi-Fi kesildiğinde yaklaşık 12 saatlik ölçümü saklar ve Wi-Fi değiştirmeniz gerektiğinde bir kurulum erişim noktası açar.",
+      "next": "Sırada: bir sıcaklık ve nem sensörü (BME280), ardından BME688 gaz sensörü."
+    },
+    "connect": {
+      "lead": "Yaklaşık 15 dakika, tarayıcıda, kart USB ile takılıyken. Uygulama her adımda yol gösterir ve tam parçalarınız için kablolamayı çizer.",
+      "steps": [
+        {
+          "title": "Parçaları seçin",
+          "detail": "Klasik bir ESP32 veya ESP32-S3 ve MQ-135, MQ-3 ya da ikisini seçin. Uygulama, kartı koruyan iki direnç dahil pinleriniz için bir şema çizer."
+        },
+        {
+          "title": "Kablolayın",
+          "detail": "Sensörün ısıtıcısını kendi 5 V kaynağından besleyin, tüm toprakları birleştirin ve sensör çıkışını direnç bölücü üzerinden karta bağlayın."
+        },
+        {
+          "title": "Yükleyin ve test edin",
+          "detail": "Chrome veya Edge'de düğüm yazılımını USB ile yükleyin. Canlı ölçümler hemen görünür ve sensörün tepki verdiğini görürsünüz."
+        },
+        {
+          "title": "Donanımı kanıtlayın",
+          "detail": "Kart, tek kullanımlık bir sorguyu çip anahtarıyla imzalar. Bu, tam olarak bu fiziksel kartın size ait olduğunu kanıtlar."
+        },
+        {
+          "title": "Adlandırın ve sahiplenin",
+          "detail": "Bir ad, avatar ve şehir düzeyinde konum seçip cüzdanınızla imzalayın. Ağ düğümü Peaq'e kaydeder ve ücreti sizin yerinize öder."
+        },
+        {
+          "title": "Yayına alın",
+          "detail": "Wi-Fi bilgilerinizi girin. Düğüm ilk imzalı yüklemesini gönderir ve canlı haritada görünür."
+        }
+      ],
+      "need": "Gerekenler: bir ESP32 kartı, bir MQ-135 veya MQ-3 modülü, iki direnç (12 kΩ ve 20 kΩ), bir USB veri kablosu, Chrome veya Edge ve MetaMask gibi bir cüzdan.",
+      "cta": "Düğümünüzü ekleyin",
+      "caption": "Uygulamanın Düğüm ekle akışı: kartı ve sensörleri seçin, ardından kablolayın, test edin, adlandırın ve yayına alın."
+    },
+    "reconnect": {
+      "lead": "Düğümünüz aynı kimliği sonsuza dek korur, çünkü kimlik çip anahtarından gelir. Elektrik kesintileri, yeni Wi-Fi ve güncellemeler onu asla değiştirmez.",
+      "head": [
+        "Durum",
+        "Ne yapmalı",
+        "Ne olur"
+      ],
+      "rows": [
+        [
+          "Yeni modem veya Wi-Fi şifresi",
+          "BOOT düğmesini 3 saniye basılı tutun. Telefonunuzu ROInt-xxxxxx erişim noktasına bağlayıp ağınızı seçin. Ya da: Uygulama → Düğüm ekle → Zaten sahip olduğum düğüm → Wi-Fi'yi değiştir.",
+          "Düğüm yeniden bağlanır ve çevrimdışıyken sakladığı ölçümleri gönderir."
+        ],
+        [
+          "Sensör kablosu çıktı ya da yeniden kabloladınız",
+          "Her sensörü düğüm sayfanızda gösterilen pine geri takın (örneğin MQ-135 GPIO 34'te) ve toprağı kontrol edin.",
+          "Bağlantısız bir giriş dead olarak okunur ve kazanç getirmez. Düzeltildiğinde bir sonraki yüklemede yeniden sayılır."
+        ],
+        [
+          "Elektrik kesintisi veya yeniden başlatma",
+          "Hiçbir şey. Elektrik gelince düğüm kendiliğinden açılır.",
+          "İlk 60 saniye ısınmadır ve kazanç getirmez. Düğüm sayfasındaki çalışma geçmişi her yeniden başlatmayı ve nedenini gösterir."
+        ],
+        [
+          "Yeni yazılım çıktı",
+          "Uygulama → Düğüm ekle → Zaten sahip olduğum düğüm → Yazılımı güncelle, USB ile.",
+          "Düğüm kimliği, anahtar, sensörler ve Wi-Fi korunur."
+        ],
+        [
+          "Düğümü taşıdınız",
+          "Uygulama → Düğüm ekle → Zaten sahip olduğum düğüm → Konumu güncelle.",
+          "Yeni şehir haritaya girer; düğüm yeniden kontrol edilir."
+        ],
+        [
+          "Düğümü birine vermek",
+          "Düğüm sayfasında onu kişinin cüzdanına teklif edin. Kişi 7 gün içinde kendi cüzdanıyla kabul eder.",
+          "Sahiplik iki imzayla zincirde değişir. Daha önce kazanılan ödüller sizde kalır."
+        ]
+      ]
+    },
+    "valid": {
+      "lead": "Yalnızca iyi ve gerçek veri kazandırır. Her yükleme geldiği anda aynı kontrollerden geçer ve sonuç düğüm sayfasında herkese açıktır.",
+      "checksTitle": "Gelişte kontrol edilir",
+      "checks": [
+        {
+          "title": "İmza",
+          "detail": "Bu düğümün çip anahtarıyla, gönderilen baytların tam üzerine imzalı."
+        },
+        {
+          "title": "Tekrar yok",
+          "detail": "Açılış başına bir kimlik ve bir sıra numarası, kopyaların iki kez gönderilmesini önler."
+        },
+        {
+          "title": "Zamanlama",
+          "detail": "En fazla 4 saniyede bir yükleme ve en fazla 24 saatlik ölçümler."
+        },
+        {
+          "title": "Kalite",
+          "detail": "Her ölçüme bir işaret verilir. Yalnızca tüm ölçümleri ok olan yükleme sayılır."
+        }
+      ],
+      "flagsTitle": "Kalite işaretleri",
+      "head": [
+        "İşaret",
+        "Anlamı",
+        "Kazandırır"
+      ],
+      "flags": [
+        [
+          "ok",
+          "Normal bir ölçüm",
+          "Evet"
+        ],
+        [
+          "warming",
+          "Kart açıldıktan sonraki ilk 60 saniye: sensör ısıtıcısının zamana ihtiyacı var",
+          "Hayır"
+        ],
+        [
+          "saturated",
+          "Giriş en üst değerde (ham değer 4.090 veya üstü)",
+          "Hayır"
+        ],
+        [
+          "dead",
+          "Hiçbir şey bağlı değil ya da kablo kopuk (ham değer 5 veya altı)",
+          "Hayır"
+        ],
+        [
+          "flatline",
+          "Art arda 30 yüklemede aynı değer: takılı kalmış giriş",
+          "Hayır"
+        ],
+        [
+          "outdated",
+          "Ağın en düşük sürümünden eski yazılım",
+          "Hayır"
+        ]
+      ],
+      "note": "İşaretli yüklemeler yine saklanır ve gösterilir; yalnızca kazandırmaz. Günlük tavandan sonraki yüklemeler de geçerli veridir: açık veri setine ve kanıtlara girer."
+    },
+    "samples": {
+      "lead": "Gün boyu havayı ölçmenin yanında kahve, votka veya duman gibi adlandırılmış numuneleri kısa rehberli oturumlarda kaydedebilirsiniz. Bunlar modeli eğiten açık koku kütüphanesini oluşturur.",
+      "timelineTitle": "Bir numune oturumu",
+      "phases": [
+        {
+          "title": "Temiz hava",
+          "time": "60 sn",
+          "detail": "Numune kapalı, en az 1 m uzakta."
+        },
+        {
+          "title": "Numune",
+          "time": "45 sn",
+          "detail": "Sensörlerin yaklaşık 2 cm altında açık tutulur."
+        },
+        {
+          "title": "Toparlanma",
+          "time": "120 sn",
+          "detail": "Uzaklaştırılır; ölçüm geri düşer."
+        }
+      ],
+      "how": "Uygulamada (Numuneler) bir oturum başlatın. Düğüm onu bir sonraki yüklemesinde alır, her kanalı kaydeder ve tüm kaydı anahtarı ve tek kullanımlık oturum koduyla imzalar. USB gerekmez.",
+      "calibrate": "Önce bir kez kalibre edin: bir boş numune (çalkalanmış boş bir kavanoz) ve bir etanol referansı (bir kapak votka). Boş numune sahte kayıtları yakalar; referans, Nepal'deki bir düğümü Japonya'dakiyle karşılaştırılabilir kılar.",
+      "gatesTitle": "Her kayıt üç kontrolden geçer",
+      "gates": [
+        {
+          "title": "Bütünlük",
+          "detail": "Oturum koduyla imzalı, 0.4.1 veya daha yeni yazılım, ısınmış, yeniden başlatma yok, tüm noktalar mevcut, hiçbiri en üstte değil."
+        },
+        {
+          "title": "Fizik",
+          "detail": "Kararlı bir taban çizgisi, gerçek bir tepki (gürültünün en az 5 katı), numuneyle yükselip sonra düşen ve boş numunenizin açıkça üstünde."
+        },
+        {
+          "title": "Normalleştirme",
+          "detail": "Sensör direncine çevrilip temiz havaya bölünür, ardından etanol referansınızla karşılaştırılır."
+        }
+      ],
+      "events": "Koku olayları: bir ölçüm olağan seviyesinin üstüne fırladığında ağ bir koku olayı açar. Düğümün sahibi onu cüzdan imzasıyla adlandırır (yemek, duman, parfüm…) ve her etiket açık modeli eğitir.",
+      "rewardNote": "Numuneler ve etiketler bugün tROINT kazandırmaz; modeli eğitme yolunuzdur. Numune toplama düğümleri de ortam yüklemelerinden kazanmaz, çünkü masa başı kayıtlar ortam verisi değildir.",
+      "caption": "Uygulamada numuneler: bir kez kalibre edin, sonra adlandırılmış numuneler kaydedin."
+    },
+    "rewards": {
+      "lead": "Ödüller düzenli ve dürüst veriyi karşılar. Kazanmak ücretsiz ve anlıktır; talep etmek istediğiniz zaman tek bir işlemdir.",
+      "stats": [
+        {
+          "value": "0,01",
+          "label": "geçerli yükleme başına tROINT"
+        },
+        {
+          "value": "50",
+          "label": "düğüm başına UTC günlük en fazla tROINT"
+        },
+        {
+          "value": "5.000",
+          "label": "tavana ulaşmak için geçerli yükleme, yaklaşık 14 saat"
+        },
+        {
+          "value": "1 işlem",
+          "label": "bekleyen her şeyi talep etmek için"
+        }
+      ],
+      "flowTitle": "Ölçümden cüzdanınıza",
+      "flow": [
+        {
+          "title": "Kazan",
+          "detail": "Her geçerli yükleme, herkese açık ödül defterindeki toplamınıza 0,01 tROINT ekler. Zincir dışı, ücretsiz, anlık."
+        },
+        {
+          "title": "Yayınla",
+          "detail": "Günde bir kez her cüzdanın toplamı, RewardDistributor sözleşmesinde tek bir Merkle köküne dönüşür."
+        },
+        {
+          "title": "10 dakika bekle",
+          "detail": "Bir güvenlik payı: hatalı bir kök, kimse talep etmeden iptal edilebilir."
+        },
+        {
+          "title": "Talep et",
+          "detail": "Uygulama → Ödüller → Talep et. Tek işlem; sözleşme kanıtınızı kontrol eder ve henüz almadığınız miktarı basar."
+        }
+      ],
+      "whoPays": "Ödülü kim öder? Kimse para ödemez. tROINT bir test token'ıdır: RewardDistributor sözleşmesi siz talep ettiğinizde onu basar. Parasal değeri yoktur ve satılmaz.",
+      "cumulative": "Kökler katıldığınızdan beri toplamınızı tutar; beklemek hiçbir şey kaybettirmez, tek bir talep her şeyi toplar. Bir cüzdandaki birden fazla düğüm toplanır.",
+      "tiers": "Seviyeler kazancınızla büyür: Sniffer, Scout (10), Tracker (100), Nose (1.000), Master Nose (10.000 tROINT). Asla düşmez.",
+      "more": "Ödül hesabının tamamı, örneklerle",
+      "caption": "Uygulamada ödüller: bugün, günlük tavan, düğüm başına kazanç ve Talep et düğmesi."
+    },
+    "chain": {
+      "lead": "Blokzincir yalnızca herkese açık, kalıcı bir kaydın güven kattığı yerde kullanılır. Ham ölçümler zincir dışında kalır; kanıtları zincire yazılır.",
+      "onTitle": "Peaq'te (herkese açık, kalıcı)",
+      "on": [
+        "10 dakikada bir tüm yeni yüklemelerin Merkle kökü",
+        "Sahiplenilen her düğüm: kimliği, çipinin açık anahtarı ve sahibinin cüzdanı",
+        "İki cüzdanın imzaladığı sahiplik devirleri",
+        "Biten her günün açık veri setinin hash'i",
+        "Her cüzdanın ödül toplamının günlük kökü ve her talep",
+        "Yayınlanan her yapay zekâ modelinin parmak izi"
+      ],
+      "offTitle": "Zincir dışı (ağ sunucusunda)",
+      "off": [
+        "Ölçümlerin kendisi, düğüm başına 10 saniyede bir",
+        "Kalite işaretleri, koku olayları, etiketler ve numune kayıtları",
+        "Günlük kökler arasındaki ödül defteri",
+        "Düğüm adları, avatarları ve şehir düzeyinde konumları",
+        "Doğrulama fotoğrafları (gizli, yalnızca inceleyenler)",
+        "CSV ve Parquet dosyaları olarak günlük veri setleri; IPFS kopyaları ekleniyor"
+      ],
+      "merkleTitle": "Tek bir kök binlerce yüklemeyi nasıl kanıtlar",
+      "merkle": "Her yüklemenin hash'i alınır. Hash'ler ikişer ikişer tekrar tekrar birleştirilir ve sonunda tek bir kök kalır. O kök Peaq'e yazılır. Sonra herkes bir yüklemeyi ve kısa bir hash listesini (kanıtını) alıp kökü yeniden oluşturabilir. Tek bir bayt bile değişmiş olsaydı kök tutmazdı.",
+      "leaf": "yükleme",
+      "root": "Peaq'teki kök",
+      "caption": "Gezginin Zincirde sekmesi: mühürlenen her paket ve günlük veri seti, Peaq işlemiyle birlikte."
+    },
+    "tx": {
+      "lead": "Yedi tür işlem vardır. Altısını ağ gönderir ve öder. Yalnızca talebi siz gönderirsiniz.",
+      "head": [
+        "İşlem",
+        "Ne zaman",
+        "Gönderen ve ödeyen",
+        "Neden"
+      ],
+      "rows": [
+        [
+          "Paket mühürleme",
+          "Yeni yükleme varsa 10 dakikada bir",
+          "Ağın sabitleme cüzdanı",
+          "Hiçbir yüklemenin geldikten sonra değiştirilmediğini veya silinmediğini kanıtlar"
+        ],
+        [
+          "Veri seti hash'i",
+          "Biten her UTC gününde bir kez",
+          "Ağın sabitleme cüzdanı",
+          "O günün açık veri setini herkesin kontrol edebileceği bir hash'e bağlar"
+        ],
+        [
+          "Model parmak izi",
+          "Yeni bir yapay zekâ modeli sürümü yayınlandığında",
+          "Ağın sabitleme cüzdanı",
+          "Bir tahmini tam olarak hangi modelin yaptığını gösterir"
+        ],
+        [
+          "Düğüm kaydı",
+          "Yeni bir düğümü sahiplendiğinizde bir kez",
+          "Ağ (ücreti sizin yerinize öder)",
+          "Çip anahtarını ve sahibini zincire yazar; sözleşme iki imzayı da kontrol eder"
+        ],
+        [
+          "Düğüm devri",
+          "Bir düğüm başka bir cüzdana geçtiğinde",
+          "Ağ (ücreti sizin yerinize öder)",
+          "İki cüzdanın imzasıyla yeni sahibi kaydeder"
+        ],
+        [
+          "Ödül yayını",
+          "Bir toplam değiştiyse günde bir kez",
+          "Ağın yayıncı cüzdanı",
+          "Her bakiyeyi kontrol edilebilir ve talep edilebilir kılar"
+        ],
+        [
+          "Ödül talebi",
+          "Talep et'e tıkladığınızda",
+          "Siz (çok küçük bir AGUNG ücreti)",
+          "Talep etmediğiniz tROINT'i adresinize basar"
+        ]
+      ],
+      "dayTitle": "Zincirde bir gün",
+      "day": {
+        "seal": "10 dakikada bir paket mühürleme",
+        "dataset": "00:00 UTC: dünkü veri setinin hash'i",
+        "publish": "günlük ödül kökü",
+        "claim": "talebiniz, istediğiniz zaman"
+      },
+      "gas": "Ağın cüzdanları ücretlerini Peaq musluğundan alınan ücretsiz test token'larıyla öder. Talebiniz için aynı musluktan AGUNG alın: hiçbir şeye mal olmaz.",
+      "free": "Geri kalan her şey, yükleme, kazanma, etiketleme ve numune kaydı, zincir dışında ve ücretsizdir."
+    },
+    "peaq": {
+      "lead": "Peaq, DePIN için yapılmış bir katman 1 blokzinciridir: gerçek makinelerden ve onları çalıştıran insanlardan oluşan ağlar için.",
+      "why": [
+        {
+          "title": "Makineler için yapıldı",
+          "detail": "Cihaz kimliği ve makine verisi etrafında kurulmuştur; bir sensör ağının tam olarak ihtiyaç duyduğu şey."
+        },
+        {
+          "title": "EVM uyumlu",
+          "detail": "MetaMask gibi standart cüzdanlar ve standart Solidity sözleşmeleri. Öğrenilecek tuhaf bir şey yok."
+        },
+        {
+          "title": "Düşük ücretler",
+          "detail": "10 dakikada bir paket mühürlemek, ağ büyüse bile uygun maliyetli kalır."
+        }
+      ],
+      "network": "ROInt bugün test ağı Peaq Agung'da (zincir 9990) çalışıyor. Sözleşmeler açık ve denetlenmemiş; Peaq ana ağına geçiş testlerden sonra gelecek.",
+      "storageTitle": "Veriler nerede durur",
+      "storage": [
+        {
+          "title": "Ağ sunucusu",
+          "detail": "Ölçümler, olaylar, etiketler ve defter; günlük yedeklenen bir veritabanında."
+        },
+        {
+          "title": "Açık veri setleri",
+          "detail": "Biten her gün CSV ve Parquet olarak, CC BY 4.0 ile ücretsiz, hash'i Peaq'te."
+        },
+        {
+          "title": "Peaq",
+          "detail": "Kanıtlar, kimlikler ve ödül kökleri: küçük, herkese açık ve kalıcı."
+        }
+      ]
+    },
+    "verify": {
+      "lead": "Bize güvenmek zorunda değilsiniz. Bu sayfadaki her iddia herkese açık araçlarla kontrol edilebilir.",
+      "items": [
+        {
+          "title": "Herhangi bir yüklemeyi açın",
+          "detail": "Gezgin, imza kontrolünü, kalite işaretlerini ve onu mühürleyen paketi ve Peaq işlemini gösterir."
+        },
+        {
+          "title": "Bir ödül kökünü yeniden oluşturun",
+          "detail": "Bir günün tam listesini API'den indirip Merkle ağacını yeniden kurun; kök işlemle aynı olmalı."
+        },
+        {
+          "title": "Verileri indirin",
+          "detail": "Günlük veri setleri ve ücretsiz API; Peaq ile karşılaştırmak için hash'lerle birlikte."
+        },
+        {
+          "title": "Kodu okuyun",
+          "detail": "Düğüm yazılımı ve el kitabı GitHub'da açık kaynak."
+        }
+      ],
+      "links": [
+        "Gezgini aç",
+        "Bir kökü yeniden oluştur",
+        "Geliştirici belgeleri",
+        "GitHub'da yazılım"
+      ],
+      "caption": "Gezginde bir yüklemenin sayfası: imza, işaretler ve kanıtı."
+    },
+    "cta": {
+      "title": "Şehrinizi haritaya koymaya hazır mısınız?",
+      "lead": "Bir ESP32, bir gaz sensörü, yaklaşık 15 dakika.",
+      "primary": "Düğümünüzü ekleyin",
+      "secondary": "Belgeleri okuyun"
+    },
+    "start": {
+      "title": "Nereden başlamalı",
+      "items": [
+        {
+          "title": "ROInt'te yeni misiniz?",
+          "detail": "Kokunun neden açık bir ağa ihtiyaç duyduğuyla başlayın."
+        },
+        {
+          "title": "Düğüm mü kuruyorsunuz?",
+          "detail": "Bağlama, yeniden bağlama ve geçerli veriye gidin."
+        },
+        {
+          "title": "Blokzincir için mi geldiniz?",
+          "detail": "Zincire neyin yazıldığını ve her işlemi görün."
+        }
+      ]
+    },
+    "parts": [
+      "Fikir",
+      "Düğümünüz",
+      "Veri ve ödüller",
+      "Zincirde"
+    ],
+    "partLabel": "Kısım {n}",
+    "chapterCount": "13 bölüm"
+  }
+}

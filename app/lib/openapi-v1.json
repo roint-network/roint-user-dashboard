@@ -1,0 +1,3111 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ROInt Open API",
+    "version": "1.3.1",
+    "summary": "Open data, proofs, rewards, and AI modules of the ROInt network.",
+    "description": "Free, open API for ROInt.network: a worldwide network of ROInt Nodes (ESP32 sensor devices\nwith MQ gas sensors) whose signed readings are proven on the Peaq blockchain.\n\n- **Open**: every dataset, model, and line of code is open source; responses are CORS-enabled.\n- **Verifiable**: uploads carry Merkle proofs; commitments and reward roots are on-chain.\n- **Envelope**: single objects are `{ \"data\": … }`, lists `{ \"data\": [ … ], \"page\": { … } }`,\n  errors `{ \"error\": { \"code\", \"message\" } }`.\n- **Conventions**: times are ISO-8601 UTC; node IDs are 16 hex characters; token amounts are\n  decimal strings of the 18-decimal base unit (wei) plus a human `tROINT` string.\n- **Simulated nodes**: nodes run by the open simulator are marked `simulated: true`; filter\n  with `origin=real` to exclude them.\n- **Keys and limits** (v1.1): requests work without a key at the anonymous limit. A free key\n  from the app (`/app/api`, sign in with your wallet) raises it; send it as `X-API-Key` or\n  `Authorization: Bearer`. Limits per minute / per UTC day: anonymous 30 / 1 000, free\n  300 / 50 000, research 1 200 / 500 000. Every response has `X-RateLimit-Limit`,\n  `X-RateLimit-Remaining`, `X-RateLimit-Reset` (seconds) and `X-ROInt-Tier`; over the limit\n  you get `429` with `Retry-After`; an unknown or revoked key gets `401`.\n",
+    "license": {
+      "name": "Apache-2.0 (API and code); data CC BY 4.0",
+      "url": "https://github.com/roint-network/roint-network-core/blob/main/LICENSE"
+    },
+    "contact": {
+      "name": "ROInt.network",
+      "url": "https://roint.network/contact",
+      "email": "hello@roint.network"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://roint.network/v1",
+      "description": "Production"
+    },
+    {
+      "url": "http://localhost:3000/v1",
+      "description": "Local development"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Network"
+    },
+    {
+      "name": "Nodes"
+    },
+    {
+      "name": "Uploads"
+    },
+    {
+      "name": "Proofs"
+    },
+    {
+      "name": "Datasets"
+    },
+    {
+      "name": "Samples"
+    },
+    {
+      "name": "Events"
+    },
+    {
+      "name": "Rewards"
+    },
+    {
+      "name": "AI"
+    }
+  ],
+  "security": [
+    {},
+    {
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Network"
+        ],
+        "operationId": "getIndex",
+        "summary": "API index",
+        "responses": {
+          "200": {
+            "description": "Version and links.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "version",
+                        "docs",
+                        "openapi"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "string"
+                        },
+                        "docs": {
+                          "type": "string"
+                        },
+                        "openapi": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/network": {
+      "get": {
+        "tags": [
+          "Network"
+        ],
+        "operationId": "getNetwork",
+        "summary": "Network summary",
+        "description": "Node counts, coverage, and the last 24 hours of activity.",
+        "responses": {
+          "200": {
+            "description": "Network summary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Network"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/contracts": {
+      "get": {
+        "tags": [
+          "Network"
+        ],
+        "operationId": "getContracts",
+        "summary": "Chain and contract addresses",
+        "responses": {
+          "200": {
+            "description": "The active chain and the deployed ROInt contracts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Contracts"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/nodes": {
+      "get": {
+        "tags": [
+          "Nodes"
+        ],
+        "operationId": "listNodes",
+        "summary": "List nodes",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/origin"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "description": "ISO 3166-1 alpha-2 country code.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "sensor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MQ-135",
+                "MQ-3"
+              ]
+            }
+          },
+          {
+            "name": "online",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nodes, most recently seen first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodeList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/nodes/{id}": {
+      "get": {
+        "tags": [
+          "Nodes"
+        ],
+        "operationId": "getNode",
+        "summary": "Get a node",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/nodeId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One node with its latest readings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/NodeDetail"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/nodes/{id}/readings": {
+      "get": {
+        "tags": [
+          "Nodes"
+        ],
+        "operationId": "listNodeReadings",
+        "summary": "A node's readings in a time window",
+        "description": "Raw, uncalibrated readings. The window is at most 7 days; default the last 24 hours.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/nodeId"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "sensor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MQ-135",
+                "MQ-3"
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Readings, oldest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadingList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/nodes/{id}/uptime": {
+      "get": {
+        "tags": [
+          "Nodes"
+        ],
+        "operationId": "getNodeUptime",
+        "summary": "A node's run history",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/nodeId"
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "24h",
+                "7d",
+                "30d",
+                "all"
+              ],
+              "default": "24h"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Runs, stops, and restarts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Uptime"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/uploads": {
+      "get": {
+        "tags": [
+          "Uploads"
+        ],
+        "operationId": "listUploads",
+        "summary": "List signed uploads",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/origin"
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/NodeId"
+            }
+          },
+          {
+            "name": "quality",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "valid",
+                "flagged"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Uploads, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/uploads/{hash}": {
+      "get": {
+        "tags": [
+          "Uploads",
+          "Proofs"
+        ],
+        "operationId": "getUpload",
+        "summary": "Get an upload with its Merkle proof",
+        "parameters": [
+          {
+            "name": "hash",
+            "in": "path",
+            "required": true,
+            "description": "SHA-256 of the exact signed body.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The upload, its readings, and (once sealed) its inclusion proof.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/UploadDetail"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/commitments": {
+      "get": {
+        "tags": [
+          "Proofs"
+        ],
+        "operationId": "listCommitments",
+        "summary": "List on-chain commitments",
+        "description": "Merkle roots of upload batches and hashes of daily datasets.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "uploads",
+                "dataset",
+                "model"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "confirmed",
+                "sent",
+                "queued"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Commitments, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommitmentList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/commitments/{id}": {
+      "get": {
+        "tags": [
+          "Proofs"
+        ],
+        "operationId": "getCommitment",
+        "summary": "Get a commitment, checked live against the chain",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{24}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The commitment and what the chain says about its transaction.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CommitmentDetail"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/datasets": {
+      "get": {
+        "tags": [
+          "Datasets"
+        ],
+        "operationId": "listDatasets",
+        "summary": "List daily open datasets",
+        "responses": {
+          "200": {
+            "description": "One CSV per finished UTC day, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Dataset"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/datasets/{day}": {
+      "get": {
+        "tags": [
+          "Datasets"
+        ],
+        "operationId": "getDataset",
+        "summary": "Download a daily dataset (CSV or Parquet)",
+        "description": "`format=csv` (default) is the exact file whose SHA-256 is committed on-chain. `format=parquet`\nholds the same rows, typed (nulls for missing values), plus `simulated`, `city`, and\n`country_code`; its own SHA-256 is in `X-ROInt-SHA256` and the CSV's in `X-ROInt-CSV-SHA256`.\nLicence CC BY 4.0 (also in the `Link: rel=\"license\"` header).\n",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "csv",
+                "parquet"
+              ],
+              "default": "csv"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV file.",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/vnd.apache.parquet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/datasets/{day}/card": {
+      "get": {
+        "tags": [
+          "Datasets"
+        ],
+        "operationId": "getDatasetCard",
+        "summary": "Get a dataset's data card",
+        "description": "What's in one day's file, its columns, how it is proven on-chain, how to cite it, and its limitations.",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data card.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DataCard"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/sessions": {
+      "get": {
+        "tags": [
+          "Samples"
+        ],
+        "operationId": "listSessions",
+        "summary": "List sample sessions",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/origin"
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/NodeId"
+            }
+          },
+          {
+            "name": "label",
+            "in": "query",
+            "description": "Sample label id, e.g. vodka, or custom:<name>.",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "unverified",
+                "calibrated",
+                "rejected",
+                "expired",
+                "failed",
+                "waiting",
+                "running"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sessions, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/sessions/{id}": {
+      "get": {
+        "tags": [
+          "Samples"
+        ],
+        "operationId": "getSession",
+        "summary": "Get a sample session with its recording and gate results",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{24}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SessionDetail"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/events": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "operationId": "listEvents",
+        "summary": "List smell events",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/NodeId"
+            }
+          },
+          {
+            "name": "labelled",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Events, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/rewards/epochs": {
+      "get": {
+        "tags": [
+          "Rewards"
+        ],
+        "operationId": "listRewardEpochs",
+        "summary": "List published reward roots",
+        "responses": {
+          "200": {
+            "description": "Reward roots, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RewardEpoch"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/rewards/epochs/{number}": {
+      "get": {
+        "tags": [
+          "Rewards"
+        ],
+        "operationId": "getRewardEpoch",
+        "summary": "Get a reward root with its full list",
+        "description": "Rebuild the Merkle tree from `entries` (OpenZeppelin StandardMerkleTree leaves) and compare with the chain.",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The root and every (account, cumulative) entry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/RewardEpochDetail"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/rewards/{address}": {
+      "get": {
+        "tags": [
+          "Rewards"
+        ],
+        "operationId": "getRewards",
+        "summary": "A wallet's earnings and on-chain claim state",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Address"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Earnings, claimable amount, proof, and token balance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/RewardState"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/anomalies": {
+      "get": {
+        "tags": [
+          "AI"
+        ],
+        "operationId": "listAnomalies",
+        "summary": "Unusual air right now",
+        "description": "The air-anomaly module across the network. Each node and sensor whose latest readings are far from its own recent normal, strongest first.",
+        "parameters": [
+          {
+            "name": "all",
+            "in": "query",
+            "description": "Include node-sensor pairs that are normal.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "$ref": "#/components/parameters/origin"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current states.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AnomalyState"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/models": {
+      "get": {
+        "tags": [
+          "AI"
+        ],
+        "operationId": "listModels",
+        "summary": "List AI modules",
+        "responses": {
+          "200": {
+            "description": "Published AI modules with their model cards.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Model"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/models/{id}": {
+      "get": {
+        "tags": [
+          "AI"
+        ],
+        "operationId": "getModel",
+        "summary": "Get an AI module's model card",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Model card.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/models/{id}/predict": {
+      "post": {
+        "tags": [
+          "AI"
+        ],
+        "operationId": "predict",
+        "summary": "Run an AI module",
+        "description": "Inputs depend on the module (see its card's `inputs`):\n- `smell-events`: `{ \"features\": [4 numbers] }`\n- `air-anomaly`: `{ \"node\": \"<id>\", \"sensor\"?: \"MQ-135\" }` for a node's current state, or\n  `{ \"readings\": [{ \"ts\", \"raw\" }] }` to judge your own series (up to 2,000 points).\n",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The prediction, or null while the module has too few examples.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Prediction"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Optional. A free key (create one at /app/api by signing in with your wallet) raises the rate limits."
+      }
+    },
+    "parameters": {
+      "page": {
+        "name": "page",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 25
+        }
+      },
+      "origin": {
+        "name": "origin",
+        "in": "query",
+        "description": "Real nodes, simulated nodes, or both (default).",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "real",
+            "simulated",
+            "all"
+          ],
+          "default": "all"
+        }
+      },
+      "nodeId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/NodeId"
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Unknown or revoked API key.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Rate limit reached; see Retry-After.",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Seconds until the window resets."
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "NodeId": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{16}$",
+        "examples": [
+          "302babc01a8f7d64"
+        ]
+      },
+      "Address": {
+        "type": "string",
+        "pattern": "^0x[0-9a-fA-F]{40}$"
+      },
+      "Hash": {
+        "type": "string",
+        "pattern": "^(0x)?[0-9a-f]{64}$"
+      },
+      "Timestamp": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "Sensor": {
+        "type": "string",
+        "enum": [
+          "MQ-135",
+          "MQ-3"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "bad_request",
+                  "unauthorized",
+                  "not_found",
+                  "unavailable",
+                  "rate_limited"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Page": {
+        "type": "object",
+        "required": [
+          "number",
+          "size",
+          "total",
+          "pages"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "Amount": {
+        "type": "object",
+        "required": [
+          "wei",
+          "tROINT"
+        ],
+        "properties": {
+          "wei": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "18-decimal base units."
+          },
+          "tROINT": {
+            "type": "string",
+            "description": "Human-readable amount."
+          }
+        }
+      },
+      "Place": {
+        "type": "object",
+        "required": [
+          "city",
+          "country",
+          "countryCode"
+        ],
+        "properties": {
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "countryCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Network": {
+        "type": "object",
+        "required": [
+          "nodes",
+          "online",
+          "simulatedNodes",
+          "countries",
+          "contributors",
+          "uploads24h",
+          "validUploads24h",
+          "events24h",
+          "commitments",
+          "checkedAt"
+        ],
+        "properties": {
+          "nodes": {
+            "type": "integer"
+          },
+          "online": {
+            "type": "integer"
+          },
+          "simulatedNodes": {
+            "type": "integer"
+          },
+          "countries": {
+            "type": "integer"
+          },
+          "contributors": {
+            "type": "integer"
+          },
+          "uploads24h": {
+            "type": "integer"
+          },
+          "validUploads24h": {
+            "type": "integer"
+          },
+          "events24h": {
+            "type": "integer"
+          },
+          "commitments": {
+            "type": "integer"
+          },
+          "checkedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        }
+      },
+      "Contracts": {
+        "type": "object",
+        "required": [
+          "chainId",
+          "name",
+          "explorerUrl",
+          "nodeRegistry",
+          "token",
+          "rewardDistributor"
+        ],
+        "properties": {
+          "chainId": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "explorerUrl": {
+            "type": "string"
+          },
+          "nodeRegistry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rewardDistributor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Node": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "avatar",
+          "verified",
+          "simulated",
+          "owner",
+          "place",
+          "sensors",
+          "online",
+          "lastSeenAt",
+          "validUploads"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/NodeId"
+          },
+          "name": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "Blue tick after camera verification."
+          },
+          "simulated": {
+            "type": "boolean"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "place": {
+            "$ref": "#/components/schemas/Place"
+          },
+          "sensors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sensor"
+            }
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "lastSeenAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "validUploads": {
+            "type": "integer"
+          }
+        }
+      },
+      "NodeDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Node"
+          },
+          {
+            "type": "object",
+            "required": [
+              "firmware",
+              "purpose",
+              "joinedAt",
+              "onChain"
+            ],
+            "properties": {
+              "firmware": {
+                "type": "string"
+              },
+              "purpose": {
+                "type": "string",
+                "enum": [
+                  "environment",
+                  "samples",
+                  "both"
+                ]
+              },
+              "joinedAt": {
+                "$ref": "#/components/schemas/Timestamp"
+              },
+              "onChain": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "registry": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "txHash": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "NodeList": {
+        "type": "object",
+        "required": [
+          "data",
+          "page"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          }
+        }
+      },
+      "Reading": {
+        "type": "object",
+        "required": [
+          "ts",
+          "sensor",
+          "gpio",
+          "raw",
+          "pinMv",
+          "flag",
+          "upload"
+        ],
+        "properties": {
+          "ts": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "sensor": {
+            "$ref": "#/components/schemas/Sensor"
+          },
+          "gpio": {
+            "type": "integer"
+          },
+          "raw": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4095
+          },
+          "pinMv": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "flag": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ok",
+              "warming",
+              "saturated",
+              "dead",
+              "flatline",
+              "outdated",
+              null
+            ],
+            "description": "Quality flag; null for readings recorded before flags existed."
+          },
+          "upload": {
+            "type": "string",
+            "description": "Upload hash."
+          }
+        }
+      },
+      "ReadingList": {
+        "type": "object",
+        "required": [
+          "data",
+          "page"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Reading"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          }
+        }
+      },
+      "Uptime": {
+        "type": "object",
+        "description": "A node's run history over a range.",
+        "required": [
+          "range",
+          "joinedAt",
+          "from",
+          "to",
+          "gapMs",
+          "runs",
+          "restarts",
+          "onlineMs",
+          "uptime",
+          "stops",
+          "longestMs"
+        ],
+        "properties": {
+          "range": {
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d",
+              "30d",
+              "all"
+            ]
+          },
+          "joinedAt": {
+            "type": "integer",
+            "description": "Unix ms."
+          },
+          "lastSeenAt": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Unix ms."
+          },
+          "from": {
+            "type": "integer",
+            "description": "Unix ms."
+          },
+          "to": {
+            "type": "integer",
+            "description": "Unix ms."
+          },
+          "gapMs": {
+            "type": "integer",
+            "description": "A gap longer than this between uploads counts as a stop."
+          },
+          "intervalMs": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median time between uploads."
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "start",
+                "end",
+                "uploads",
+                "startKind",
+                "running",
+                "restarts"
+              ],
+              "properties": {
+                "start": {
+                  "type": "integer"
+                },
+                "end": {
+                  "type": "integer"
+                },
+                "uploads": {
+                  "type": "integer"
+                },
+                "startKind": {
+                  "type": "string",
+                  "enum": [
+                    "first",
+                    "restart",
+                    "reconnect",
+                    "unknown"
+                  ],
+                  "description": "restart: new boot; reconnect: same boot after a gap (only the connection was down)."
+                },
+                "bootedAt": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "running": {
+                  "type": "boolean"
+                },
+                "clipped": {
+                  "type": "boolean"
+                },
+                "restarts": {
+                  "type": "integer",
+                  "description": "Restarts inside the run without a gap."
+                }
+              }
+            }
+          },
+          "restarts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "at",
+                "afterStop"
+              ],
+              "properties": {
+                "at": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Firmware reset reason, e.g. power_on, brownout, panic."
+                },
+                "afterStop": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "onlineMs": {
+            "type": "number"
+          },
+          "uptime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "stops": {
+            "type": "integer"
+          },
+          "longestMs": {
+            "type": "number"
+          }
+        }
+      },
+      "Upload": {
+        "type": "object",
+        "required": [
+          "hash",
+          "ts",
+          "node",
+          "place",
+          "readings",
+          "valid",
+          "flags",
+          "sealed",
+          "simulated"
+        ],
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "ts": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeId"
+          },
+          "place": {
+            "$ref": "#/components/schemas/Place"
+          },
+          "readings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "sensor",
+                "gpio",
+                "raw"
+              ],
+              "properties": {
+                "sensor": {
+                  "$ref": "#/components/schemas/Sensor"
+                },
+                "gpio": {
+                  "type": "integer"
+                },
+                "raw": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sealed": {
+            "type": "boolean",
+            "description": "Included in a Merkle root."
+          },
+          "simulated": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UploadList": {
+        "type": "object",
+        "required": [
+          "data",
+          "page"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Upload"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          }
+        }
+      },
+      "UploadDetail": {
+        "type": "object",
+        "required": [
+          "hash",
+          "ts",
+          "node",
+          "valid",
+          "readings",
+          "proof"
+        ],
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "ts": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeId"
+          },
+          "firmware": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "readings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "proof": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Null until the upload is sealed into a Merkle root.",
+            "properties": {
+              "commitment": {
+                "type": "string"
+              },
+              "root": {
+                "type": "string"
+              },
+              "index": {
+                "type": "integer"
+              },
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "txHash": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Commitment": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "root",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "uploads",
+              "dataset",
+              "model"
+            ]
+          },
+          "root": {
+            "type": "string"
+          },
+          "model": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "For kind model, the AI module version and the SHA-256 fingerprint of its definition.",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "fingerprint": {
+                "type": "string"
+              }
+            }
+          },
+          "uploads": {
+            "type": "integer"
+          },
+          "dataset": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "sent",
+              "queued"
+            ]
+          },
+          "txHash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blockNumber": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "chainId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "firstTs": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "lastTs": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        }
+      },
+      "CommitmentList": {
+        "type": "object",
+        "required": [
+          "data",
+          "page"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Commitment"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          }
+        }
+      },
+      "CommitmentDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Commitment"
+          },
+          {
+            "type": "object",
+            "required": [
+              "onChain"
+            ],
+            "properties": {
+              "onChain": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "Live check: found, mined, block, and whether the data matches."
+              }
+            }
+          }
+        ]
+      },
+      "Dataset": {
+        "type": "object",
+        "required": [
+          "day",
+          "sha256",
+          "rows",
+          "bytes",
+          "download",
+          "licence"
+        ],
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "integer"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "download": {
+            "type": "string",
+            "description": "The canonical CSV."
+          },
+          "parquet": {
+            "type": "string",
+            "description": "The same rows as Parquet."
+          },
+          "card": {
+            "type": "string",
+            "description": "The data card."
+          },
+          "ipfs": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "commitment": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "licence": {
+            "type": "string"
+          }
+        }
+      },
+      "DataCard": {
+        "type": "object",
+        "required": [
+          "name",
+          "day",
+          "description",
+          "licence",
+          "citation",
+          "files",
+          "contents",
+          "columns",
+          "provenance",
+          "limitations"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "description": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "object",
+            "required": [
+              "name",
+              "url"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          "citation": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "format",
+                "url",
+                "canonical"
+              ],
+              "properties": {
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "csv",
+                    "parquet"
+                  ]
+                },
+                "url": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "bytes": {
+                  "type": "integer"
+                },
+                "canonical": {
+                  "type": "boolean",
+                  "description": "True for the file whose hash is on-chain."
+                },
+                "header": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "contents": {
+            "type": "object",
+            "required": [
+              "rows",
+              "nodes",
+              "realNodes",
+              "simulatedNodes",
+              "simulatedRows",
+              "countries",
+              "sensors",
+              "quality"
+            ],
+            "properties": {
+              "rows": {
+                "type": "integer"
+              },
+              "nodes": {
+                "type": "integer"
+              },
+              "realNodes": {
+                "type": "integer"
+              },
+              "simulatedNodes": {
+                "type": "integer"
+              },
+              "simulatedRows": {
+                "type": "integer"
+              },
+              "countries": {
+                "type": "integer"
+              },
+              "sensors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "quality": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "type",
+                "description"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "signedAtSource",
+              "commitment",
+              "sealedAt",
+              "verify"
+            ],
+            "properties": {
+              "signedAtSource": {
+                "type": "string"
+              },
+              "commitment": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "ipfs": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sealedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "verify": {
+                "type": "string"
+              }
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "required": [
+          "id",
+          "node",
+          "kind",
+          "label",
+          "labelName",
+          "status",
+          "createdAt",
+          "simulated"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeId"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sample",
+              "blank",
+              "reference"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "labelName": {
+            "type": "string"
+          },
+          "variant": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "place": {
+            "$ref": "#/components/schemas/Place"
+          },
+          "simulated": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SessionList": {
+        "type": "object",
+        "required": [
+          "data",
+          "page"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Session"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          }
+        }
+      },
+      "SessionDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Session"
+          },
+          {
+            "type": "object",
+            "required": [
+              "protocol",
+              "result",
+              "channels"
+            ],
+            "properties": {
+              "protocol": {
+                "type": "object"
+              },
+              "result": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "Gate checks, features, normalized peaks."
+              },
+              "channels": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "dataHash": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "Event": {
+        "type": "object",
+        "required": [
+          "id",
+          "node",
+          "sensor",
+          "startedAt",
+          "endedAt",
+          "peakRatio",
+          "durationS",
+          "label",
+          "prediction"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeId"
+          },
+          "sensor": {
+            "$ref": "#/components/schemas/Sensor"
+          },
+          "startedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "endedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "peakRatio": {
+            "type": "number"
+          },
+          "durationS": {
+            "type": "number"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Named by the node's owner."
+          },
+          "prediction": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number"
+              }
+            }
+          },
+          "place": {
+            "$ref": "#/components/schemas/Place"
+          }
+        }
+      },
+      "EventList": {
+        "type": "object",
+        "required": [
+          "data",
+          "page"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          }
+        }
+      },
+      "RewardEpoch": {
+        "type": "object",
+        "required": [
+          "number",
+          "root",
+          "total",
+          "wallets",
+          "dataHash",
+          "status"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "root": {
+            "type": "string"
+          },
+          "total": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "wallets": {
+            "type": "integer"
+          },
+          "dataHash": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "txHash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activatesAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "RewardEpochDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RewardEpoch"
+          },
+          {
+            "type": "object",
+            "required": [
+              "entries"
+            ],
+            "properties": {
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "account",
+                    "cumulative"
+                  ],
+                  "properties": {
+                    "account": {
+                      "$ref": "#/components/schemas/Address"
+                    },
+                    "cumulative": {
+                      "type": "string",
+                      "pattern": "^[0-9]+$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "RewardState": {
+        "type": "object",
+        "required": [
+          "address",
+          "earned",
+          "onChain"
+        ],
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "simulated": {
+            "type": "boolean"
+          },
+          "earned": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "onChain": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Null when the chain has no reward contracts configured.",
+            "properties": {
+              "epoch": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "cumulative": {
+                "$ref": "#/components/schemas/Amount"
+              },
+              "claimed": {
+                "$ref": "#/components/schemas/Amount"
+              },
+              "claimable": {
+                "$ref": "#/components/schemas/Amount"
+              },
+              "balance": {
+                "$ref": "#/components/schemas/Amount"
+              },
+              "proof": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "distributor": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Model": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "version",
+          "task",
+          "status",
+          "inputs",
+          "outputs",
+          "metrics",
+          "card"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "learning",
+              "live",
+              "deprecated"
+            ]
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "metrics": {
+            "type": "object"
+          },
+          "card": {
+            "type": "object",
+            "description": "Training data, method, limitations, intended use."
+          },
+          "fingerprint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "SHA-256 of the module's exact definition, committed on-chain (ROINT-MODEL:v1:<id>:<version>:<fingerprint>); null for modules whose training set changes continuously."
+          }
+        }
+      },
+      "PredictRequest": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "features"
+            ],
+            "properties": {
+              "features": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "node"
+            ],
+            "properties": {
+              "node": {
+                "$ref": "#/components/schemas/NodeId"
+              },
+              "sensor": {
+                "$ref": "#/components/schemas/Sensor"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "readings"
+            ],
+            "properties": {
+              "readings": {
+                "type": "array",
+                "maxItems": 2000,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "ts",
+                    "raw"
+                  ],
+                  "properties": {
+                    "ts": {
+                      "type": [
+                        "string",
+                        "number"
+                      ]
+                    },
+                    "raw": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Prediction": {
+        "description": "A smell label (smell-events), a node's anomaly states, or a judged series (air-anomaly); null while a module is still learning.",
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "required": [
+              "label",
+              "confidence"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "examples": {
+                "type": "integer"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "node",
+              "sensors"
+            ],
+            "properties": {
+              "node": {
+                "$ref": "#/components/schemas/NodeId"
+              },
+              "sensors": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AnomalyState"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "now",
+              "episodes"
+            ],
+            "properties": {
+              "now": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "episodes": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AnomalyState": {
+        "type": "object",
+        "required": [
+          "node",
+          "sensor",
+          "anomalous",
+          "z",
+          "ratio",
+          "value",
+          "baseline",
+          "since",
+          "at"
+        ],
+        "properties": {
+          "node": {
+            "$ref": "#/components/schemas/NodeId"
+          },
+          "sensor": {
+            "$ref": "#/components/schemas/Sensor"
+          },
+          "anomalous": {
+            "type": "boolean"
+          },
+          "z": {
+            "type": "number",
+            "description": "Robust z-score against the node's own recent air."
+          },
+          "ratio": {
+            "type": "number",
+            "description": "Latest value ÷ baseline."
+          },
+          "value": {
+            "type": "integer"
+          },
+          "baseline": {
+            "type": "integer"
+          },
+          "since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the current anomaly started."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "simulated": {
+            "type": "boolean"
+          },
+          "place": {
+            "$ref": "#/components/schemas/Place"
+          }
+        }
+      }
+    }
+  }
+}

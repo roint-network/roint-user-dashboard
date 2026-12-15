@@ -1,0 +1,2001 @@
+{
+  "meta": {
+    "homeTitle": "ROInt.network | 开放的机器嗅觉网络",
+    "homeDescription": "搭建传感器节点，加入 Peaq 测试网，帮助训练能理解气味的开放 AI。开源，公开测试中。",
+    "aiTitle": "ROInt Intelligence | 机器嗅觉的开放研究",
+    "aiDescription": "一个由廉价且各不相同的气体传感器组成的网络，能否学会可靠地识别气味？ROInt 的开放 AI 研究：在线模块、开放气味库、诚实的评估，以及在 Peaq 上可验证的模型。",
+    "aboutTitle": "关于 ROInt | Real-time Olfactory Intelligence Network",
+    "aboutDescription": "ROInt 是一个让机器学会嗅觉的开放研究项目：社区自建的电子鼻、可在 Peaq 上验证的签名数据，以及开放的 AI。联系邮箱：hello@roint.network。",
+    "contactTitle": "联系我们 | ROInt.network",
+    "contactDescription": "通过 hello@roint.network 联系 ROInt 团队：一般问题、研究合作、媒体和合作伙伴。错误请提交到 GitHub，安全问题请按我们的私密政策报告。",
+    "faqTitle": "常见问题 | ROInt.network",
+    "faqDescription": "关于 ROInt.network 的解答：节点、奖励、Peaq 区块链、开放数据、隐私与安全。"
+  },
+  "nav": {
+    "explorer": "浏览器",
+    "leaderboard": "排行榜",
+    "ai": "智能",
+    "docs": "文档",
+    "blog": "博客",
+    "home": "首页",
+    "openApp": "打开应用",
+    "addNode": "添加节点",
+    "launchApp": "打开应用",
+    "homeLabel": "ROInt.network 首页",
+    "mainNav": "主导航",
+    "mobileNav": "移动端导航",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "github": "ROInt 的 GitHub",
+    "language": "语言",
+    "themeSystem": "主题：跟随系统",
+    "themeLight": "主题：浅色",
+    "themeDark": "主题：深色",
+    "themeChange": "{label}。点击切换。",
+    "useCases": "应用场景"
+  },
+  "footer": {
+    "about": "一个开放网络：社区搭建的传感器节点、Peaq 区块链与开放 AI 研究携手理解气味。由所有人共建，为所有人服务。",
+    "build": "搭建",
+    "network": "网络",
+    "research": "研究",
+    "community": "社区",
+    "joinNetwork": "加入网络",
+    "wiringGuide": "接线指南",
+    "hardwareGuide": "硬件指南",
+    "firmware": "固件",
+    "liveNetwork": "实时网络",
+    "contributorApp": "贡献者应用",
+    "contracts": "合约",
+    "apiDocs": "API 文档",
+    "sdk": "TypeScript SDK",
+    "blog": "博客与新闻",
+    "proposal": "研究提案",
+    "aiPlan": "AI / ML 计划",
+    "dataSchema": "数据结构",
+    "openQuestions": "开放问题",
+    "github": "GitHub",
+    "contributing": "参与贡献",
+    "security": "安全",
+    "conduct": "行为准则",
+    "brand": "品牌素材",
+    "status": "公开测试 · Peaq Agung 测试网 · 合约未经审计",
+    "licence": "基于 Apache-2.0 开源",
+    "translation": "由 AI 辅助翻译并由社区审校。发现错误？欢迎帮助翻译。",
+    "support": "支持本项目",
+    "aboutUs": "关于我们",
+    "contact": "联系我们",
+    "privacy": "隐私",
+    "terms": "条款",
+    "legal": "法律信息",
+    "faq": "常见问题",
+    "useCases": "应用场景",
+    "getInvolved": "参与进来",
+    "feedback": "提交反馈",
+    "donate": "捐款",
+    "guide": "运作原理：完整指南"
+  },
+  "i18n": {
+    "notTranslated": "此页面尚未翻译成{language}，因此以英文显示。",
+    "helpTranslate": "帮助翻译",
+    "maintenance": "维护中：上传已暂停。节点会保留数据并自动恢复。"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "lead": "此页面不存在或已移动。",
+    "home": "返回首页",
+    "docs": "浏览文档"
+  },
+  "home": {
+    "heroTitle": "一个开放网络，",
+    "heroTitleAccent": "教会机器嗅闻",
+    "heroLead": "社区搭建的 ROInt 节点（传感器设备）、Peaq 区块链与开放 AI 协同工作，绘制并理解气味。开源，由所有人共建，为所有人服务。",
+    "addNode": "添加你的节点 →",
+    "exploreData": "查看实时数据",
+    "liveEyebrow": "实时网络",
+    "liveTitle": "来自世界各地的气味数据，实时呈现",
+    "liveLead": "每个点都是一个发送签名读数的节点，只显示到城市级别，绝不显示确切地址。",
+    "howEyebrow": "工作原理",
+    "howTitle": "从你的桌面到全球数据集",
+    "steps": [
+      {
+        "title": "选择硬件",
+        "detail": "ESP32 或 ESP32-S3，搭配 MQ-135 和/或 MQ-3。获取为你的零件定制的接线图。"
+      },
+      {
+        "title": "刷写与测试",
+        "detail": "通过 USB 安装节点固件，查看传感器的实时读数。"
+      },
+      {
+        "title": "命名与认领",
+        "detail": "为节点命名，然后开发板用自己的密钥签署一个挑战，由你的钱包认领。"
+      },
+      {
+        "title": "上传签名数据",
+        "detail": "通过 Wi-Fi 每 10 秒上传一次，由节点签名并在到达时校验。"
+      },
+      {
+        "title": "赚取奖励并训练 AI",
+        "detail": "有效数据可赚取 tROINT 并提升排行榜名次；带标签的气味事件用于训练开放模型。"
+      }
+    ],
+    "statusEyebrow": "测试状态",
+    "statusTitle": "今天能用什么，接下来做什么",
+    "statusLead": "只有当你能用真实硬件和真实数据使用某项功能时，我们才称其为已上线。",
+    "faqEyebrow": "常见问题",
+    "faqTitle": "问题解答",
+    "ctaTitle": "一起打造世界的开放之鼻。",
+    "ctaLead": "一块 ESP32、一个气体传感器、大约 15 分钟。节点一开始上传，就会出现在实时地图上。",
+    "ctaGithub": "在 GitHub 上加星 ↗",
+    "blogEyebrow": "来自博客",
+    "blogTitle": "新闻、研究与工作原理",
+    "blogAll": "全部文章 →",
+    "flow": {
+      "label": "一条读数在 ROInt 中的旅程：从传感器节点，经过网络校验，到 Peaq 区块链上的证明，再到开放数据和 AI，奖励回到节点所有者",
+      "node": "你的 ROInt 节点",
+      "nodeDetail": "一块 ESP32 和一个气体传感器，每 10 秒读取一次空气。",
+      "network": "ROInt 网络",
+      "networkDetail": "校验芯片签名和读数质量，并发现气味事件。",
+      "chain": "Peaq 区块链",
+      "chainDetail": "每 10 分钟把所有上传封存为一个 Merkle 证明。节点所有权也记录在这里。",
+      "open": "开放数据与 AI",
+      "openDetail": "每日数据集、免费 API，以及任何人都能验证的开放模型。",
+      "toNetwork": "签名读数",
+      "toChain": "证明",
+      "toOpen": "开放数据",
+      "reward": "有效数据为节点所有者的钱包赚取 tROINT，每天在 Peaq 上发布。"
+    },
+    "faqAll": "全部问题",
+    "why": {
+      "eyebrow": "为什么是 ROInt",
+      "title": "气味是本地的，它的数据应当是全球且开放的。",
+      "lead": "每个国家、每间厨房、每条街道、每个季节的气味都不同。没有哪个实验室能独自捕捉这一切，而如今的电子鼻既昂贵又封闭。",
+      "problems": [
+        {
+          "title": "机器仍然不会闻",
+          "detail": "好的电子鼻价格高达数千，而且只在一个房间、用一台设备训练。"
+        },
+        {
+          "title": "气味处处不同",
+          "detail": "食物、香料、交通、雨水和工业让每座城市的空气各不相同，还会随季节变化。"
+        },
+        {
+          "title": "数据是封闭的",
+          "detail": "目前没有一个开放的、覆盖全球的气味数据集可供研究者学习。"
+        }
+      ],
+      "answerTitle": "成千上万个简单的鼻子，一个开放的数据集",
+      "answers": [
+        {
+          "title": "气体传感器",
+          "detail": "MQ-135 和 MQ-3 会对空气中的气体和蒸气作出反应：每个节点都提供廉价而真实的信号。"
+        },
+        {
+          "title": "气味事件",
+          "detail": "突发变化会被自动检测，并由当时在场的人来命名。"
+        },
+        {
+          "title": "温度和湿度",
+          "detail": "BME280 补充了每种气味所依赖的环境条件，让不同地点的读数可以比较。"
+        },
+        {
+          "title": "向每位研究者开放",
+          "detail": "每日 CSV 和 Parquet、免费 API、CC BY 4.0：学习、训练模型并发表成果。"
+        }
+      ],
+      "next": "即将推出",
+      "note": "低成本传感器是定性的：它们显示的是变化和规律，而不是实验室级的浓度或空气质量指数。",
+      "smells": [
+        "咖啡",
+        "香料",
+        "雨后泥土",
+        "交通",
+        "市场",
+        "花"
+      ],
+      "dataset": "一个开放数据集",
+      "researchers": "世界各地的研究者",
+      "artLabel": "世界各地的节点捕捉本地气味，全部汇入一个任何研究者都能使用的开放数据集"
+    },
+    "guideLink": "阅读完整指南"
+  },
+  "status": {
+    "live": "如今已可在 Peaq Agung 测试网上配合真实硬件使用。",
+    "inResearch": "正在开发中。",
+    "notAvailable": "之后的计划。",
+    "labelLive": "测试版已上线",
+    "labelNext": "下一步",
+    "labelLater": "之后",
+    "liveItems": [
+      "使用 ESP32 + MQ-135 / MQ-3 加入：自动生成接线图、浏览器刷写、硬件验证",
+      "签名上传、实时浏览器、世界地图",
+      "测试奖励（tROINT）、等级与排行榜",
+      "气味事件检测与开放命名模型",
+      "Peaq 上的数据证明：每次上传都在 Merkle 根中，每天的开放数据集哈希上链",
+      "链上节点注册：每颗芯片的密钥与所有者，由合约验证",
+      "在 Peaq 上链上领取 tROINT",
+      "开放每日数据集（CSV + Parquet，哈希上链）",
+      "带免费密钥和开发者门户的 ROInt Open API",
+      "AI 模块 air-anomaly：实时异常空气，其指纹记录在 Peaq 上"
+    ],
+    "nextItems": [
+      "温湿度（BME280）与漂移校准",
+      "样本标签证据：跨所有者比对录制（第 2 阶段）",
+      "免 Gas 领取（由网络代为转发）",
+      "每个开放数据集的 IPFS 副本"
+    ],
+    "laterItems": [
+      "BME688 及更多传感器类型",
+      "经过校准和实验室验证的气味模型",
+      "设备端（TinyML）气味检测"
+    ]
+  },
+  "faq": [
+    {
+      "question": "ROInt.network 是什么？",
+      "answer": "一个开源项目（Real-time Olfactory Intelligence Network），正在建设全球低成本电子鼻网络。ROInt 节点（传感器设备）采集读数，Peaq 区块链为每个节点提供可验证的身份并记录奖励，开放 AI 研究则将数据转化为能识别气味的模型。"
+    },
+    {
+      "question": "什么是 ROInt 节点？它是区块链节点吗？",
+      "answer": "ROInt 节点是你的传感器设备：一块带传感器的 ESP32，私钥在其芯片上生成，它测量环境并为每个读数签名。它是数据节点，而不是区块链节点：它不存储或验证链，不挖矿，也不需要代币。Peaq 自己的验证者运行这条链，链上保存数据证明以及每个节点的身份和所有者。"
+    },
+    {
+      "question": "现在的“公开测试”意味着什么？",
+      "answer": "本网站的所有功能今天都能配合真实硬件使用：用 ESP32 和 MQ 传感器加入，上传签名读数，赚取测试奖励，为开放 AI 标注气味，并在实时浏览器中查看你的节点。它运行在 Peaq Agung 测试网上：数据证明、节点身份和 tROINT 领取都在链上。"
+    },
+    {
+      "question": "我能获得奖励吗？",
+      "answer": "可以，是测试奖励。每次有效上传为你的钱包赚取 0.01 tROINT（每个节点每天最多 50），你的排名和等级会显示在排行榜上。你的收益每天在 Peaq 上发布一次，你可以在应用的 Rewards 页面将其领取到钱包。来自 Peaq 水龙头的 AGUNG 是另外的免费测试 Gas。"
+    },
+    {
+      "question": "谁可以参与贡献？",
+      "answer": "任何人，任何地方。你可以搭建硬件、编写代码、设计实验、改进文档或参与翻译。开始无需许可：一切都是开源的。"
+    },
+    {
+      "question": "为什么要把物联网、区块链和 AI 结合起来？",
+      "answer": "传感器（物联网）产生数据。区块链在没有中心化把关者的情况下证明数据由哪台设备产生、归谁所有。AI 把经过审核的数据变成有用的模型。原始读数保存在链下；链上记录无法证明测量在科学上是正确的，这正是审核重要的原因。"
+    },
+    {
+      "question": "关于我的节点会公开哪些信息？",
+      "answer": "你节点的读数以原始传感器数值的形式公开。其位置只显示国家和城市，在加入时根据 IP 判断；你的确切地址和 Wi-Fi 信息永远不会发送给 ROInt。"
+    },
+    {
+      "question": "我可以使用这些数据或在其上开发吗？",
+      "answer": "可以。ROInt Open API 提供节点、带链上证明的读数、每日数据集（CSV 和 Parquet，CC BY 4.0）、奖励和 AI 模块。无需密钥即可免费使用；通过钱包登录创建的免费密钥可以提高限额。从 /developers 开始。"
+    },
+    {
+      "question": "这是安全或空气质量检测仪器吗？",
+      "answer": "不是。MQ 传感器是定性的、未经校准的：数值是原始值，空气信号是相对于每个节点自身基线的，并非以 ppm 计的浓度、官方 AQI 或安全判断。"
+    }
+  ],
+  "live": {
+    "nodes": "节点",
+    "onlineNow": "当前在线",
+    "contributors": "贡献者",
+    "countries": "国家",
+    "validUploads": "有效上传 · 24 小时",
+    "rewarded": "已发放 tROINT",
+    "liveBadge": "实时",
+    "real": "{count} 个真实",
+    "share": "占 {total} 的 {percent}%",
+    "mapTitle": "全球实时节点",
+    "openExplorer": "打开浏览器 →",
+    "activityTitle": "网络动态",
+    "noActivity": "暂无动态。"
+  },
+  "ai": {
+    "eyebrow": "ROInt Intelligence · 开放研究",
+    "title": "教会由廉价传感器组成的网络",
+    "titleAccent": "嗅闻气味",
+    "lead": "分布在世界各地家庭和城市中的数百个低成本、各不相同的气体传感器，能否在设备、地点和时间各异的情况下学会可靠地识别气味？我们正在公开地寻找答案：每个读数、标签、模型和结果都是开放的，每个模型都在 Peaq 上可验证。",
+    "contribute": "贡献数据 →",
+    "useModels": "使用模型",
+    "pulseModules": "已上线 AI 模块",
+    "pulseOf": "共计划 {total} 个",
+    "pulseJudged": "当前评估的真实节点",
+    "pulseLabels": "已标注气味事件",
+    "pulseSessions": "已接受的采样会话",
+    "questionEyebrow": "研究问题",
+    "questionTitle": "为什么机器嗅觉至今仍未解决",
+    "questionLead": "实验室电子鼻价格高达数千美元，并在单一房间、单台设备上训练。ROInt 想知道相反的做法是否可行：大量廉价开发板、真实环境，以及一个学习在所有设备上都成立之规律的模型。",
+    "questionLink": "阅读研究问题 →",
+    "challenges": [
+      {
+        "title": "廉价传感器缺乏特异性",
+        "detail": "一个 MQ-135 会同时对数十种气体产生反应。单个读数无法区分咖啡和烟雾：只有随时间变化、跨传感器的响应形态才携带信号。"
+      },
+      {
+        "title": "没有两块板子是一致的",
+        "detail": "每个传感器都有自己的灵敏度，会随温度、湿度和老化而漂移，而且放在不同的房间。学会一块板子特性的模型，换到下一块就会失效。"
+      },
+      {
+        "title": "标签稀缺且嘈杂",
+        "detail": "目前没有开放的多设备气味数据集。每个标签都必须来自人，而人与人之间会有分歧。因此数据必须公开地收集、校验和共享。"
+      }
+    ],
+    "pipelineEyebrow": "开放之鼻如何学习",
+    "pipelineTitle": "从签名读数到可验证的模型",
+    "pipelineLead": "六个步骤，全部开放。数字实时来自网络。",
+    "pipeline": [
+      {
+        "step": "感知",
+        "title": "签名读数",
+        "detail": "ROInt 节点每 10 秒用芯片生成的密钥为原始 MQ 读数签名。"
+      },
+      {
+        "step": "检测",
+        "title": "事件与异常",
+        "detail": "每块板子都与其自身最近 2 小时的数据比较。持续的上升会成为气味事件。"
+      },
+      {
+        "step": "标注",
+        "title": "由人命名气味",
+        "detail": "所有者为事件命名，并在引导式会话中录制已知样本，这些会话会与空白和乙醇参照进行比对。"
+      },
+      {
+        "step": "学习",
+        "title": "开放模型",
+        "detail": "模型只在已标注、已接受的数据上训练，并跨开发板评估，而不是在单块板子内评估。"
+      },
+      {
+        "step": "证明",
+        "title": "Peaq 上的指纹",
+        "detail": "每个模型版本的确切方法和参数都会被哈希并提交上链。"
+      },
+      {
+        "step": "服务",
+        "title": "免费开放的 API",
+        "detail": "每个模块都可以通过 /v1/models 调用，并附有公开的模型卡。"
+      }
+    ],
+    "statOnline": "今天 {total} 个节点中有 {online} 个在线",
+    "statEvents": "{count} 个气味事件",
+    "statLabels": "{labels} 个标签 · {samples} 个样本",
+    "statModules": "{count} 个模块",
+    "statCommitted": "{count} 个已上链",
+    "statFree": "免费，无需密钥",
+    "modulesEyebrow": "AI 模块",
+    "modulesTitle": "今天在运行什么，接下来是什么",
+    "apiReference": "API 参考 →",
+    "modulesUnavailable": "模块注册表暂时不可用。也可以通过 {path} 获取。",
+    "loading": "加载中…",
+    "statusLive": "已上线",
+    "statusLearning": "学习中",
+    "learningNote": "在真实节点上获得 {min} 个所有者标注的事件后开始作答（目前 {count} 个）。",
+    "limits": "局限。",
+    "modelCard": "模型卡 ↗",
+    "howToCall": "如何调用",
+    "fingerprint": "Peaq 上的指纹 ↗",
+    "fingerprintBlock": "Peaq 上的指纹 · 区块 {block} ↗",
+    "fingerprintPending": "指纹待提交",
+    "fingerprintLater": "训练数据冻结后提交指纹",
+    "metricRecall": "召回率",
+    "metricPrecision": "精确率",
+    "metricFalseAlarms": "误报 / 传感器·天",
+    "metricBenchmark": "基准",
+    "metricEpisodes": "{count} 个植入事件",
+    "metricLabels": "训练标签",
+    "metricAccuracy": "留一法准确率",
+    "metricNotYet": "尚无",
+    "roadmapModules": "路线图中",
+    "needs": "需要：{what}",
+    "planned": [
+      {
+        "letter": "B",
+        "name": "传感器校准",
+        "detail": "原始 MQ 加上温湿度 → 经漂移校正、可跨开发板比较的信号。",
+        "needs": "固件支持 BME280",
+        "status": "next"
+      },
+      {
+        "letter": "C",
+        "name": "气味分类器 v2",
+        "detail": "经节点乙醇参照归一化的采样会话响应 → 气味与置信度。",
+        "needs": "样本库里程碑",
+        "status": "planned"
+      },
+      {
+        "letter": "D",
+        "name": "标签证据",
+        "detail": "将新录制与其他所有者对同一气味的录制比较 → 已验证、可能或无法验证。",
+        "needs": "每种气味 5 个以上节点",
+        "status": "planned"
+      },
+      {
+        "letter": "E",
+        "name": "节点可信度评分",
+        "detail": "节点的历史 → 可靠性评分，用于为其数据加权并标记损坏或伪造的开发板。",
+        "needs": "每个节点数月的历史",
+        "status": "planned"
+      },
+      {
+        "letter": "F",
+        "name": "设备端检测",
+        "detail": "直接在 ESP32-S3 上运行的小模型（TinyML）：离线且私密。",
+        "needs": "C 和 B 投入生产",
+        "status": "later"
+      }
+    ],
+    "statusNext": "下一步",
+    "statusPlanned": "计划中",
+    "statusLater": "之后",
+    "nowEyebrow": "实时",
+    "nowTitle": "网络此刻感知到了什么",
+    "liveUnavailable": "实时数据暂时不可用。",
+    "unusualTitle": "当前异常空气",
+    "unusualNone": "目前没有真实节点发送足够的近期读数以供评估（大约需要 20 分钟）。",
+    "unusualNormal": "所有 {count} 个有近期读数的真实节点相对于自身都正常。",
+    "since": "自 {time}",
+    "now": "现在",
+    "eventsTitle": "近期气味事件",
+    "eventsNone": "真实节点上尚无气味事件。",
+    "eventsUnnamed": "检测到 {count} 个气味事件，尚未命名。",
+    "eventsHint": "所有者可以在应用中节点的页面为事件命名。",
+    "namedByOwner": "由所有者命名",
+    "modelGuess": "模型猜测 · {percent}%",
+    "libraryEyebrow": "开放气味库",
+    "libraryTitle": "第一个诚实的气味模型所需要的数据",
+    "libraryLead": "气味模型的好坏取决于其已标注的多设备数据。在发布任何气味识别准确率之前，必须仅在真实硬件上达成以下目标。",
+    "libraryUnavailable": "气味库暂时不可用。",
+    "goalNodes": "活跃的真实节点",
+    "goalNodesDetail": "过去 24 小时内有上传，分布在至少 5 个城市。",
+    "goalLabels": "所有者标注的气味事件",
+    "goalLabelsDetail": "由节点所有者命名并经钱包签名的事件。",
+    "goalSessions": "已接受的采样会话",
+    "goalSessionsDetail": "通过完整性和物理检查的录制。",
+    "goalSessionsRejected": "通过完整性和物理检查的录制（目前已拒绝 {count} 个）。",
+    "goalSmells": "由 {count} 个以上节点录制的气味",
+    "goalSmellsDetail": "这使模型能够在从未见过的开发板上接受测试。",
+    "samplesTitle": "目前的样本",
+    "catalogue": "目录中共 {count} 种气味",
+    "samplesNone": "真实节点尚无已接受的样本。最初的录制将为所有人建立基线：一个空白、一个乙醇参照，然后是列表中的任意气味。",
+    "colSmell": "气味",
+    "colSessions": "会话",
+    "colNodes": "节点",
+    "samplesHow": "采样会话如何校验 →",
+    "roadmapEyebrow": "研究路线图",
+    "roadmapTitle": "每个阶段都有退出标准",
+    "roadmapLead": "我们在证据充分时才推进，而不是因为日历到了。",
+    "phaseDone": "已完成",
+    "phaseNow": "进行中",
+    "phaseLater": "之后",
+    "phases": [
+      {
+        "phase": "阶段 0",
+        "title": "稳定的硬件",
+        "status": "now",
+        "items": [
+          {
+            "text": "所有开发板升级到固件 0.4.1"
+          },
+          {
+            "text": "连续 7 天稳定上传"
+          },
+          {
+            "text": "所有仓库启用 CI",
+            "done": true
+          }
+        ]
+      },
+      {
+        "phase": "阶段 1",
+        "title": "扩充数据",
+        "status": "now",
+        "items": [
+          {
+            "text": "5 个城市共 25 个活跃节点"
+          },
+          {
+            "text": "500 个已标注事件"
+          },
+          {
+            "text": "300 个采样会话"
+          },
+          {
+            "text": "10 种气味，每种来自 5 个以上节点"
+          }
+        ]
+      },
+      {
+        "phase": "阶段 2",
+        "title": "开放数据与 API",
+        "status": "done",
+        "items": [
+          {
+            "text": "带 OpenAPI 规范的 Open API v1",
+            "done": true
+          },
+          {
+            "text": "免费密钥与公平限额",
+            "done": true
+          },
+          {
+            "text": "文档、指南与实时参考",
+            "done": true
+          },
+          {
+            "text": "带数据卡的每日 CSV + Parquet",
+            "done": true
+          },
+          {
+            "text": "Python 与 TypeScript SDK",
+            "done": true
+          }
+        ]
+      },
+      {
+        "phase": "阶段 3",
+        "title": "AI 模块",
+        "status": "now",
+        "items": [
+          {
+            "text": "A · air-anomaly 已上线，并在 Peaq 上验证",
+            "done": true
+          },
+          {
+            "text": "B–D，附模型卡与链上溯源"
+          },
+          {
+            "text": "公开的基准排行榜"
+          },
+          {
+            "text": "AI Studio：训练、评估、发布"
+          }
+        ]
+      },
+      {
+        "phase": "阶段 4",
+        "title": "社区与规模化",
+        "status": "later",
+        "items": [
+          {
+            "text": "为超越基准的标签和模型发放 tROINT"
+          },
+          {
+            "text": "人人可运行的 ROInt Verifier"
+          },
+          {
+            "text": "社区提交的模型"
+          },
+          {
+            "text": "审计，然后上线 Peaq 主网"
+          }
+        ]
+      }
+    ],
+    "methodEyebrow": "方法",
+    "methodTitle": "公开进行的科学",
+    "principles": [
+      {
+        "title": "跨开发板测试，而非单板内测试",
+        "detail": "模型评分时会留出整个节点和整个城市。随机划分会把某块板子的特性泄露到测试集中，使结果虚高。"
+      },
+      {
+        "title": "冻结的公开基准",
+        "detail": "每个模型都在同一个带哈希的数据集快照上报告结果。合成基准会明确标注为合成，并视为上限。"
+      },
+      {
+        "title": "每个版本都有模型卡",
+        "detail": "方法、训练数据、指标、已知失败情况，以及预期用途和不适用范围，随模型一起发布。"
+      },
+      {
+        "title": "可证明，而非承诺",
+        "detail": "每个版本的指纹都在 Peaq 上，任何人都能检查正在作答的模型是否就是已发布的那个。"
+      },
+      {
+        "title": "真实与模拟数据从不混用",
+        "detail": "开放模拟器用于开发工具。其数据处处有标记，绝不计入真实硬件上的结果。"
+      },
+      {
+        "title": "不是实验室仪器",
+        "detail": "MQ 传感器是定性的。输出是相对于每块板子自身基线的，绝不是浓度、空气质量指数或安全判断。"
+      }
+    ],
+    "questionsEyebrow": "开放问题",
+    "questionsTitle": "帮助我们回答这些问题",
+    "questionsLead": "每个问题都需要来自大量开发板的数据和严谨的方案。欢迎提出设计、分析和反证。",
+    "protocols": "研究方案",
+    "discuss": "在 GitHub 上讨论 ↗",
+    "questions": [
+      {
+        "title": "设备异质性",
+        "detail": "基于共享乙醇参照的校准能否让不同开发板之间具有可比性？"
+      },
+      {
+        "title": "时间与环境",
+        "detail": "温度、湿度、气流和传感器老化会使信号偏移多少？模型能否加以校正？"
+      },
+      {
+        "title": "未知气味",
+        "detail": "模型应如何说出\"我不知道\"，并把新气味交给人来判断，而不是瞎猜？"
+      },
+      {
+        "title": "标签可信度",
+        "detail": "当所有者意见不一时，跨节点的一致性和物理检查如何决定样本到底是什么？"
+      },
+      {
+        "title": "溯源",
+        "detail": "与签名文件相比，链上记录增加了什么，代价又是多少？"
+      }
+    ],
+    "joinEyebrow": "参与其中",
+    "joinTitle": "打造开放之鼻的四种方式",
+    "join": [
+      {
+        "title": "为气味事件命名",
+        "detail": "拥有节点？当它标记出事件时，说出你闻到了什么。每个标签都在训练开放模型。",
+        "link": "打开应用 →"
+      },
+      {
+        "title": "录制样本",
+        "detail": "用咖啡、伏特加、醋……进行五分钟的引导式会话，并与你的空白和乙醇参照比对。",
+        "link": "录制样本 →"
+      },
+      {
+        "title": "构建模型",
+        "detail": "下载每日数据集（CC BY 4.0），超越基准，并附上模型卡提交你的模型。",
+        "link": "获取数据 →"
+      },
+      {
+        "title": "使用模块",
+        "detail": "通过免费 API，用 Python、JavaScript 或 curl 对某个节点或你自己的读数调用 air-anomaly。",
+        "link": "API 文档 →"
+      }
+    ],
+    "moduleText": {
+      "air-anomaly": {
+        "name": "空气异常检测器",
+        "task": "判断某个节点当前的空气与其自身近期空气相比是否异常，以及从何时开始。",
+        "limits": "需要约 20 分钟的良好读数才能作出判断。它检测的是变化，而不是气味是什么或是否有害。数小时内的缓慢变化（天气、漂移）会按设计被吸收到基线中。MQ 读数是原始且未校准的。"
+      },
+      "smell-events": {
+        "name": "气味事件命名器",
+        "task": "将气味事件（高于节点自身基线的持续上升）归类为某个气味标签。",
+        "limits": "MQ 传感器是定性的，会随温湿度漂移；标签来自所有者的判断；每个标签的样例很少。"
+      }
+    },
+    "visualLabel": "传感器节点将签名读数发送给开放模型，模型的指纹记录在 Peaq 上。"
+  },
+  "support": {
+    "eyebrow": "支持本项目",
+    "title": "让开放之鼻",
+    "titleAccent": "保持开放",
+    "uses": [
+      {
+        "title": "服务器与数据",
+        "detail": "主机托管、数据库及其备份，以及每日开放数据集。"
+      },
+      {
+        "title": "域名与可用性",
+        "detail": "roint.network、监控，以及保持公开 API 免费。"
+      },
+      {
+        "title": "传感器套件",
+        "detail": "为新贡献者和学校提供 ESP32 开发板和传感器，让网络不止于买得起零件的人。"
+      },
+      {
+        "title": "研究",
+        "detail": "参照样本、校准硬件，以及迈向第一个诚实气味模型的工作。"
+      }
+    ],
+    "other": [
+      {
+        "title": "运行一个节点",
+        "detail": "一块 ESP32 加一个气体传感器，就能在地图上增加一个地点。",
+        "link": "添加节点 →"
+      },
+      {
+        "title": "为气味命名",
+        "detail": "为气味事件命名并录制样本，训练开放模型。",
+        "link": "打开应用 →"
+      },
+      {
+        "title": "贡献代码或文档",
+        "detail": "固件、合约、应用、翻译：一切都是开放的。",
+        "link": "贡献指南 →"
+      },
+      {
+        "title": "帮忙宣传",
+        "detail": "为仓库加星，并与创客和研究人员分享这个项目。",
+        "link": "在 GitHub 上加星 ↗"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "关于 ROInt",
+    "title": "让机器学会嗅觉，",
+    "titleAccent": "全程开放",
+    "lead": "ROInt（Real-time Olfactory Intelligence Network）是一个开放的研究项目。世界各地的人们自制低成本电子鼻，每一条读数都经过签名，并可在 Peaq 区块链上核验；数据和 AI 模型属于每一个人。",
+    "whyTitle": "为什么是嗅觉？",
+    "why": [
+      "气味承载着关于我们呼吸的空气、吃的食物和生活环境的信息，但机器在这方面依然很弱。好的电子鼻价格昂贵，背后的数据也大多不公开。",
+      "ROInt 反其道而行：人人花几美元就能自制的传感器、每次测量都有公开且可验证的记录，以及基于开放数据训练、评估结果诚实公开的模型。"
+    ],
+    "factsTitle": "目前进展",
+    "facts": [
+      {
+        "label": "阶段",
+        "value": "公开测试版"
+      },
+      {
+        "label": "区块链",
+        "value": "Peaq Agung testnet"
+      },
+      {
+        "label": "硬件",
+        "value": "ESP32 + MQ-135 / MQ-3"
+      },
+      {
+        "label": "许可证",
+        "value": "Apache-2.0 · CC BY 4.0"
+      }
+    ],
+    "principlesTitle": "我们的原则",
+    "principles": [
+      {
+        "title": "默认开放",
+        "detail": "代码、数据、模型和证明全部公开。代码采用 Apache-2.0，文档和开放数据集采用 CC BY 4.0。"
+      },
+      {
+        "title": "可验证，而非靠信任",
+        "detail": "每个节点都用其芯片上生成的密钥为读数签名，网络再将其封存到 Peaq 上，任何人都能亲自核验数据。"
+      },
+      {
+        "title": "对真实情况保持诚实",
+        "detail": "只有在真实硬件和真实数据上可用的功能，我们才称之为“已上线”。MQ 传感器只能做定性测量，我们会如实说明。"
+      },
+      {
+        "title": "由社区运营"
+      }
+    ],
+    "contactTitle": "联系我们",
+    "contactLead": "无论是问题咨询、科研合作、媒体采访、合作洽谈，还是只想打个招呼，都欢迎来信。每封邮件我们都会阅读。",
+    "emailButton": "发送邮件",
+    "copy": "复制地址",
+    "copied": "已复制",
+    "copyFailed": "复制失败",
+    "security": "发现了安全漏洞？请按照我们的安全政策私下报告。",
+    "securityLink": "安全政策",
+    "safety": "ROInt 绝不会通过邮件或私信向你索要钱款、助记词或私钥。",
+    "involvedTitle": "参与进来",
+    "involved": [
+      {
+        "title": "添加节点",
+        "detail": "一块 ESP32 加一个气体传感器，就能在地图上多一个点。"
+      },
+      {
+        "title": "阅读文档",
+        "detail": "了解网络、数据和证明如何运作。"
+      },
+      {
+        "title": "基于 API 开发",
+        "detail": "免费、开放地获取读数、证明和 AI 模块。"
+      },
+      {
+        "title": "支持项目"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "联系我们",
+    "title": "与",
+    "titleAccent": "ROInt 团队交流",
+    "lead": "一般问题、研究合作、媒体和合作伙伴都使用同一个地址。我们会阅读每一封邮件。错误和安全问题请使用下方更快的渠道。",
+    "emailLabel": "给我们写信",
+    "emailButton": "发送邮件",
+    "copy": "复制地址",
+    "copied": "已复制",
+    "copyFailed": "复制失败",
+    "safety": "ROInt 绝不会通过邮件或私信向你索要钱财、助记词或私钥。",
+    "topicsEyebrow": "选择主题",
+    "topicsTitle": "最快找到合适的人",
+    "topics": [
+      {
+        "title": "一般问题",
+        "detail": "关于项目、网络或如何参与的任何问题。",
+        "link": "发送留言"
+      },
+      {
+        "title": "研究合作",
+        "detail": "关于机器嗅觉的数据集、实验方案、传感器或联合研究。",
+        "link": "提出合作"
+      },
+      {
+        "title": "媒体",
+        "detail": "采访、报道以及关于 ROInt 的资料。标志可在品牌资源中找到。",
+        "link": "媒体联系"
+      },
+      {
+        "title": "合作伙伴",
+        "detail": "希望运行节点或使用数据的学校、创客空间、实验室和项目。",
+        "link": "洽谈合作"
+      },
+      {
+        "title": "错误与建议",
+        "detail": "网站、应用或节点出了问题？告诉我们发生了什么、在哪里。",
+        "link": "报告问题"
+      },
+      {
+        "title": "安全报告",
+        "detail": "发现漏洞？请私下报告，不要提交公开 issue。",
+        "link": "安全政策"
+      }
+    ],
+    "helpEyebrow": "自助",
+    "helpTitle": "节点或钱包需要帮助？",
+    "helpLead": "大多数设置问题都已有图文并茂的分步解答。",
+    "help": [
+      {
+        "title": "快速开始",
+        "detail": "组装、接线并烧录你的第一个节点。"
+      },
+      {
+        "title": "设置 MetaMask",
+        "detail": "创建钱包并连接到应用。"
+      },
+      {
+        "title": "添加 Peaq 测试网",
+        "detail": "网络参数、测试代币和 tROINT。"
+      },
+      {
+        "title": "开发者文档",
+        "detail": "开放 API、数据集和 SDK。"
+      }
+    ],
+    "allWays": "所有联系方式"
+  },
+  "faqPage": {
+    "title": "常见问题",
+    "lead": "大家关于 ROInt 的所有疑问：节点、奖励、区块链、开放数据，以及 ROInt 不是什么。",
+    "more": "还有问题？",
+    "moreLead": "给我们写信，或在 GitHub 上公开提问。"
+  },
+  "testnet": {
+    "pill": "测试网公测 · Peaq Agung",
+    "badge": "ROInt.network 运行在 Peaq Agung 测试网上。了解这意味着什么。"
+  },
+  "testnetPage": {
+    "title": "测试网 | ROInt.network",
+    "description": "ROInt 运行在 Peaq Agung 测试网上:真实的传感器和真实的数据、没有价值的测试奖励、未经审计的合约。网络信息、合约以及通往主网的路线。",
+    "eyebrow": "测试网",
+    "heading": "ROInt 运行在",
+    "headingAccent": "Peaq Agung 测试网上",
+    "lead": "网络、节点和数据都是真实的,奖励仅用于测试。这里说明这意味着什么、网络信息,以及上主网之前需要完成的事情。",
+    "addNode": "添加你的节点 →",
+    "addWallet": "把测试网添加到钱包",
+    "meansEyebrow": "这意味着什么",
+    "meansTitle": "真实的网络,测试的奖励",
+    "means": [
+      {
+        "title": "真实的硬件,真实的数据",
+        "detail": "节点是装有真实气体传感器的真实 ESP32 开发板。它们签名的读数、证明和开放数据集都是真实的研究数据。"
+      },
+      {
+        "title": "测试奖励,没有价值",
+        "detail": "tROINT 是测试代币。它没有货币价值,不出售,也不代表对任何未来代币的承诺。"
+      },
+      {
+        "title": "可能会变更或重置",
+        "detail": "奖励规则、合约和测试网余额可能会随着我们的学习而变更或重置,例如在升级合约时。"
+      },
+      {
+        "title": "合约未经审计",
+        "detail": "智能合约是开源的,但还没有经过安全审计。审计会在任何主网上线之前完成。"
+      }
+    ],
+    "networkEyebrow": "网络",
+    "networkTitle": "网络信息与合约",
+    "walletGuide": "钱包设置分步指南 →",
+    "unavailable": "暂时无法显示网络信息。请参阅",
+    "walletGuideShort": "钱包指南",
+    "fields": {
+      "name": "网络名称",
+      "chainId": "链 ID",
+      "rpc": "RPC URL",
+      "currency": "货币",
+      "explorer": "区块浏览器",
+      "testTokens": "测试代币",
+      "faucet": "从水龙头领取 {currency} ↗"
+    },
+    "contracts": {
+      "registry": "每个节点的芯片密钥和所有者",
+      "token": "测试奖励代币",
+      "distributor": "每日奖励根与领取",
+      "notDeployed": "未部署",
+      "source": "GitHub 上的合约源码 ↗"
+    },
+    "roadEyebrow": "通往主网",
+    "roadTitle": "准备好了才上主网,不会提前",
+    "road": [
+      {
+        "title": "公开测试网",
+        "detail": "真实节点、签名数据、Peaq Agung 上的证明、测试奖励、开放数据集和 API。"
+      },
+      {
+        "title": "扩大与加固",
+        "detail": "更多城市的更多节点、稳定的固件、更多传感器,以及公开运行中积累的经验。"
+      },
+      {
+        "title": "安全审计",
+        "detail": "对合约进行独立审计,并公开审计报告。"
+      },
+      {
+        "title": "Peaq 主网",
+        "detail": "只在审计之后、网络准备就绪时才上线。目前没有日期,在证据充分之前我们也不会定日期。"
+      }
+    ],
+    "status": {
+      "now": "现在",
+      "next": "下一步",
+      "later": "以后"
+    },
+    "termsBefore": "使用 ROInt 即表示你同意涵盖测试网和 tROINT 的",
+    "terms": "使用条款",
+    "termsAfter": "。"
+  },
+  "useCasesPage": {
+    "title": "应用场景 | ROInt.network",
+    "description": "低成本电子鼻组成的开放网络可以在哪里发挥作用,按国家整理:当地情况、最有用的首个应用、所属领域、准备程度以及在线节点。",
+    "eyebrow": "应用场景",
+    "heading": "一个面向全球的开放之鼻能帮上忙的地方",
+    "lead": "{count} 个国家,每个一行:当地情况、最有用的首个应用和准备程度。在地图或表格中选择一个国家。",
+    "partner": "成为合作伙伴 →",
+    "liveNetwork": "实时网络",
+    "limitsTitle": "ROInt 是什么,不是什么",
+    "limits": [
+      {
+        "label": "它是",
+        "text": "一个低成本气体传感器网络,展示变化、规律和气味事件,每一条读数都经过签名、可以验证。"
+      },
+      {
+        "label": "它不是",
+        "text": "经过认证的仪器:不给出浓度,没有空气质量指数,也绝不能用作安全或燃气泄漏报警。"
+      },
+      {
+        "label": "下一步",
+        "text": "温度和湿度、漂移校准以及更多传感器类型,这会让标记为“需要新传感器”的应用成为可能。"
+      }
+    ],
+    "ctaEyebrow": "合作伙伴与资助方",
+    "ctaTitle": "把 ROInt 带到你的城市、农场、实验室或学校",
+    "ctaText": "我们在寻找试点合作伙伴、研究合作者、资助机构以及传感器套件的资助方。ROInt 是开源的;没有代币销售,tROINT 也不是投资。",
+    "ctaButton": "洽谈合作 →",
+    "ctaSupport": "支持这个项目",
+    "ui": {
+      "countries": "国家",
+      "liveNodes": "在线节点",
+      "search": "搜索国家或应用…",
+      "searchLabel": "搜索国家和应用",
+      "allRegions": "所有地区",
+      "allSectors": "所有领域",
+      "region": "地区",
+      "sector": "领域",
+      "countOne": "{count} 个国家",
+      "countMany": "{count} 个国家",
+      "reset": "重置筛选",
+      "mapLabel": "{count} 个国家的世界地图",
+      "situation": "情况",
+      "helps": "ROInt 如何帮助",
+      "beFirst": "成为第一个",
+      "pilotIn": "在{country}开展试点 →",
+      "country": "国家",
+      "readiness": "准备程度",
+      "nodes": "节点",
+      "empty": "没有匹配的国家。试试减少筛选条件。",
+      "pilotSubject": "{country}试点",
+      "yourCountry": "你的国家"
+    },
+    "readiness": {
+      "today": {
+        "label": "现在可用",
+        "detail": "使用现有的节点和软件即可。"
+      },
+      "pilot": {
+        "label": "可以试点",
+        "detail": "有当地合作伙伴和研究方案即可开始。"
+      },
+      "future": {
+        "label": "需要新传感器",
+        "detail": "需要路线图中的校准传感器或额外传感器。"
+      }
+    },
+    "regions": {
+      "South Asia": "南亚",
+      "Southeast Asia": "东南亚",
+      "East Asia": "东亚",
+      "Oceania": "大洋洲",
+      "Africa": "非洲",
+      "Middle East": "中东",
+      "Europe": "欧洲",
+      "Americas": "美洲"
+    },
+    "sectors": {
+      "City air": "城市空气",
+      "Fire and smoke": "火灾与烟雾",
+      "Food and farming": "食品与农业",
+      "Odour nuisance": "异味扰民",
+      "Indoor air": "室内空气",
+      "Education": "教育",
+      "Research and AI": "研究与 AI"
+    },
+    "entries": {
+      "NP": {
+        "situation": "加德满都谷地的交通、砖窑和露天焚烧;山区家庭的发酵食品。",
+        "use": "覆盖加德满都和博卡拉的空气变化与已命名气味事件的社区地图。"
+      },
+      "IN": {
+        "situation": "北方城市的冬季雾霾,官方监测站彼此相距很远。",
+        "use": "密集的社区监测网,显示监测站之间空气何时何地发生变化。"
+      },
+      "BD": {
+        "situation": "达卡的砖窑和交通,以及潮湿的食品储存。",
+        "use": "记录砖窑带周边带时间戳的烟雾和异味事件,并上链封存。"
+      },
+      "PK": {
+        "situation": "拉合尔的冬季雾霾季和秸秆焚烧。",
+        "use": "用低成本节点同时确定许多城镇的焚烧时段。"
+      },
+      "ID": {
+        "situation": "泥炭地火灾和开荒烧林带来的季节性烟霾。",
+        "use": "在许多城镇检测烟霾事件并整理时间线。"
+      },
+      "VN": {
+        "situation": "河内的冬季污染;发酵是日常饮食文化。",
+        "use": "学习鱼露、市场和发酵的气味特征。"
+      },
+      "TH": {
+        "situation": "清迈的焚烧季,每年二月到四月。",
+        "use": "焚烧季期间的社区烟雾事件地图。"
+      },
+      "PH": {
+        "situation": "马尼拉大都会的拥堵交通和非正规垃圾焚烧。",
+        "use": "与学校和社区(barangay)共建的街区空气变化地图。"
+      },
+      "KR": {
+        "situation": "公众对细颗粒物和室内空气高度关注。",
+        "use": "借助颗粒物和气候传感器开展室内外空气研究。"
+      },
+      "JP": {
+        "situation": "领先的电子鼻研究,以及对室内空气质量的重视。",
+        "use": "供机器嗅觉实验室测试的开放、多设备气味数据。"
+      },
+      "KE": {
+        "situation": "潮湿的粮食和农产品储存造成的采后损失。",
+        "use": "通过仓内酒精和 VOC 读数上升,及早发现腐败迹象。"
+      },
+      "NG": {
+        "situation": "尼日尔三角洲的天然气火炬燃烧和快速扩张的城市。",
+        "use": "任何人都能验证的火炬燃烧异味事件社区记录。"
+      },
+      "GH": {
+        "situation": "阿克拉附近露天焚烧电子垃圾。",
+        "use": "社区节点提供的带时间戳的烟雾事件证据。"
+      },
+      "ET": {
+        "situation": "咖啡的发源地;各种规模的烘焙和加工。",
+        "use": "为开放数据集记录咖啡加工的气味特征。"
+      },
+      "EG": {
+        "situation": "开罗的交通,以及三角洲地区季节性的稻草焚烧。",
+        "use": "整个尼罗河三角洲的季节性烟雾时间线。"
+      },
+      "TR": {
+        "situation": "大型食品市场、香料贸易和快速扩张的城市。",
+        "use": "来自市场、用于模型训练的开放气味数据。"
+      },
+      "NL": {
+        "situation": "集约化畜牧场周边长期存在的异味扰民问题。",
+        "use": "农场周边多个节点提供的可验证异味事件记录。"
+      },
+      "DE": {
+        "situation": "严格的室内空气指导标准和活跃的创客社区。",
+        "use": "学校和大学制作并研究节点的项目。"
+      },
+      "FR": {
+        "situation": "香水产业和污水异味投诉。",
+        "use": "利用大量廉价设备开展气味识别研究。"
+      },
+      "IT": {
+        "situation": "小型生产者的葡萄酒和奶酪发酵。",
+        "use": "用 MQ-3 酒精传感器观察发酵过程。"
+      },
+      "US": {
+        "situation": "西部的山火烟雾和炼油厂周边社区。",
+        "use": "为居民和研究人员提供可验证的烟雾和异味时间线。"
+      },
+      "BR": {
+        "situation": "亚马孙火灾季和大规模农产品储存。",
+        "use": "由社区节点绘制的火灾季烟雾地图。"
+      },
+      "CN": {
+        "situation": "北方城市冬季供暖带来的雾霾，以及丰富的发酵食品文化。",
+        "use": "来自市场和发酵过程的开放气味数据，用于在多种设备上训练模型。"
+      },
+      "SG": {
+        "situation": "人口稠密的城市，季节性烟霾，大学研究实力雄厚。",
+        "use": "大学研究：把许多廉价电子鼻放在一起对比。"
+      },
+      "MY": {
+        "situation": "泥炭火灾带来的季节性烟霾，以及棕榈油厂周边的气味。",
+        "use": "来自众多城镇的烟霾和油厂气味事件时间线。"
+      },
+      "LK": {
+        "situation": "山区的茶叶萎凋与加工；科伦坡的交通。",
+        "use": "茶叶加工从鲜叶到干燥的气味特征。"
+      },
+      "AU": {
+        "situation": "丛林火灾烟雾和计划内的减灾焚烧。",
+        "use": "为焚烧区附近城镇记录烟雾到达的时间线。"
+      },
+      "GB": {
+        "situation": "垃圾填埋场和污水处理厂附近的气味投诉；公民科学活跃。",
+        "use": "居民在填埋场和处理厂附近记录的气味日志，带链上时间戳。"
+      },
+      "ES": {
+        "situation": "橄榄油厂、大型养猪场和夏季山火。",
+        "use": "农场和易火区周边的气味与烟雾事件记录。"
+      },
+      "PT": {
+        "situation": "中部和北部的夏季森林火灾。",
+        "use": "来自村庄节点的烟雾事件时间线。"
+      },
+      "CA": {
+        "situation": "每年夏天跨省飘散的山火烟雾。",
+        "use": "来自远离官方监测站的社区节点的烟雾到达时间线。"
+      },
+      "MX": {
+        "situation": "墨西哥城的交通与臭氧污染事件；春季农业焚烧。",
+        "use": "一座超大城市按街区绘制的空气变化地图。"
+      },
+      "CO": {
+        "situation": "安第斯山区小农场种植和加工的咖啡。",
+        "use": "咖啡发酵与干燥过程的气味特征。"
+      },
+      "AR": {
+        "situation": "葡萄酒产区、大型粮仓和肉牛育肥场。",
+        "use": "用 MQ-3 和 MQ-135 节点监测葡萄酒发酵和储存的谷物。"
+      },
+      "ZA": {
+        "situation": "高地草原的燃煤电厂和工业；开普地区的葡萄酒。",
+        "use": "工业区附近的社区烟雾与气味记录，任何人都可以核验。"
+      },
+      "MA": {
+        "situation": "香料市场、非斯的制革厂和橄榄加工。",
+        "use": "来自市场和制革厂的开放气味数据，用于训练模型。"
+      },
+      "SA": {
+        "situation": "炎热的气候和大型椰枣仓库。",
+        "use": "储存的椰枣和食品出现变质的早期迹象。"
+      },
+      "AE": {
+        "situation": "一年中大部分时间待在封闭的空调建筑里。",
+        "use": "办公室、住宅和学校的室内空气变化记录。"
+      }
+    }
+  },
+  "leaderboardPage": {
+    "title": "排行榜 | ROInt.network",
+    "description": "按在 Peaq Agung 测试网上用有效传感器数据获得的测试奖励,对贡献者进行排名。",
+    "pill": "奖励 · Peaq Agung 测试网",
+    "heading": "贡献者",
+    "headingAccent": "排行榜",
+    "lead": "每一次有效上传都会为节点所属的钱包赚取 tROINT。收益每天发布到 Peaq,并在应用中链上领取。",
+    "addNode": "添加你的节点 →",
+    "howRewards": "奖励规则",
+    "climbEyebrow": "如何提升排名",
+    "climbTitle": "只有好数据才有奖励。",
+    "climbLead": "奖励取决于真实传感器的有效读数,而不是算力或质押。让节点保持通电、联网,并使用最新固件。",
+    "fullMath": "查看完整的奖励计算、示例和所有链上交易 →",
+    "tiersTitle": "等级",
+    "tiersLead": "等级取决于钱包累计获得的 tROINT。",
+    "noRewardTitle": "哪些情况没有奖励",
+    "setupLink": "设置一个能获得奖励的节点 →",
+    "ctaEyebrow": "测试网赛季",
+    "ctaTitle": "让你的节点登上排行榜",
+    "ctaText": "一块 ESP32、一个气体传感器和浏览器烧录工具就够了。tROINT 是没有货币价值的测试代币。",
+    "ctaWallet": "设置钱包",
+    "rates": {
+      "unavailable": "暂时无法显示当前奖励标准。",
+      "paused": "网络运营方已暂停奖励。上传仍会被记录。",
+      "perUpload": "每次有效上传",
+      "perUploadNote": "节点默认每 10 秒上传一次。",
+      "cap": "每个节点每日上限",
+      "capNote": "每天 00:00 UTC 重置。",
+      "firmware": "最低固件版本",
+      "firmwareNote": "旧版本开发板的数据会被保存,但不会获得奖励。"
+    },
+    "noReward": [
+      {
+        "title": "预热中",
+        "detail": "传感器加热器在通电后需要几分钟。读数会保存,但没有奖励。"
+      },
+      {
+        "title": "读数卡住",
+        "detail": "连续多次上传都是同一个数值,看起来像接线松动或输入冻结。"
+      },
+      {
+        "title": "满量程或无信号",
+        "detail": "读数停在量程最顶端或最底端,说明传感器没有在测量。"
+      },
+      {
+        "title": "固件过旧",
+        "detail": "低于网络最低固件版本的开发板,数据会保存,但从不计入。"
+      },
+      {
+        "title": "超出每日上限",
+        "detail": "每个节点每个 UTC 日都有奖励上限,所以单个高速节点无法独占。"
+      }
+    ],
+    "board": {
+      "contributors": "贡献者",
+      "earned": "已获得 tROINT",
+      "uploads": "有效上传",
+      "countries": "国家",
+      "live": "实时 · 每 15 秒更新",
+      "ranking": "排名",
+      "wallets": "钱包",
+      "all": "全部",
+      "real": "真实",
+      "simulated": "模拟",
+      "find": "查找钱包",
+      "findPlaceholder": "查找钱包 (0x…)",
+      "simulatedNote": "模拟钱包只在链下获得奖励,它们的 tROINT 永远无法领取。",
+      "unavailable": "排行榜暂时不可用。",
+      "emptyTitle": "还没有奖励",
+      "emptyText": "第一次有效上传的钱包会排在第 1 名。",
+      "rank": "排名",
+      "wallet": "钱包",
+      "tier": "等级",
+      "nodes": "节点",
+      "you": "你",
+      "noMatch": "没有与“{query}”匹配的钱包。",
+      "top3": "前三名",
+      "podiumMeta": "{uploads} 次有效上传 · {nodes} 个节点",
+      "openSpot": "空位",
+      "loading": "加载中…",
+      "claimSpot": "添加节点来占据这个位置 →"
+    }
+  },
+  "whitepaperPage": {
+    "title": "研究提案 | ROInt.network",
+    "description": "ROInt 研究提案:由低成本电子鼻组成的网络,能否在不同设备、地点和时间下可靠地识别气味?已经建成了什么,还有什么未经证明,以及我们将如何验证。",
+    "pill": "研究提案 · 0.2 版",
+    "heading": "廉价传感器能学会",
+    "headingAccent": "闻气味",
+    "headingEnd": "吗?",
+    "lead": "ROInt 想知道:一个遍布全球的低成本电子鼻网络,能否在不同设备、地点和时间下可靠地识别气味。本页说明已经建成了什么、还有什么未经证明,以及我们计划如何验证。",
+    "readQuestions": "阅读研究问题 →",
+    "seeAi": "查看 AI 工作",
+    "factsLabel": "研究进展",
+    "questionTitle": "核心问题",
+    "question": "一个由低成本电子鼻组成的分布式网络,如何在不同的传感器、设备、环境和季节下可靠地识别气味?",
+    "questionText": "好的电子鼻要花几千美元,并且只在一个实验室、一台设备上训练,数据也很少公开。廉价的气体传感器随处可见,但每一个的读数都略有不同,还会随时间漂移。如果许多地方的大量传感器都公开、诚实地记录,这些差异就会成为研究的对象,而不是需要掩盖的东西。",
+    "questionNote": "这是一份研究提案,不是成果报告。网络现在正在运行并收集数据;目前还没有经过验证的气味模型,在验证之前我们会一直如实说明。",
+    "statusTitle": "目前进展",
+    "builtTitle": "已建成并在运行",
+    "openTitle": "尚待证明",
+    "planTitle": "我们将验证什么",
+    "planLead": "每个问题都有一个可能失败的检验。方法、代码和数据都会公开,方便他人核对结论。",
+    "hardwareTitle": "硬件路线",
+    "hardwareLead": "从任何人花几美元就能买到的零件开始,只有在数据表明需要时才增加传感器。",
+    "hardwareGuide": "硬件指南 →",
+    "readTitle": "阅读详情",
+    "facts": [
+      {
+        "label": "阶段",
+        "value": "公开测试版,正在收集数据"
+      },
+      {
+        "label": "硬件",
+        "value": "ESP32 + MQ-135 / MQ-3"
+      },
+      {
+        "label": "区块链",
+        "value": "Peaq Agung 测试网"
+      },
+      {
+        "label": "气味模型",
+        "value": "尚未验证"
+      }
+    ],
+    "built": [
+      "装有 MQ-135 和 MQ-3 传感器的 ESP32 节点,接线已在真实开发板上验证",
+      "读数由每块芯片自己的密钥签名,到达时校验,并标注质量",
+      "每次上传都封存进 Peaq 上的默克尔根;每天发布为开放数据集",
+      "自动检测气味事件,以及基于节点主人标注训练的第一个模型",
+      "免费的 API,任何人都可以下载数据并重复分析"
+    ],
+    "open": [
+      "廉价的 MQ 传感器在不同设备之间能否给出可重复的信号",
+      "温度、湿度和传感器老化会让读数变化多少",
+      "在一个地方训练的模型,换个地方是否仍然有效",
+      "需要多少条已标注事件,预测才开始有用",
+      "与只用签名文件相比,区块链记录是否值得它的成本"
+    ],
+    "questions": [
+      {
+        "title": "跨设备识别",
+        "detail": "用部分节点训练的模型,能否在从未见过的节点上认出同一种气味?我们按整台设备留出数据来检验,而不是随机抽取读数。"
+      },
+      {
+        "title": "漂移与环境条件",
+        "detail": "读数会随温度、湿度和传感器使用时间变化多少?加入 BME280 记录环境条件,就能测量并校正。"
+      },
+      {
+        "title": "数据质量",
+        "detail": "哪些检查能发现卡住、饱和、预热中或伪造的读数?每个标记及其规则都公开,任何人都可以质疑阈值。"
+      },
+      {
+        "title": "未知气味",
+        "detail": "当某个模式与模型已知的任何气味都不匹配时,它应该如实说明并请求标注,而不是硬猜。"
+      },
+      {
+        "title": "社区标注",
+        "detail": "节点主人给出的标注有多可靠?通过有引导的采样环节,按固定流程记录已知样本来核对。"
+      },
+      {
+        "title": "账本值得吗?",
+        "detail": "我们把 Peaq 上的承诺与普通签名清单进行比较,看成本、延迟、隐私以及他人审计的难易程度。"
+      }
+    ],
+    "hardware": [
+      {
+        "label": "现在:",
+        "text": "装有 MQ-135 和 MQ-3 的 ESP32 或 ESP32-S3。这些传感器是定性的:它们显示变化和规律,而不是浓度。"
+      },
+      {
+        "label": "下一步:",
+        "text": "加入测量温度和湿度的 BME280,以及漂移校准。"
+      },
+      {
+        "label": "以后:",
+        "text": "BME688 等传感器阵列,在同样的样本上与 MQ 基线进行比较。"
+      }
+    ],
+    "read": [
+      {
+        "title": "研究问题",
+        "detail": "完整列表,以及什么才算是答案。"
+      },
+      {
+        "title": "研究规程",
+        "detail": "如何采集样本,让结果可以重复。"
+      },
+      {
+        "title": "AI:为气味命名",
+        "detail": "事件、特征、模型以及已知的局限。"
+      },
+      {
+        "title": "数据溯源",
+        "detail": "链上证明能说明什么,不能说明什么。"
+      }
+    ]
+  },
+  "engage": {
+    "feedback": {
+      "button": "反馈",
+      "title": "ROInt 用起来怎么样？",
+      "lead": "告诉我们哪里难懂、哪里出错、还缺什么。每条消息我们都会读。",
+      "ratingLabel": "你的体验",
+      "ratings": {
+        "bad": "不好",
+        "ok": "一般",
+        "great": "很好"
+      },
+      "messageLabel": "我们需要知道什么？",
+      "messagePlaceholder": "你尝试了什么，结果如何？",
+      "emailLabel": "邮箱（如需回复）",
+      "send": "发送反馈",
+      "sending": "发送中…",
+      "thanks": "谢谢。你的反馈会直接送到团队手中。",
+      "close": "关闭",
+      "error": "发送失败。请重试，或写信至 hello@roint.network。"
+    },
+    "contactForm": {
+      "title": "给我们留言",
+      "lead": "选择一个主题，消息会转给合适的人。我们通常在两个工作日内回复。",
+      "topicLabel": "主题",
+      "topics": {
+        "question": "一般问题",
+        "research": "研究合作",
+        "press": "媒体",
+        "partnership": "合作伙伴",
+        "funding": "资金或资助",
+        "bug": "问题或建议"
+      },
+      "nameLabel": "姓名（可选）",
+      "emailLabel": "你的邮箱",
+      "messageLabel": "留言",
+      "send": "发送留言",
+      "sending": "发送中…",
+      "thanks": "谢谢。我们会回复到 {email}。",
+      "error": "发送失败。请重试，或写信至 hello@roint.network。",
+      "privacy": "你的邮箱仅用于回复你。",
+      "privacyLink": "隐私政策",
+      "or": "更想用邮件？"
+    },
+    "newsletter": {
+      "title": "每月网络报告",
+      "lead": "新节点和新国家、AI 学到了什么，以及捐款的去向。每月一封邮件。",
+      "label": "邮箱地址",
+      "placeholder": "you@example.com",
+      "button": "订阅",
+      "thanks": "订阅成功。下一期报告将在月初送达。",
+      "error": "请检查邮箱地址后重试。",
+      "note": "不发垃圾邮件，一键退订。"
+    },
+    "community": {
+      "title": "加入社区",
+      "lead": "提问、展示你的节点，并关注网络的成长。",
+      "discord": "Discord",
+      "discordDetail": "提问、展示你的节点、结识其他创客。",
+      "online": "{n} 人在线",
+      "x": "X",
+      "xDetail": "新闻、网络里程碑和新数据集。",
+      "github": "GitHub",
+      "githubDetail": "代码、问题和手册。",
+      "soon": "我们的 Discord 和 X 即将开放。"
+    },
+    "involved": {
+      "eyebrow": "参与进来",
+      "title": "帮助开放之鼻成长的四种方式",
+      "cards": [
+        {
+          "title": "运行节点",
+          "detail": "一块 ESP32 加一个气体传感器，就能在地图上新增一个地点并获得测试奖励。",
+          "link": "添加节点"
+        },
+        {},
+        {
+          "title": "一起建设",
+          "detail": "固件、文档、翻译和研究向所有人开放。",
+          "link": "贡献指南"
+        },
+        {
+          "title": "告诉我们该修什么",
+          "detail": "两分钟的反馈，决定我们接下来做什么。",
+          "link": "提交反馈"
+        }
+      ]
+    },
+    "spotlight": {
+      "close": "关闭",
+      "later": "稍后",
+      "proofs": "亲自核实",
+      "kinds": {
+        "milestone": "里程碑",
+        "release": "新版本",
+        "partner": "合作",
+        "award": "奖项"
+      }
+    }
+  },
+  "guidePage": {
+    "title": "ROInt 如何运作：完整指南",
+    "description": "ROInt 指南：为什么需要开放的气味网络、节点如何连接、什么是有效数据、样本和奖励如何运作、哪些内容写入 Peaq 区块链，以及每一笔交易的说明。",
+    "eyebrow": "ROInt 指南",
+    "heading": "",
+    "headingAccent": "开放之鼻",
+    "headingEnd": "如何运作",
+    "lead": "一切尽在一处：从你桌上一个 10 美元的传感器，到一条签名读数、Peaq 区块链上的一份证明、你钱包里的一笔奖励，以及任何人都能使用的开放数据集。可以从头读到尾，也可以直接跳到某一章。",
+    "meta": "阅读约 15 分钟",
+    "tocLabel": "章节",
+    "chapters": [
+      "为什么气味需要开放网络",
+      "ROInt 是一个 DePIN",
+      "四个层级",
+      "节点：为什么选 ESP32",
+      "连接你的节点",
+      "重新连接、重新接线、更新",
+      "什么算有效数据",
+      "采集气味样本",
+      "赚取和领取奖励",
+      "哪些内容上链",
+      "每一笔交易的说明",
+      "为什么选 Peaq，数据存在哪里",
+      "亲自核实"
+    ],
+    "screenshot": "ROInt 应用截图",
+    "why": {
+      "lead": "每个厨房、街道、市场和季节的气味都不一样。机器至今仍分辨不出这些气味，因为可供学习的数据并不公开。",
+      "paragraphs": [
+        "好的电子鼻要花上数千美元，而且只在一个实验室、用一台设备训练。它们的数据是封闭的。在一个房间训练出的模型，到下一座城市就失灵了。",
+        "ROInt 反其道而行之：在真实地点部署成千上万个廉价传感器，每条读数都签名并公开，模型开放，任何人都能测试。目标是建立全球第一个开放的气味数据集。"
+      ],
+      "usesTitle": "可以帮上忙的地方",
+      "uses": [
+        {
+          "title": "食物新鲜度",
+          "detail": "食物变质远在肉眼可见之前就会释放气体。开放数据可以教会廉价传感器在市场和厨房里察觉这一点。"
+        },
+        {
+          "title": "异味投诉",
+          "detail": "垃圾填埋场、养殖场和工厂造成的异味，人们会投诉却难以证明。一张由签名读数组成的地图能为社区提供证据。"
+        },
+        {
+          "title": "烟雾和泄漏",
+          "detail": "烟雾、溶剂和燃油蒸气会改变空气，廉价传感器可以发出提示，作为早期线索，而不是警报。"
+        },
+        {
+          "title": "科研和学校",
+          "detail": "研究人员能获得来自许多国家的真实数据；学生动手搭建节点，学习电子、数据和 AI。"
+        }
+      ],
+      "honest": "坦诚的局限：如今的传感器只能显示空气发生了变化，并不能准确说出是哪种物质。ROInt 是一个研究网络，不是安全设备。"
+    },
+    "depin": {
+      "lead": "DePIN 指去中心化物理基础设施网络：真实的硬件由许多人拥有，由网络协调，并由区块链让这些工作可被验证。",
+      "points": [
+        {
+          "title": "硬件归大家所有",
+          "detail": "没有公司去安装传感器。参与者在自己住的地方搭建并运行节点，所以网络可以在任何地方生长。"
+        },
+        {
+          "title": "网络负责核查",
+          "detail": "每条读数都由生成它的芯片签名，并在到达时核查。伪造、重放和损坏的传感器都不算数。"
+        },
+        {
+          "title": "区块链让大家保持诚实",
+          "detail": "数据的证明、节点归属和奖励都公开在 Peaq 上。任何人，包括我们，都无法悄悄修改。"
+        }
+      ],
+      "note": "与许多 DePIN 不同，ROInt 没有代币销售，也没有投资者。tROINT 是测试网上的测试奖励，没有任何货币价值。"
+    },
+    "layers": {
+      "lead": "一条读数会经过四个层级。每一层只做一件事，而且任何人都能核查。",
+      "items": [
+        {
+          "title": "ROInt 节点",
+          "detail": "带气体传感器的 ESP32 每 10 秒读取一次空气，并用一把永不离开芯片的密钥为每条读数签名。"
+        },
+        {
+          "title": "网络服务器",
+          "detail": "核查每条读数的签名、时间和质量，识别气味事件，并维护奖励账本。"
+        },
+        {
+          "title": "Peaq 区块链",
+          "detail": "保存证明：每 10 分钟一次新上传的 Merkle 根、节点身份、每日数据集和奖励根。"
+        },
+        {
+          "title": "开放数据与 AI",
+          "detail": "每日数据集（CSV 和 Parquet）、免费 API，以及指纹记录在链上的开放模型。"
+        }
+      ],
+      "packet": "签名读数"
+    },
+    "node": {
+      "lead": "ROInt 节点是一个小型传感设备：一块 ESP32 开发板，加一到两个 MQ 气体传感器。它是数据节点，不是区块链节点：不存储也不验证链。",
+      "whyTitle": "为什么选 ESP32",
+      "why": [
+        {
+          "title": "只要几美元",
+          "detail": "一块板约 5 美元，一个传感器约 3 美元，任何人在任何地方都能加入。"
+        },
+        {
+          "title": "自带 Wi-Fi",
+          "detail": "无需额外模块：节点直接通过你家的 Wi-Fi 上传。"
+        },
+        {
+          "title": "能守住秘密",
+          "detail": "它的硬件随机数发生器在首次开机时生成节点密钥，密钥保存在芯片的受保护存储中。正是这把密钥让每条读数可信。"
+        },
+        {
+          "title": "在浏览器里刷写",
+          "detail": "用 Chrome 或 Edge 通过 USB 安装固件，大约一分钟。无需安装任何工具。"
+        }
+      ],
+      "sensorsTitle": "传感器",
+      "sensors": [
+        {
+          "title": "MQ-135",
+          "detail": "对氨、烟雾和苯类气体有反应：烹饪、交通、燃烧、清洁用品。"
+        },
+        {
+          "title": "MQ-3",
+          "detail": "主要对酒精类气体有反应：消毒液、香水、啤酒、烈酒、汽油。"
+        }
+      ],
+      "inside": "固件做的事：生成芯片密钥，通过签名挑战证明这块板是真的，读取传感器，为每次上传签名，Wi-Fi 断开时保存约 12 小时的读数，需要更换 Wi-Fi 时开启一个设置热点。",
+      "next": "接下来：温湿度传感器（BME280），然后是 BME688 气体传感器。"
+    },
+    "connect": {
+      "lead": "大约 15 分钟，在浏览器里完成，开发板用 USB 连接。应用会引导每一步，并为你的具体零件画出接线图。",
+      "steps": [
+        {
+          "title": "选择零件",
+          "detail": "选择经典 ESP32 或 ESP32-S3，以及 MQ-135、MQ-3 或两者都要。应用会为你的引脚画出接线图，包括保护开发板的两个电阻。"
+        },
+        {
+          "title": "接线",
+          "detail": "用独立的 5 V 电源给传感器加热器供电，把所有地线连在一起，再通过电阻分压器把传感器输出接到开发板。"
+        },
+        {
+          "title": "刷写并测试",
+          "detail": "在 Chrome 或 Edge 中通过 USB 安装节点固件。实时读数立即出现，你能看到传感器在响应。"
+        },
+        {
+          "title": "证明硬件",
+          "detail": "开发板用芯片密钥签署一次性挑战。这证明这块具体的实体板确实归你认领。"
+        },
+        {
+          "title": "命名并认领",
+          "detail": "选一个名字、头像和城市级位置，然后用钱包签名。网络会在 Peaq 上注册节点，并替你支付费用。"
+        },
+        {
+          "title": "上线",
+          "detail": "输入你的 Wi-Fi。节点发送第一次签名上传，并出现在实时地图上。"
+        }
+      ],
+      "need": "你需要：一块 ESP32 开发板、一个 MQ-135 或 MQ-3 模块、两个电阻（12 kΩ 和 20 kΩ）、一根 USB 数据线、Chrome 或 Edge，以及 MetaMask 之类的钱包。",
+      "cta": "添加你的节点",
+      "caption": "应用中的添加节点流程：选择开发板和传感器，然后接线、测试、命名并上线。"
+    },
+    "reconnect": {
+      "lead": "你的节点永远保持同一个 ID，因为 ID 来自芯片密钥。停电、换 Wi-Fi 和固件更新都不会改变它。",
+      "head": [
+        "情况",
+        "怎么做",
+        "会发生什么"
+      ],
+      "rows": [
+        [
+          "新路由器或新的 Wi-Fi 密码",
+          "按住 BOOT 键 3 秒。用手机连接 ROInt-xxxxxx 热点并选择你的网络。或者：应用 → 添加节点 → 我已有的节点 → 更改 Wi-Fi。",
+          "节点重新连接，并发送离线期间缓存的读数。"
+        ],
+        [
+          "传感器线松了，或你重新接了线",
+          "把每个传感器接回节点页面显示的引脚（例如 MQ-135 接 GPIO 34），并检查地线。",
+          "断开的输入会显示为 dead，不产生奖励。修好后的下一次上传就会重新计入。"
+        ],
+        [
+          "停电或重启",
+          "无需操作。来电后节点会自动启动。",
+          "最初 60 秒是预热，不产生奖励。节点页面的运行记录会显示每次重启及原因。"
+        ],
+        [
+          "有新固件",
+          "应用 → 添加节点 → 我已有的节点 → 更新固件，通过 USB。",
+          "节点 ID、密钥、传感器和 Wi-Fi 都会保留。"
+        ],
+        [
+          "你移动了节点",
+          "应用 → 添加节点 → 我已有的节点 → 更新位置。",
+          "新城市会显示在地图上；节点会被重新核查。"
+        ],
+        [
+          "把节点送给别人",
+          "在节点页面把它转让给对方的钱包。对方需在 7 天内用自己的钱包接受。",
+          "归属在链上随双方签名变更。已经赚到的奖励仍归你。"
+        ]
+      ]
+    },
+    "valid": {
+      "lead": "只有优质、真实的数据才能赚取奖励。每次上传一到达就要经过同样的检查，结果公开在节点页面上。",
+      "checksTitle": "到达时检查",
+      "checks": [
+        {
+          "title": "签名",
+          "detail": "由该节点的芯片密钥对发送的原始字节签名。"
+        },
+        {
+          "title": "防重放",
+          "detail": "每次开机的 ID 和序号可以防止副本被重复发送。"
+        },
+        {
+          "title": "时间",
+          "detail": "每 4 秒最多一次上传，读数最多 24 小时前。"
+        },
+        {
+          "title": "质量",
+          "detail": "每条读数都会得到一个标记。只有所有读数都是 ok 的上传才算数。"
+        }
+      ],
+      "flagsTitle": "质量标记",
+      "head": [
+        "标记",
+        "含义",
+        "是否计奖"
+      ],
+      "flags": [
+        [
+          "ok",
+          "正常读数",
+          "是"
+        ],
+        [
+          "warming",
+          "开机后的前 60 秒：传感器加热器需要时间",
+          "否"
+        ],
+        [
+          "saturated",
+          "输入达到最大值（原始值 4,090 或以上）",
+          "否"
+        ],
+        [
+          "dead",
+          "什么都没接或断线（原始值 5 或以下）",
+          "否"
+        ],
+        [
+          "flatline",
+          "连续 30 次上传数值相同：输入卡住",
+          "否"
+        ],
+        [
+          "outdated",
+          "固件低于网络要求的最低版本",
+          "否"
+        ]
+      ],
+      "note": "被标记的上传仍会被保存和显示，只是不计奖励。超过每日上限后的上传依然是有效数据：它们会进入开放数据集和证明。"
+    },
+    "samples": {
+      "lead": "除了全天测量空气，你还可以在简短的引导式会话中录制有名称的样本，例如咖啡、伏特加或烟雾。它们组成开放的气味库，用来训练模型。",
+      "timelineTitle": "一次样本会话",
+      "phases": [
+        {
+          "title": "洁净空气",
+          "time": "60 秒",
+          "detail": "样本密封，距离至少 1 米。"
+        },
+        {
+          "title": "样本",
+          "time": "45 秒",
+          "detail": "打开后放在传感器下方约 2 厘米处。"
+        },
+        {
+          "title": "恢复",
+          "time": "120 秒",
+          "detail": "拿开样本；读数回落。"
+        }
+      ],
+      "how": "在应用中（样本）开始一次会话。节点在下一次上传时接收会话，录制每个通道，然后用自己的密钥和一次性会话码为整段录制签名。无需 USB。",
+      "calibrate": "先校准一次：空白样（冲洗过的空罐子）和乙醇参照（一瓶盖伏特加）。空白样能识别伪造的录制；参照让尼泊尔的节点和日本的节点可以相互比较。",
+      "gatesTitle": "每段录制都要过三道关",
+      "gates": [
+        {
+          "title": "完整性",
+          "detail": "带会话码签名，固件 0.4.1 或更新，已预热，无重启，所有数据点齐全，没有达到最大值。"
+        },
+        {
+          "title": "物理",
+          "detail": "基线稳定，有真实响应（至少是噪声的 5 倍），放入样本时上升、拿开后下降，并且明显高于你的空白样。"
+        },
+        {
+          "title": "归一化",
+          "detail": "换算为传感器电阻并除以洁净空气值，再与你的乙醇参照比较。"
+        }
+      ],
+      "events": "气味事件：当读数跃升到平常水平以上，网络会开启一个气味事件。节点主人用钱包签名为它命名（烹饪、烟雾、香水……），每个标签都会训练开放模型。",
+      "rewardNote": "样本和标签目前不产生 tROINT；它们是你教模型的方式。样本采集节点的环境上传也不计奖励，因为台面录制不属于环境数据。",
+      "caption": "应用中的样本：先校准一次，再录制有名称的样本。"
+    },
+    "rewards": {
+      "lead": "奖励回报稳定、诚实的数据。赚取免费且即时；领取只需在你方便时发一笔交易。",
+      "stats": [
+        {
+          "value": "0.01",
+          "label": "每次有效上传的 tROINT"
+        },
+        {
+          "value": "50",
+          "label": "每个节点每个 UTC 日最多的 tROINT"
+        },
+        {
+          "value": "5,000",
+          "label": "达到上限所需的有效上传，约 14 小时"
+        },
+        {
+          "value": "1 笔",
+          "label": "交易即可领取全部待领奖励"
+        }
+      ],
+      "flowTitle": "从一条读数到你的钱包",
+      "flow": [
+        {
+          "title": "赚取",
+          "detail": "每次有效上传为你在公开奖励账本中的总额加上 0.01 tROINT。链下、免费、即时。"
+        },
+        {
+          "title": "发布",
+          "detail": "每天一次，每个钱包的总额汇成 RewardDistributor 合约上的一个 Merkle 根。"
+        },
+        {
+          "title": "等待 10 分钟",
+          "detail": "安全缓冲：错误的根可以在任何人领取之前被取消。"
+        },
+        {
+          "title": "领取",
+          "detail": "应用 → 奖励 → 领取。一笔交易；合约验证你的证明，并铸造你尚未领取的部分。"
+        }
+      ],
+      "whoPays": "奖励由谁支付？没有人付钱。tROINT 是测试代币：你领取时由 RewardDistributor 合约铸造。它没有货币价值，也不出售。",
+      "cumulative": "根里记录的是你加入以来的总额，所以等待不会有任何损失：一次领取就能拿到全部。一个钱包下的多个节点会累加。",
+      "tiers": "等级随收益提升：Sniffer、Scout（10）、Tracker（100）、Nose（1,000）、Master Nose（10,000 tROINT）。等级永不下降。",
+      "more": "完整的奖励计算，附示例",
+      "caption": "应用中的奖励：今日收益、每日上限、各节点收益和领取按钮。"
+    },
+    "chain": {
+      "lead": "只有在公开、永久的记录能增加信任的地方才使用区块链。原始读数留在链下；它们的证明写入链上。",
+      "onTitle": "在 Peaq 上（公开、永久）",
+      "on": [
+        "每 10 分钟一次所有新上传的 Merkle 根",
+        "每个已认领节点：其 ID、芯片公钥和主人钱包",
+        "由双方钱包签名的归属转移",
+        "每个已结束日期的开放数据集哈希",
+        "每个钱包奖励总额的每日根，以及每一次领取",
+        "每个已发布 AI 模型的指纹"
+      ],
+      "offTitle": "链下（在网络服务器上）",
+      "off": [
+        "读数本身，每个节点每 10 秒一次",
+        "质量标记、气味事件、标签和样本录制",
+        "两次每日根之间的奖励账本",
+        "节点名称、头像和城市级位置",
+        "验证照片（私密，仅审核人员可见）",
+        "以 CSV 和 Parquet 文件保存的每日数据集，IPFS 副本正在加入"
+      ],
+      "merkleTitle": "一个根如何证明成千上万次上传",
+      "merkle": "每次上传都会计算哈希。哈希两两组合，一层层向上，直到只剩一个根。这个根写入 Peaq。之后，任何人都可以拿一次上传和一小串哈希（它的证明）重新算出根。只要有一个字节被改动，根就对不上。",
+      "leaf": "上传",
+      "root": "Peaq 上的根",
+      "caption": "浏览器的链上标签页：每个封存批次和每日数据集，以及对应的 Peaq 交易。"
+    },
+    "tx": {
+      "lead": "共有七种交易。其中六种由网络发送并支付。只有领取由你发送。",
+      "head": [
+        "交易",
+        "何时",
+        "发送并支付方",
+        "原因"
+      ],
+      "rows": [
+        [
+          "批次封存",
+          "每 10 分钟一次，如有新上传",
+          "网络锚定钱包",
+          "证明任何上传在到达后都没有被修改或删除"
+        ],
+        [
+          "数据集哈希",
+          "每个 UTC 日结束后一次",
+          "网络锚定钱包",
+          "把当天的开放数据集与一个任何人都能核对的哈希绑定"
+        ],
+        [
+          "模型指纹",
+          "发布新版本 AI 模型时",
+          "网络锚定钱包",
+          "表明是哪一个确切的模型做出了预测"
+        ],
+        [
+          "注册节点",
+          "认领新节点时一次",
+          "网络（替你支付费用）",
+          "把芯片密钥和主人写入链上；合约会核验双方签名"
+        ],
+        [
+          "转移节点",
+          "节点转到另一个钱包时",
+          "网络（替你支付费用）",
+          "记录新主人，由双方钱包签名"
+        ],
+        [
+          "发布奖励",
+          "每天一次，如有总额变化",
+          "网络发布钱包",
+          "让每个余额都可核验、可领取"
+        ],
+        [
+          "领取奖励",
+          "你点击领取时",
+          "你（极少量 AGUNG 费用）",
+          "把你未领取的 tROINT 铸造到你的地址"
+        ]
+      ],
+      "dayTitle": "链上的一天",
+      "day": {
+        "seal": "每 10 分钟批次封存",
+        "dataset": "00:00 UTC：昨日数据集哈希",
+        "publish": "每日奖励根",
+        "claim": "你的领取，随时可以"
+      },
+      "gas": "网络的钱包用 Peaq 水龙头的免费测试代币支付费用。你领取时，也可以从同一个水龙头获取 AGUNG：完全免费。",
+      "free": "其他一切，包括上传、赚取、打标签和录制样本，都在链下进行，而且免费。"
+    },
+    "peaq": {
+      "lead": "Peaq 是为 DePIN 打造的一层区块链：面向由真实机器以及运行它们的人组成的网络。",
+      "why": [
+        {
+          "title": "为机器而生",
+          "detail": "围绕设备身份和机器数据构建，正是传感器网络所需要的。"
+        },
+        {
+          "title": "兼容 EVM",
+          "detail": "使用 MetaMask 等标准钱包和标准 Solidity 合约。没有陌生的东西要学。"
+        },
+        {
+          "title": "费用低",
+          "detail": "即使网络不断扩大，每 10 分钟封存一个批次也依然负担得起。"
+        }
+      ],
+      "network": "ROInt 目前运行在测试网 Peaq Agung（链 9990）上。合约开源且未经审计；测试完成后再迁移到 Peaq 主网。",
+      "storageTitle": "数据存在哪里",
+      "storage": [
+        {
+          "title": "网络服务器",
+          "detail": "读数、事件、标签和账本，存放在每日备份的数据库中。"
+        },
+        {
+          "title": "开放数据集",
+          "detail": "每个已结束的日期以 CSV 和 Parquet 提供，依 CC BY 4.0 免费使用，哈希记录在 Peaq 上。"
+        },
+        {
+          "title": "Peaq",
+          "detail": "证明、身份和奖励根：体量小、公开且永久。"
+        }
+      ]
+    },
+    "verify": {
+      "lead": "你不必相信我们。本页的每一项说法都可以用公开工具核实。",
+      "items": [
+        {
+          "title": "打开任意一次上传",
+          "detail": "浏览器会显示它的签名核验、质量标记，以及封存它的批次和 Peaq 交易。"
+        },
+        {
+          "title": "重建奖励根",
+          "detail": "从 API 下载某一天的完整列表并重建 Merkle 树；根必须与交易一致。"
+        },
+        {
+          "title": "下载数据",
+          "detail": "每日数据集和免费 API，附有可与 Peaq 比对的哈希。"
+        },
+        {
+          "title": "阅读代码",
+          "detail": "节点固件和手册都在 GitHub 上开源。"
+        }
+      ],
+      "links": [
+        "打开浏览器",
+        "重建奖励根",
+        "开发者文档",
+        "GitHub 上的固件"
+      ],
+      "caption": "浏览器中一次上传的页面：签名、标记和它的证明。"
+    },
+    "cta": {
+      "title": "准备好把你的城市放上地图了吗？",
+      "lead": "一块 ESP32，一个气体传感器，大约 15 分钟。",
+      "primary": "添加你的节点",
+      "secondary": "阅读文档"
+    },
+    "start": {
+      "title": "从哪里开始",
+      "items": [
+        {
+          "title": "第一次了解 ROInt？",
+          "detail": "从为什么气味需要开放网络读起。"
+        },
+        {
+          "title": "要搭建节点？",
+          "detail": "直接看连接、重新连接和有效数据。"
+        },
+        {
+          "title": "关心区块链？",
+          "detail": "看看哪些内容上链，以及每一笔交易。"
+        }
+      ]
+    },
+    "parts": [
+      "理念",
+      "你的节点",
+      "数据与奖励",
+      "链上"
+    ],
+    "partLabel": "第 {n} 部分",
+    "chapterCount": "13 章"
+  }
+}

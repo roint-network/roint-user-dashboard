@@ -1,0 +1,65 @@
+{
+  "id": "air-anomaly",
+  "version": "0.1.0",
+  "params": {
+    "windowMinutes": 120,
+    "minPoints": 20,
+    "enter": 4,
+    "exit": 2,
+    "minRun": 3,
+    "minSpread": 0.015
+  },
+  "benchmark": {
+    "kind": "synthetic",
+    "description": "Node-days generated with the open node simulator's signal model (daily rhythm, drift, ±1.5% noise, per-board level and sensitivity) with planted smell episodes as ground truth. Fixed seeds: re-running gives the same numbers.",
+    "nodes": 120,
+    "sensorDays": 306.7,
+    "cadenceSeconds": 60,
+    "episodes": 820,
+    "strongThreshold": 1.3,
+    "recallStrong": 0.991,
+    "recallWeak": 0.983,
+    "recallAll": 0.989,
+    "precision": 0.852,
+    "falseAlarmsPerSensorDay": 0.284,
+    "medianDelayMinutes": 0,
+    "byLabel": {
+      "Alcohol / sanitizer": {
+        "episodes": 75,
+        "recall": 1,
+        "recallAll": 1
+      },
+      "Cleaning product": {
+        "episodes": 61,
+        "recall": 0.981,
+        "recallAll": 0.984
+      },
+      "Cooking": {
+        "episodes": 418,
+        "recall": 0.993,
+        "recallAll": 0.995
+      },
+      "Fuel / solvent": {
+        "episodes": 51,
+        "recall": 1,
+        "recallAll": 1
+      },
+      "Outdoor / traffic air": {
+        "episodes": 78,
+        "recall": 1,
+        "recallAll": 0.949
+      },
+      "Perfume / scent": {
+        "episodes": 41,
+        "recall": 0.976,
+        "recallAll": 0.976
+      },
+      "Smoke": {
+        "episodes": 96,
+        "recall": 0.987,
+        "recallAll": 0.99
+      }
+    }
+  },
+  "generatedAt": "2026-10-31"
+}

@@ -1,0 +1,7 @@
+# ROInt.network security contact (RFC 9116)
+Contact: https://github.com/roint-network/.github/blob/main/SECURITY.md
+Contact: mailto:hello@roint.network
+Expires: 2027-11-03T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://roint.network/.well-known/security.txt
+Policy: https://github.com/roint-network/.github/blob/main/SECURITY.md

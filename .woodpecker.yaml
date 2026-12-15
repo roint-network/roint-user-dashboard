@@ -1,0 +1,74 @@
+# CI and production deploy on the ROInt server's Woodpecker (https://ci.roint.network).
+# Every push and pull request: secret scan, dependency and config scan, code scan, types, lint,
+# unit tests, build, and the Open API contract against a live server with simulated nodes.
+# A push to main (or a manual run on main) then deploys that same build to roint.network.
+
+when:
+  - event: [pull_request, manual]
+  - event: push
+    branch: main
+
+services:
+  - name: mongo
+    image: mongo:7
+
+steps:
+  - name: secrets
+    image: zricethezav/gitleaks:v8.30.0
+    commands:
+      - gitleaks dir --redact --no-banner -v .
+
+  - name: dependencies
+    image: aquasec/trivy:0.75.0
+    commands:
+      - trivy fs --scanners vuln,misconfig --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress .
+
+  - name: code-scan
+    image: semgrep/semgrep:1.181.0
+    failure: ignore # report-only until the first findings are triaged
+    commands:
+      - semgrep scan --config p/default --severity ERROR --error --metrics off --quiet
+
+  - name: build
+    image: node:24-bookworm
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: --max-old-space-size=2048
+      # Public values compiled into the pages (secrets stay on the server in /srv/roint/env).
+      NEXT_PUBLIC_SITE_URL: https://roint.network
+      NEXT_PUBLIC_APP_URL: https://app.roint.network
+      ROINT_PUBLIC_SERVER_URL: https://roint.network
+      ROINT_PUBLIC_CONTENT_URL: https://admin.roint.network/api/public/site-content
+    commands:
+      - npm ci --no-audit --no-fund
+      # Route types (LayoutProps, PageProps) are generated; tsc needs them on a fresh checkout.
+      - npx next typegen
+      - npx tsc --noEmit
+      - npm run lint
+      - npm test
+      - npm run build
+
+  - name: api-contract
+    image: node:24-bookworm
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_NETWORK_DATABASE: roint_ci
+    commands:
+      - npx next start -p 3000 > server.log 2>&1 &
+      - for i in $$(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/v1 && break; sleep 1; done
+      - curl -sf -o /dev/null http://localhost:3000/v1 || { cat server.log; exit 1; }
+      # Simulated nodes join and upload through the real APIs, so every endpoint has data.
+      - npm run sim -- seed --nodes 3 --hours 1 --step 60
+      - npm run test:api || { tail -n 200 server.log; exit 1; }
+
+  - name: deploy
+    image: node:24-bookworm
+    when:
+      - event: [push, manual]
+        branch: main
+    environment:
+      SSH_KEY:
+        from_secret: deploy_ssh_key
+    commands:
+      - sh scripts/deploy.sh user
