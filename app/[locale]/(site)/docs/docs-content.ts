@@ -355,9 +355,10 @@ export const docsPages: DocPage[] = [
           "Signed uploads: POSTs readings every 10 seconds with an X-ROInt-Signature header (DER ECDSA over SHA-256 of the exact body).",
           "Real time (0.3): sets its clock by NTP and adds measured_at to each upload, so readings keep the moment they were taken.",
           "Offline buffer (0.3): when uploads can't get through, it keeps signing a reading every 30 seconds and stores it in flash (about 12 hours), then sends the backlog oldest first. The network accepts buffered readings up to 24 hours late.",
-          "Setup hotspot (0.3): hold BOOT for 3 seconds (or lose Wi-Fi for 5 minutes) and it opens a Wi-Fi network named ROInt-xxxxxx with a setup page to choose a new network from your phone. Only Wi-Fi can be changed there; it closes after 10 minutes.",
+          "Setup hotspot (0.3): hold BOOT for 3 seconds (or start it with no Wi-Fi set) and it opens a Wi-Fi network named ROInt-xxxxxx with a setup page to choose a new network from your phone. Only Wi-Fi can be changed there; it closes after 10 minutes.",
           "Sample sessions (0.4): the node picks up a guided recording from the reply to its regular upload, records at 1 Hz, and signs the whole recording.",
-          "Stability fix (0.4.1, current): earlier versions could crash right after an upload (reset reason panic or watchdog) and restart every ~10 seconds. Update over USB; your node ID is kept.",
+          "Stability fix (0.4.1): earlier versions could crash right after an upload (reset reason panic or watchdog) and restart every ~10 seconds. Update over USB; your node ID is kept.",
+          "Security (0.4.2, current): uploads to roint.network check the server's certificate, so a hostile Wi-Fi can't pose as the network, and the setup hotspot no longer opens by itself when Wi-Fi is lost. Update over USB; your node ID is kept.",
         ],
       },
       {
