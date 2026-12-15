@@ -20,7 +20,7 @@
     "esptool-js": "^0.7.0",
     "hyparquet-writer": "0.16.12",
     "jsqr": "^1.4.0",
-    "mongodb": "^6.21.0",
+    "mongodb": "^7.10.0",
     "next": "16.4.3",
     "qrcode": "^1.5.4",
     "react": "19.3.0",
