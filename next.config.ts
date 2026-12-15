@@ -4,7 +4,23 @@ import { DEFAULT_LOCALE, LOCALE_CODES } from "./app/i18n/config";
 /** Matches a language prefix other than English, e.g. "ne" in /ne/docs. */
 const LOCALE = `:locale(${LOCALE_CODES.filter((code) => code !== DEFAULT_LOCALE).join("|")})`;
 
+// Security headers on every response. The contributor app needs the camera (photo verification)
+// and Web Serial (flashing a node over USB) on its own origin; everything else is off. HSTS is
+// safe: every roint.network host is HTTPS-only.
+const SECURITY_HEADERS = [
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(self), serial=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
   experimental: {
     agentUpgrade: "security",
     // Two root layouts (the localized site and the contributor app) need a global 404.
