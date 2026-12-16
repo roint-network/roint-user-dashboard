@@ -3,12 +3,13 @@ import Link from "@/app/i18n/Link";
 import { DocsArticle } from "@/app/components/docs/DocsArticle";
 import { HashRedirect } from "@/app/components/docs/HashRedirect";
 import { apiVersion, operationHref, referenceGroups } from "@/app/lib/docs-nav";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "API reference | ROInt developer docs",
   description: "Every endpoint of the ROInt Open API, generated from its OpenAPI 3.1 spec, with parameters, response fields, code samples, and live requests.",
-  alternates: { canonical: "/developers/reference" },
-};
+  path: "/developers/reference",
+});
 
 export default function ReferencePage() {
   const sections = referenceGroups();

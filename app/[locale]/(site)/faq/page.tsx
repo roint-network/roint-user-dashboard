@@ -27,7 +27,7 @@ export default async function FaqPage() {
 
       <section className="section">
         <div className="container faq-page__grid">
-          <Suspense fallback={<Questions faqs={m.faq} />}>
+          <Suspense fallback={<Questions faqs={m.faq} withSchema={false} />}>
             <ManagedQuestions />
           </Suspense>
           <aside className="faq-page__more">
@@ -48,7 +48,7 @@ async function ManagedQuestions() {
 }
 
 /** Every question, open-able, with FAQPage structured data built from the same text. */
-function Questions({ faqs }: { faqs: { question: string; answer: string }[] }) {
+function Questions({ faqs, withSchema = true }: { faqs: { question: string; answer: string }[]; withSchema?: boolean }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -57,7 +57,7 @@ function Questions({ faqs }: { faqs: { question: string; answer: string }[] }) {
   return (
     <div>
       {/* Text from our own messages or the admin console; "<" escaped so it can never close the script tag. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      {withSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
       <div className="faq-list">
         {faqs.map((item, index) => (
           <details className="faq-item" key={`${item.question}-${index}`} id={`q${index + 1}`} open={index === 0}>

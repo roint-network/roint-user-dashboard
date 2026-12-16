@@ -3,11 +3,13 @@ import { LegalPage, type LegalSection } from "@/app/components/LegalPage";
 import Link from "@/app/i18n/Link";
 import { PRIVACY_UPDATED } from "@/app/lib/legal";
 import { CONTACT_EMAIL } from "@/app/lib/site-metadata";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | ROInt.network",
   description: "What ROInt.network collects, what is public by design, what is recorded on the Peaq blockchain, how long data is kept, and your rights.",
-};
+  path: "/privacy",
+});
 
 const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 

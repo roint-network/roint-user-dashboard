@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DocsArticle } from "@/app/components/docs/DocsArticle";
 import { docsPages, type DocPage } from "../docs-content";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
 type DocsPageProps = {
   params: Promise<{ slug: string }>;
@@ -18,11 +19,7 @@ export async function generateMetadata({ params }: DocsPageProps): Promise<Metad
   const { slug } = await params;
   const doc = docsPages.find((page) => page.slug === slug);
   if (!doc) return {};
-  return {
-    title: `${doc.title} | ROInt.network Docs`,
-    description: doc.description,
-    alternates: { canonical: `/docs/${doc.slug}` },
-  };
+  return pageMetadata({ title: `${doc.title} | ROInt.network Docs`, description: doc.description, path: `/docs/${doc.slug}`, type: "article" });
 }
 
 export default function DocsPage({ params }: DocsPageProps) {

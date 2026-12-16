@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 import { BrainIcon, ChainIcon, FlaskIcon, SensorIcon } from "@/app/components/icons";
 import Link from "@/app/i18n/Link";
 import { translatedAlternates } from "@/app/i18n/seo";
-import { getMessages } from "@/app/i18n/server";
+import { getLocale, getMessages } from "@/app/i18n/server";
+import { localizePath } from "@/app/i18n/config";
+import { JsonLd } from "@/app/components/JsonLd";
+import { SITE_URL } from "@/app/lib/site-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = (await getMessages()).whitepaperPage;
@@ -19,9 +22,23 @@ const READ: { href: string; icon: ReactNode }[] = [
 ];
 
 export default async function WhitepaperPage() {
-  const t = (await getMessages()).whitepaperPage;
+  const [t, locale] = await Promise.all([getMessages().then((m) => m.whitepaperPage), getLocale()]);
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    headline: t.title.split(" | ")[0],
+    abstract: t.description,
+    url: `${SITE_URL}${localizePath("/whitepaper", locale)}`,
+    inLanguage: locale,
+    version: t.pill.match(/\d+(\.\d+)+/)?.[0],
+    about: ["Machine olfaction", "Electronic nose", "Gas sensor arrays", "Open science"],
+    author: { "@type": "Organization", name: "ROInt", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "ROInt", url: SITE_URL },
+    isAccessibleForFree: true,
+  };
   return (
     <main className="site-shell about">
+      <JsonLd data={article} />
       <section className="night night-hero">
         <div className="container">
           <p className="night-pill"><span className="night-pill__dot" aria-hidden="true" />{t.pill}</p>

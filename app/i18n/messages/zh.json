@@ -9,7 +9,9 @@
     "contactTitle": "联系我们 | ROInt.network",
     "contactDescription": "通过 hello@roint.network 联系 ROInt 团队：一般问题、研究合作、媒体和合作伙伴。错误请提交到 GitHub，安全问题请按我们的私密政策报告。",
     "faqTitle": "常见问题 | ROInt.network",
-    "faqDescription": "关于 ROInt.network 的解答：节点、奖励、Peaq 区块链、开放数据、隐私与安全。"
+    "faqDescription": "关于 ROInt.network 的解答：节点、奖励、Peaq 区块链、开放数据、隐私与安全。",
+    "supportTitle": "支持 ROInt.network | 帮助开放的机器嗅觉成长",
+    "supportDescription": "ROInt.network 是开源项目，由社区运营。运行一个节点、贡献代码，或作为合作伙伴赞助传感器套件和研究。"
   },
   "nav": {
     "explorer": "浏览器",

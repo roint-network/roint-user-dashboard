@@ -796,7 +796,7 @@ export const docsPages: DocPage[] = [
   {
     slug: "security-privacy",
     title: "Security and privacy",
-    description: "Baseline security and privacy principles for a research prototype.",
+    description: "Security and privacy basics for ROInt: how nodes, keys, and readings are protected, what data is public by design, and the limits of a research prototype.",
     category: "Project",
     status: "Reference",
     sections: [

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "@/app/i18n/Link";
 import { Explorer } from "@/app/components/explorer/Explorer";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = {
-  title: "Explorer | ROInt.network",
-  description:
-    "Live ROInt network explorer: every ESP32 node, its wallet, city, air signal, smell events, rewards, and on-chain proofs, in real time.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Live e-nose network explorer | ROInt.network",
+  description: "Live ROInt network explorer: every ESP32 node, its wallet, city, air signal, smell events, rewards, and on-chain proofs, in real time.",
+  path: "/explorer",
+});
 
 export default function ExplorerPage() {
   return (

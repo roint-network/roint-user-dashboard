@@ -82,6 +82,7 @@ export function neighbours(href: string) {
     previous: index > 0 ? order[index - 1]! : null,
     next: index >= 0 && index < order.length - 1 ? order[index + 1]! : null,
     tab: here?.tab.title ?? "Docs",
+    tabHref: here?.tab.href ?? "/docs/quickstart",
     group: here?.group ?? "",
   };
 }

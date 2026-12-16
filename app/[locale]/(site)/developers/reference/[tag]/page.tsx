@@ -5,6 +5,7 @@ import { DocsArticle } from "@/app/components/docs/DocsArticle";
 import { OperationSection } from "@/app/components/developers/Reference";
 import { referenceGroups } from "@/app/lib/docs-nav";
 import { inline } from "@/app/lib/markdown";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
 type Props = PageProps<"/[locale]/developers/reference/[tag]">;
 
@@ -16,11 +17,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tag } = await params;
   const group = referenceGroups().find((item) => item.slug === tag);
   if (!group) return {};
-  return {
+  const summaries = group.operations.map((op) => op.summary).join(", ");
+  return pageMetadata({
     title: `${group.title} API | ROInt developer docs`,
-    description: `${group.operations.map((op) => op.summary).join(", ")}. Parameters, response fields, code samples, and live requests.`,
-    alternates: { canonical: `/developers/reference/${group.slug}` },
-  };
+    // Kept within what search results show (about 160 characters).
+    description: `${summaries.length > 100 ? `${summaries.slice(0, summaries.lastIndexOf(",", 100))} and more` : summaries}. Parameters, response fields, code samples, and live requests.`,
+    path: `/developers/reference/${group.slug}`,
+  });
 }
 
 export default function ReferenceTagPage({ params }: Props) {

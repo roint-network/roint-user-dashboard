@@ -9,7 +9,9 @@
     "contactTitle": "문의 | ROInt.network",
     "contactDescription": "ROInt 팀에 hello@roint.network로 연락하세요: 일반 문의, 연구 협력, 언론, 파트너십. 버그는 GitHub로, 보안 제보는 비공개 정책에 따라 보내 주세요.",
     "faqTitle": "자주 묻는 질문 | ROInt.network",
-    "faqDescription": "ROInt.network에 대한 답변: 노드, 보상, Peaq 블록체인, 오픈 데이터, 개인정보, 안전."
+    "faqDescription": "ROInt.network에 대한 답변: 노드, 보상, Peaq 블록체인, 오픈 데이터, 개인정보, 안전.",
+    "supportTitle": "ROInt.network 후원 | 오픈 기계 후각의 성장을 도와주세요",
+    "supportDescription": "ROInt.network는 오픈 소스이며 커뮤니티가 운영합니다. 노드를 운영하거나 코드로 기여하거나, 파트너로서 센서 키트와 연구를 후원할 수 있습니다."
   },
   "nav": {
     "explorer": "익스플로러",

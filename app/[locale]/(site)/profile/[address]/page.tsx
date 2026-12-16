@@ -6,7 +6,7 @@ type Props = { params: Promise<{ address: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { address } = await params;
-  return { title: `Contributor ${address.slice(0, 8)}… | ROInt.network`, description: "Nodes, node health, rewards, rank, and AI contributions of a ROInt contributor." };
+  return { title: `Contributor ${address.slice(0, 8)}… | ROInt.network`, description: "Nodes, node health, rewards, rank, and AI contributions of a ROInt contributor.", robots: { index: false, follow: true } };
 }
 
 export default function WalletPage({ params }: Props) {

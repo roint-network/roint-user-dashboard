@@ -3,12 +3,13 @@ import Link from "@/app/i18n/Link";
 import { DocsArticle } from "@/app/components/docs/DocsArticle";
 import { HashRedirect } from "@/app/components/docs/HashRedirect";
 import { DEV_DOCS, devDocHref } from "@/app/lib/dev-docs";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Guides | ROInt developer docs",
-  description: "Short, complete recipes: verify a reading's Merkle proof against Peaq, check a dataset's hash, rebuild a reward root, analyse readings in pandas, and handle rate limits.",
-  alternates: { canonical: "/developers/guides" },
-};
+  description: "Short, complete recipes: verify a reading's Merkle proof on Peaq, check a dataset's hash, rebuild a reward root, and analyse sensor readings in pandas.",
+  path: "/developers/guides",
+});
 
 const guides = DEV_DOCS.filter((doc) => doc.section === "guides");
 

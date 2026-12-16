@@ -4,12 +4,13 @@ import type { ReactNode } from "react";
 import { BrainIcon, ChainIcon, CodeIcon, FlaskIcon, GlobeIcon, SensorIcon } from "@/app/components/icons";
 import { apiVersion, operationHref, referenceGroups } from "@/app/lib/docs-nav";
 import { renderDoc } from "@/app/lib/dev-render";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = {
-  title: "Developer docs | ROInt.network",
-  description: "The free, open ROInt Open API: sensor data from ROInt Nodes, Merkle proofs on Peaq, open datasets, rewards, and AI modules. Quickstart, guides, SDKs, and the full API reference.",
-  alternates: { canonical: "/developers" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "ROInt Open API and developer docs | ROInt.network",
+  description: "The free ROInt Open API: e-nose sensor data, Merkle proofs on Peaq, open daily datasets, and AI modules. Quickstart, guides, Python and TypeScript SDKs.",
+  path: "/developers",
+});
 
 const START: { href: string; icon: ReactNode; title: string; detail: string }[] = [
   { href: "/developers/quickstart", icon: <CodeIcon />, title: "Quickstart", detail: "Your first request in under a minute. No key, no sign-up." },

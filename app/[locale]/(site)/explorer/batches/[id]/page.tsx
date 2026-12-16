@@ -5,7 +5,7 @@ import { BatchView } from "./BatchView";
 
 type Props = { params: Promise<{ id: string }> };
 
-export const metadata: Metadata = { title: "On-chain commitment | ROInt.network", description: "A batch of ROInt uploads (or a daily dataset) committed on Peaq, checked live against the chain." };
+export const metadata: Metadata = { title: "On-chain commitment | ROInt.network", description: "A batch of ROInt uploads (or a daily dataset) committed on Peaq, checked live against the chain.", robots: { index: false, follow: true } };
 
 export default function BatchPage({ params }: Props) {
   return (
