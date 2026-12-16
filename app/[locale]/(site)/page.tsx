@@ -32,7 +32,7 @@ const ORGANIZATION = {
   description: "An open network of low-cost electronic noses using AI to recognize odours, with sensor data anchored on the Peaq blockchain.",
   email: CONTACT_EMAIL,
   contactPoint: { "@type": "ContactPoint", contactType: "general enquiries", email: CONTACT_EMAIL, url: `${SITE_URL}/contact` },
-  sameAs: [GITHUB],
+  sameAs: [GITHUB, "https://www.npmjs.com/org/roint", "https://pypi.org/project/roint/"],
 };
 
 /** The site itself, so results can show its name rather than the bare domain. */

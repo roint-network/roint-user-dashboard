@@ -2535,6 +2535,7 @@ a.node-badge:hover b { color: var(--accent-ink); }
   .dx-card--api code { overflow: hidden; font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
   .dx-card__more { color: var(--muted) !important; font-size: 12.5px; }
   .dx-card--sdk code { justify-self: start; padding: 4px 8px; border-radius: 6px; background: var(--subtle); color: var(--ink); font-size: 12.5px; }
+  .dx-sdk-links { margin-top: 14px; font-size: 14px; color: var(--muted); }
   .dx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; margin: 0 0 32px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--line); }
   .dx-facts div { display: grid; gap: 4px; padding: 14px 16px; background: var(--surface); }
   .dx-facts dt { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }

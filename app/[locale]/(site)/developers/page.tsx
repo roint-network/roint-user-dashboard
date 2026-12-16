@@ -140,6 +140,13 @@ export default function DevelopersPage() {
               <span>Network client, node signature checks, and Peaq contract helpers.</span>
             </Link>
           </div>
+          <p className="dx-sdk-links">
+            <a className="text-link" href="https://pypi.org/project/roint/" target="_blank" rel="noopener noreferrer">roint on PyPI ↗</a>
+            <span aria-hidden="true"> · </span>
+            <a className="text-link" href="https://www.npmjs.com/package/@roint/sdk" target="_blank" rel="noopener noreferrer">@roint/sdk on npm ↗</a>
+            <span aria-hidden="true"> · </span>
+            <a className="text-link" href="https://github.com/roint-network" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+          </p>
         </section>
 
         <nav className="dx-pager" aria-label="Next page">

@@ -695,6 +695,8 @@ pip install "roint[pandas]"       # DataFrames and Parquet
 pip install "roint[rewards]"      # rebuild tROINT reward roots (keccak-256)
 \`\`\`
 
+The package is on PyPI: [pypi.org/project/roint](https://pypi.org/project/roint/). Each version is published from GitHub with trusted publishing, with signed build attestations.
+
 ## Quickstart
 
 \`\`\`python
@@ -744,7 +746,7 @@ day = dataset_frame(roint, "2026-10-31")
 mq3 = readings_frame(roint, "302babc01a8f7d64", sensor="MQ-3").raw.resample("15min").mean()
 \`\`\`
 
-Source and issues: [github.com/roint-network/roint-sdk-python](https://github.com/roint-network/roint-sdk-python).`,
+Package: [pypi.org/project/roint](https://pypi.org/project/roint/) · Source and issues: [github.com/roint-network/roint-sdk-python](https://github.com/roint-network/roint-sdk-python) · Changelog: [CHANGELOG.md](https://github.com/roint-network/roint-sdk-python/blob/main/CHANGELOG.md).`,
   },
   {
     slug: "sdk-typescript",
@@ -756,6 +758,8 @@ Source and issues: [github.com/roint-network/roint-sdk-python](https://github.co
 \`\`\`bash
 npm install @roint/sdk
 \`\`\`
+
+The package is on npm: [npmjs.com/package/@roint/sdk](https://www.npmjs.com/package/@roint/sdk). Each version is published from GitHub with npm provenance, so you can check which commit built it.
 
 ## Network client
 
@@ -799,6 +803,6 @@ const claim = await readClaimState(chain, "0x...");          // epoch, root, cla
 
 To claim tROINT from your own app, use \`claimRewards\` with \`createAgungWalletClient(window.ethereum)\`. Rebuilding a reward root is shown in [Rebuild a reward root](/developers/guides/reward-root).
 
-Source and issues: [github.com/roint-network/roint-sdk](https://github.com/roint-network/roint-sdk).`,
+Package: [npmjs.com/package/@roint/sdk](https://www.npmjs.com/package/@roint/sdk) · Source and issues: [github.com/roint-network/roint-sdk](https://github.com/roint-network/roint-sdk) · Changelog: [CHANGELOG.md](https://github.com/roint-network/roint-sdk/blob/main/CHANGELOG.md).`,
   },
 ];
