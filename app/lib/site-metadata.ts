@@ -27,6 +27,8 @@ export const baseMetadata: Metadata = {
   alternates: { types: { "application/rss+xml": "/blog/rss.xml" } },
   description: "Community-built sensor nodes, the Peaq blockchain, and open AI research, working together to teach machines to smell. Open source, public beta.",
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-icon.png" },
+  // Google Search Console ownership (public by design: it only proves who controls the site).
+  verification: { google: "NW-MJxj15ZvHRS-nHRbZdbOtY_rTPfKLcDr5Q62Ie4U" },
 };
 
 /**
