@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RootDocument } from "@/app/components/RootDocument";
+import { baseMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = { title: "Page not found | ROInt.network" };
+// It sits outside every layout, so it takes the site defaults (metadataBase included) itself.
+export const metadata: Metadata = { ...baseMetadata, title: "Page not found | ROInt.network", robots: { index: false, follow: true } };
 
 /** 404 for URLs outside every root layout (the localized site has its own, translated 404). */
 export default function GlobalNotFound() {

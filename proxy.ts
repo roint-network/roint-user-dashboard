@@ -154,6 +154,8 @@ function routeAppHost(request: NextRequest) {
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  // The site has no Server Actions: a request naming one is a scanner probing for them.
+  if (request.headers.has("next-action")) return new NextResponse(null, { status: 404 });
   if (pathname === "/v1" || pathname.startsWith("/v1/")) return gateApi(request);
   const host = request.headers.get("host") ?? "";
   if (APP_HOST ? host === APP_HOST : host.startsWith("app.")) return routeAppHost(request);

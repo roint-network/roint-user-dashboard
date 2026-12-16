@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { RootDocument } from "@/app/components/RootDocument";
-import { LOCALE_CODES, localeInfo } from "@/app/i18n/config";
+import { notFound } from "next/navigation";
+import { isLocale, LOCALE_CODES, localeInfo } from "@/app/i18n/config";
 import { clientMessages } from "@/app/i18n/messages";
 import { getLocale, getMessages } from "@/app/i18n/server";
 import { baseMetadata } from "@/app/lib/site-metadata";
@@ -17,7 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** Root layout of the public site in every language: /explorer (English), /fr/explorer, … */
-export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
+  // A path with a dot skips the proxy's locale routing, so "/x.php" arrives here as language
+  // "x.php". Only real languages render: anything else is a 404, not a copy of the home page.
+  if (!isLocale((await params).locale)) notFound();
   const locale = await getLocale();
   const messages = await getMessages();
   return (

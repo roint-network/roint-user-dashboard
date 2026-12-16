@@ -1,12 +1,13 @@
 import { ImageResponse } from "next/og";
 import { OgWordmark } from "@/app/components/Logo";
 
-export const alt = "ROInt.network: the open network for machine olfaction";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
-/** The default social preview for every page without its own. */
-export default function Image() {
+// A plain route, not the opengraph-image file convention: pages link it explicitly
+// (OG_IMAGE in app/lib/site-metadata.ts), so Next doesn't attach it to 404s and other
+// pages outside the site layouts, where it has no metadataBase to resolve it against.
+/** The default social preview (/opengraph-image) for every page without its own. */
+export function GET() {
   return new ImageResponse(
     (
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 28, width: "100%", height: "100%", padding: "72px", background: "#07090D", color: "#F2F5F9", fontFamily: "sans-serif" }}>
