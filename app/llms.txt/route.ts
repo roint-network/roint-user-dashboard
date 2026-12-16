@@ -30,6 +30,8 @@ export function GET() {
     ...DEV_DOCS.map((doc) => link(doc.title, devDocHref(doc), doc.description)),
     link("OpenAPI spec", "/v1/openapi.json"),
     link("Daily datasets index", "/v1/datasets", "one CSV and Parquet file per UTC day, with on-chain hashes"),
+    "- [Python SDK on PyPI](https://pypi.org/project/roint/): `pip install roint`",
+    "- [TypeScript SDK on npm](https://www.npmjs.com/package/@roint/sdk): `npm install @roint/sdk`",
     "",
     "## Project",
     link("About", "/about"),
