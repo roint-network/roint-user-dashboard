@@ -5,7 +5,7 @@ import { SessionPublic } from "./SessionPublic";
 
 type Props = { params: Promise<{ id: string }> };
 
-export const metadata: Metadata = { title: "Sample session | ROInt.network", description: "A signed, guided recording of a named sample, with every validation check." };
+export const metadata: Metadata = { title: "Sample session | ROInt.network", description: "A signed, guided recording of a named sample, with every validation check.", robots: { index: false, follow: true } };
 
 export default function SessionPage({ params }: Props) {
   return (

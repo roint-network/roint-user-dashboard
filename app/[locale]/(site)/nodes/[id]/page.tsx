@@ -6,7 +6,8 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  return { title: `Node ${id} | ROInt.network`, description: `Live status and readings for ROInt node ${id}.` };
+  // One page per node (many simulated): kept out of results; the explorer and datasets are what to find.
+  return { title: `Node ${id} | ROInt.network`, description: `Live status and readings for ROInt node ${id}.`, robots: { index: false, follow: true } };
 }
 
 export default function NodePage({ params }: Props) {

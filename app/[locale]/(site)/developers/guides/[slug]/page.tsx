@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { DocsArticle } from "@/app/components/docs/DocsArticle";
 import { DEV_DOCS, devDocHref } from "@/app/lib/dev-docs";
 import { renderDoc } from "@/app/lib/dev-render";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
 type Props = PageProps<"/[locale]/developers/guides/[slug]">;
 
@@ -17,11 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const doc = guides.find((item) => item.slug === slug);
   if (!doc) return {};
-  return {
-    title: `${doc.title} | ROInt developer guides`,
-    description: doc.description,
-    alternates: { canonical: devDocHref(doc) },
-  };
+  return pageMetadata({ title: `${doc.title} | ROInt developer guides`, description: doc.description, path: devDocHref(doc), type: "article" });
 }
 
 export default function GuidePage({ params }: Props) {

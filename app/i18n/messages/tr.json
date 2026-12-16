@@ -9,7 +9,9 @@
     "contactTitle": "İletişim | ROInt.network",
     "contactDescription": "ROInt ekibine hello@roint.network adresinden yazın: sorular, araştırma iş birlikleri, basın ve ortaklıklar. Hatalar GitHub'a, güvenlik bildirimleri gizli politikamıza.",
     "faqTitle": "SSS | ROInt.network",
-    "faqDescription": "ROInt.network hakkında yanıtlar: düğümler, ödüller, Peaq blok zinciri, açık veri, gizlilik ve güvenlik."
+    "faqDescription": "ROInt.network hakkında yanıtlar: düğümler, ödüller, Peaq blok zinciri, açık veri, gizlilik ve güvenlik.",
+    "supportTitle": "ROInt.network'ü destekleyin | Açık makine kokusunu büyütün",
+    "supportDescription": "ROInt.network açık kaynaklıdır ve topluluğu tarafından yürütülür. Bir düğüm çalıştırın, koda katkı verin ya da ortak olarak sensör kitlerine ve araştırmaya sponsor olun."
   },
   "nav": {
     "explorer": "Gezgin",

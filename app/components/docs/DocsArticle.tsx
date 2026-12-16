@@ -3,11 +3,38 @@ import type { ReactNode } from "react";
 import { CopyMarkdown } from "@/app/components/docs/CopyMarkdown";
 import { DocsToc } from "@/app/components/docs/DocsToc";
 import { OpenFeedbackButton } from "@/app/components/engage/OpenFeedbackButton";
+import { JsonLd } from "@/app/components/JsonLd";
+import { SITE_URL } from "@/app/lib/site-metadata";
 import { neighbours } from "@/app/lib/docs-nav";
 import type { Heading } from "@/app/lib/markdown";
 
 /** One docs page: breadcrumbs, title, content, "On this page", and previous/next across the whole docs. */
-export function DocsArticle({ href, title, description, badge, html, headings = [], markdown, children, wide = false }: {
+const SOURCE_REPO = "https://github.com/roint-network/roint-user-dashboard/blob/main";
+
+/** TechArticle and breadcrumb structured data: search results can show "ROInt.network › API › Datasets". */
+function docsSchema(href: string, title: string, description: string | null, tab: string, tabHref: string) {
+  const crumbs = [{ name: "ROInt.network", url: SITE_URL }, { name: tab, url: `${SITE_URL}${tabHref}` }, { name: title, url: `${SITE_URL}${href}` }]
+    .filter((crumb, index, all) => index === 0 || crumb.url !== all[index - 1]!.url);
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: title,
+      ...(description ? { description } : {}),
+      url: `${SITE_URL}${href}`,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      publisher: { "@type": "Organization", name: "ROInt", url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/roint-icon-512.png` } },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((crumb, index) => ({ "@type": "ListItem", position: index + 1, name: crumb.name, item: crumb.url })),
+    },
+  ];
+}
+
+export function DocsArticle({ href, title, description, badge, html, headings = [], markdown, source, children, wide = false }: {
   href: string;
   title: string;
   /** The lead under the title: text, or rich content (no Copy Markdown then). */
@@ -22,9 +49,10 @@ export function DocsArticle({ href, title, description, badge, html, headings = 
   children?: ReactNode;
   wide?: boolean;
 }) {
-  const { previous, next, tab, group } = neighbours(href);
+  const { previous, next, tab, tabHref, group } = neighbours(href);
   return (
     <div className="dx-page" data-wide={wide || undefined}>
+      <JsonLd data={docsSchema(href, title, typeof description === "string" ? description : null, tab, tabHref)} />
       <article className="dx-article">
         <div className="dx-topline">
           <nav className="dx-crumbs" aria-label="Breadcrumb">
@@ -41,8 +69,8 @@ export function DocsArticle({ href, title, description, badge, html, headings = 
         {html && <div className="prose dx-prose" dangerouslySetInnerHTML={{ __html: html }} />}
         {children}
         <footer className="dx-foot">
-          {/* "Edit on GitHub" returns once the site repository is public. */}
           <OpenFeedbackButton className="dx-foot__button">Report a problem with this page</OpenFeedbackButton>
+          {source && <a href={`${SOURCE_REPO}/${source.split("/").map(encodeURIComponent).join("/")}`} target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a>}
         </footer>
         {(previous || next) && (
           <nav className="dx-pager" aria-label="Previous and next page">

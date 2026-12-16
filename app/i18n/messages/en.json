@@ -3,13 +3,13 @@
     "homeTitle": "ROInt.network | The open network for machine olfaction",
     "homeDescription": "Build a sensor node, join the Peaq testnet, and help train open AI that understands smell. Open source and in public beta.",
     "aiTitle": "ROInt Intelligence | Open research in machine olfaction",
-    "aiDescription": "Can a network of cheap, different gas sensors learn to recognise smells reliably? ROInt's open AI research: live modules, the open smell library, honest evaluation, and models proven on Peaq.",
+    "aiDescription": "Can low-cost gas sensors learn to recognise smells reliably? ROInt's open machine olfaction research: live AI modules, an open smell library, honest evaluation.",
     "supportTitle": "Support ROInt.network | Help open machine olfaction grow",
     "supportDescription": "ROInt.network is open source and run by its community. Run a node, contribute code, or sponsor sensor kits and research as a partner.",
     "aboutTitle": "About ROInt | Real-time Olfactory Intelligence Network",
-    "aboutDescription": "ROInt is an open research project teaching machines to smell: community-built electronic noses, signed data proven on Peaq, and open AI. Contact: hello@roint.network.",
+    "aboutDescription": "ROInt is an open research project teaching machines to smell: community-built electronic noses, signed sensor data proven on Peaq, and open AI models.",
     "contactTitle": "Contact | ROInt.network",
-    "contactDescription": "Write to the ROInt team at hello@roint.network: questions, research collaborations, press, and partnerships. Bugs go to GitHub, security reports to our private policy.",
+    "contactDescription": "Write to the ROInt team at hello@roint.network about research collaborations, press, and partnerships. Bugs go to GitHub; security reports stay private.",
     "faqTitle": "FAQ | ROInt.network",
     "faqDescription": "Answers about ROInt.network: nodes, rewards, the Peaq blockchain, open data, privacy, and safety."
   },
@@ -879,7 +879,7 @@
   },
   "testnetPage": {
     "title": "Testnet | ROInt.network",
-    "description": "ROInt runs on the Peaq Agung testnet: real sensors and real data, test rewards with no value, unaudited contracts. Network details, contracts, and the road to mainnet.",
+    "description": "ROInt runs on the Peaq Agung testnet: real sensors and real data, test rewards with no value, unaudited contracts. Network details and the road to mainnet.",
     "eyebrow": "Testnet",
     "heading": "ROInt runs on the",
     "headingAccent": "Peaq Agung testnet",
@@ -958,7 +958,7 @@
   },
   "useCasesPage": {
     "title": "Use cases | ROInt.network",
-    "description": "Where an open network of low-cost electronic noses can help, country by country: the local situation, the first useful use, its sector, how ready it is, and live nodes.",
+    "description": "Where an open network of low-cost electronic noses can help, country by country: the local situation, the first useful use, how ready it is, and live nodes.",
     "eyebrow": "Use cases",
     "heading": "Where a global, open nose can help",
     "lead": "{count} countries, one line each: the local situation, the most useful first use, and how ready it is. Pick a country on the map or in the table.",
@@ -1281,7 +1281,7 @@
   },
   "whitepaperPage": {
     "title": "Research proposal | ROInt.network",
-    "description": "The ROInt research proposal: can a network of low-cost electronic noses recognize smells reliably across devices, places, and time? What is built, what is still unproven, and how we will test it.",
+    "description": "ROInt research proposal: can low-cost electronic noses recognise smells reliably across devices, places, and time? What works, what is unproven, and the tests.",
     "pill": "Research proposal · version 0.2",
     "heading": "Can cheap sensors learn to",
     "headingAccent": "smell",
@@ -1499,7 +1499,7 @@
   },
   "guidePage": {
     "title": "How ROInt works: the complete guide",
-    "description": "The ROInt guide: why an open smell network, how a node connects, what counts as valid data, how samples and rewards work, what goes on the Peaq blockchain, and every transaction explained.",
+    "description": "The ROInt guide: why an open smell network, how a node connects, what counts as valid data, how samples and rewards work, and what goes on the Peaq blockchain.",
     "eyebrow": "The ROInt guide",
     "heading": "How the",
     "headingAccent": "open nose",

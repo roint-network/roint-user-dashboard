@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) notFound();
   const image = post.cover ? { url: post.cover, alt: post.coverAlt ?? post.title } : { url: `/blog/${post.slug}/og`, width: 1200, height: 630, alt: post.title };
   return {
-    title: `${post.seoTitle || post.title} | ROInt.network`,
+    // The brand suffix only when the whole title still fits a search result (about 60 characters).
+    title: (post.seoTitle || post.title).length <= 44 ? `${post.seoTitle || post.title} | ROInt.network` : post.seoTitle || post.title,
     description: post.excerpt,
     keywords: post.tags,
     authors: [{ name: post.author.name }],

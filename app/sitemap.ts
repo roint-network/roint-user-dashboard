@@ -11,7 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { seo } = await getSettings();
   // Empty until search engines are allowed (admin console → SEO).
   if (!seo.indexing) return [];
-  const now = new Date();
   const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
   const pages = (await sitePages()).filter((page) => !isHiddenFromSearch(page.path, seo.disallow));
   return pages.map((page) => {
@@ -23,7 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
     return {
       url: url(page.path),
-      lastModified: page.lastModified ? new Date(page.lastModified) : page.group === "page" || page.group === "translation" ? now : undefined,
+      // Only real change dates (blog posts): a lastmod that is always "now" teaches crawlers to ignore it.
+      lastModified: page.lastModified ? new Date(page.lastModified) : undefined,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       ...(languages ? { alternates: { languages } } : {}),

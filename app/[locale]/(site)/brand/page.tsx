@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { LogoMark } from "@/app/components/Logo";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Brand kit | ROInt.network",
   description: "The ROInt.network logo, icons, social images, colors, and type, with usage notes. Free to use when writing about or integrating with ROInt.",
-  alternates: { canonical: "/brand" },
-};
+  path: "/brand",
+});
 
 const B = "/brand";
 

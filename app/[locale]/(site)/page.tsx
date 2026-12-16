@@ -12,6 +12,7 @@ import type { Messages } from "@/app/i18n/messages";
 import { translatedAlternates } from "@/app/i18n/seo";
 import { getMessages } from "@/app/i18n/server";
 import { CONTACT_EMAIL, SITE_URL } from "@/app/lib/site-metadata";
+import { JsonLd } from "@/app/components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const m = await getMessages();
@@ -34,6 +35,17 @@ const ORGANIZATION = {
   sameAs: [GITHUB],
 };
 
+/** The site itself, so results can show its name rather than the bare domain. */
+const WEBSITE = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "ROInt.network",
+  alternateName: ["ROInt", "Real-time Olfactory Intelligence Network"],
+  url: SITE_URL,
+  description: "An open network for machine olfaction: community-built electronic noses, open sensor datasets, and open AI.",
+  publisher: { "@type": "Organization", name: "ROInt", url: SITE_URL },
+};
+
 /** Questions on the home page; the rest are on /faq. */
 const HOME_FAQS = 5;
 
@@ -42,8 +54,8 @@ export default async function Home() {
   const t = m.home;
   return (
     <main className="site-shell">
-      {/* Static, trusted JSON-LD; "<" escaped so it can never close the script tag. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION).replace(/</g, "\\u003c") }} />
+      {/* Who ROInt is and what the site is called, for search results. */}
+      <JsonLd data={[ORGANIZATION, WEBSITE]} />
       <section className="hero">
         <HeroSky />
         <div className="container">

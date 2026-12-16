@@ -9,7 +9,9 @@
     "contactTitle": "お問い合わせ | ROInt.network",
     "contactDescription": "ROInt チームへのご連絡は hello@roint.network まで：一般的な質問、研究協力、取材、パートナーシップ。不具合は GitHub へ、セキュリティ報告は非公開のポリシーに沿ってお送りください。",
     "faqTitle": "よくある質問 | ROInt.network",
-    "faqDescription": "ROInt.network についての回答：ノード、報酬、Peaq ブロックチェーン、オープンデータ、プライバシー、安全性。"
+    "faqDescription": "ROInt.network についての回答：ノード、報酬、Peaq ブロックチェーン、オープンデータ、プライバシー、安全性。",
+    "supportTitle": "ROInt.network を支援 | オープンな機械嗅覚を育てる",
+    "supportDescription": "ROInt.network はオープンソースで、コミュニティによって運営されています。ノードを動かす、コードで貢献する、またはパートナーとしてセンサーキットや研究を支援できます。"
   },
   "nav": {
     "explorer": "エクスプローラー",

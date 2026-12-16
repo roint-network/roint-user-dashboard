@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BlogIndex, pageFrom, queryFrom } from "@/app/components/blog/BlogIndex";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = {
-  title: "Blog | ROInt.network",
+const blogMetadata = pageMetadata({
+  title: "Blog: machine olfaction research and news | ROInt.network",
   description: "News, research, and engineering from ROInt.network: open sensor nodes, verifiable air data on Peaq, and open AI for machine olfaction.",
-  alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
-  openGraph: { type: "website", title: "The ROInt.network blog", description: "News, research, and engineering from the open network for machine olfaction.", url: "/blog" },
-};
+  path: "/blog",
+});
+export const metadata: Metadata = { ...blogMetadata, alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } } };
 
 export default function BlogPage({ searchParams }: PageProps<"/[locale]/blog">) {
   return (

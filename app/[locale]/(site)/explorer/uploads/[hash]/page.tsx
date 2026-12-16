@@ -7,7 +7,7 @@ type Props = { params: Promise<{ hash: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { hash } = await params;
-  return { title: `Upload ${hash.slice(0, 10)}… | ROInt.network`, description: "A signed ROInt node upload, its readings, quality, reward, and Merkle proof." };
+  return { title: `Upload ${hash.slice(0, 10)}… | ROInt.network`, description: "A signed ROInt node upload, its readings, quality, reward, and Merkle proof.", robots: { index: false, follow: true } };
 }
 
 export default function UploadPage({ params }: Props) {

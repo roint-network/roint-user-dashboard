@@ -3,11 +3,13 @@ import { LegalPage, type LegalSection } from "@/app/components/LegalPage";
 import Link from "@/app/i18n/Link";
 import { TERMS_UPDATED } from "@/app/lib/legal";
 import { CONTACT_EMAIL } from "@/app/lib/site-metadata";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use | ROInt.network",
-  description: "The rules for using ROInt.network: a public testnet beta, tROINT test rewards with no value, open data under CC BY 4.0, fair use of the Open API, and our limits of responsibility.",
-};
+  description: "Rules for using ROInt.network: a public testnet beta, tROINT test rewards with no value, open data under CC BY 4.0, and fair use of the Open API.",
+  path: "/terms",
+});
 
 const GITHUB = "https://github.com/roint-network";
 const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;

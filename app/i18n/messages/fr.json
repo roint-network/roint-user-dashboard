@@ -9,7 +9,9 @@
     "contactTitle": "Contact | ROInt.network",
     "contactDescription": "Écrivez à l'équipe ROInt à hello@roint.network : questions, collaborations de recherche, presse et partenariats. Les bugs vont sur GitHub, les rapports de sécurité suivent notre politique privée.",
     "faqTitle": "FAQ | ROInt.network",
-    "faqDescription": "Réponses sur ROInt.network : nœuds, récompenses, la blockchain Peaq, données ouvertes, confidentialité et sécurité."
+    "faqDescription": "Réponses sur ROInt.network : nœuds, récompenses, la blockchain Peaq, données ouvertes, confidentialité et sécurité.",
+    "supportTitle": "Soutenir ROInt.network | Faire grandir l'olfaction artificielle ouverte",
+    "supportDescription": "ROInt.network est open source et porté par sa communauté. Faites tourner un nœud, contribuez au code ou financez kits de capteurs et recherche en partenaire."
   },
   "nav": {
     "explorer": "Explorateur",

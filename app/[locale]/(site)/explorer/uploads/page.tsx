@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import Link from "@/app/i18n/Link";
 import { Suspense } from "react";
 import { UploadsView } from "./UploadsView";
+import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "All uploads | ROInt.network",
   description: "Every signed upload from ROInt Nodes, newest first, with quality, rewards, and proof status.",
-};
+  path: "/explorer/uploads",
+  // A changing list of hashes: kept out of results; the uploads themselves are linked from it.
+  index: false,
+});
 
 export default function UploadsPage() {
   return (
