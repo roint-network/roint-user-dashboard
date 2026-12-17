@@ -37,7 +37,7 @@ const t: DocsTranslation = {
             "Katkıcı uygulamasından gerçek bir ESP32 + MQ-135 / MQ-3 ile katılın: oluşturulan bağlantı şeması, tarayıcıdan yazılım yükleme, donanım doğrulaması, cüzdanla sahiplenme ve düğümünüz için bir ad ve avatar.",
             "Bir cüzdan, birçok düğüm, her biri kendi sensörleriyle. Düğümler yeniden adlandırılabilir, USB üzerinden yönetilebilir (Wi-Fi, yazılım, konum) ve iki imzayla başka bir cüzdana devredilebilir.",
             "Her 10 saniyede bir imzalı yüklemeler; gezgine, düğüm sayfalarına ve uygulamaya canlı aktarılır.",
-            "Firmware 0.3: Wi-Fi olmadan yaklaşık 12 saat imzalı okuma saklayan çevrim dışı tampon ve Wi-Fi'yi telefondan değiştirmek için bir kurulum erişim noktası.",
+            "Firmware 0.4.2 (güncel): Wi-Fi olmadan yaklaşık 12 saat imzalı okuma saklayan çevrim dışı tampon, Wi-Fi'yi telefondan değiştirmek için bir kurulum erişim noktası (BOOT'a basılı tutun), rehberli numune oturumları ve sunucu sertifikasını kontrol eden yüklemeler.",
             "Test ödülleri: geçerli yükleme başına 0,01 tROINT (düğüm başına günde en çok 50), seviyeler, seriler, başarılar ve tek bir herkese açık sıralama. Tüm hesap için Ödüller ve işlemler sayfasına bakın.",
             "Yapay zekâ: otomatik koku olayı tespiti ve sahiplerin etiketleriyle eğitilmiş açık bir model.",
             "Kanıt: yüklemeler Merkle köklerine mühürlenip Peaq'e gönderilir; biten her gün, hash'i (ve sabitlendiğinde IPFS adresi) zincire yazılan açık bir CSV olarak yayımlanır.",
@@ -134,6 +134,89 @@ const t: DocsTranslation = {
             "Araştırma soruları",
             "Nasıl katkı verilir",
           ],
+        },
+      },
+    },
+    "hardware": {
+      title: "Donanım kurulumu",
+      description: "Bir sensör düğümü planlayın; montajdan önce elektriksel ve araştırma sınırlamalarını gözden geçirin.",
+      sections: {
+        "supported-configurations": {
+          title: "Mevcut prototip",
+          image: {
+            alt: "Klasik bir ESP32 DevKit'e bağlanmış MQ-135 modülü: VCC ayrı bir 5 V kaynağa, AO 12 kΩ / 20 kΩ bölücü üzerinden GPIO 34'e, tüm topraklar birleştirilmiş",
+            caption: "Klasik bir ESP32'de tek sensör. Katılım akışı bu şemayı tam kartınıza, sensörlerinize ve pinlerinize göre çizer. Güç vermeden önce modülünüzün pin etiketlerini kontrol edin.",
+          },
+          paragraphs: [
+            "ROInt düğüm yazılımı (0.4.2), bir veya iki MQ-135 / MQ-3 analog sensörlü klasik ESP32 veya ESP32-S3 üzerinde çalışır. Ham ADC değerlerini ve ADC pinindeki milivoltu bildirir, her okumayı çipin kendi anahtarıyla imzalar ve Wi-Fi üzerinden yükler. Kalibre edilmiş gaz derişimi vermez ve sertifikalı bir güvenlik cihazı değildir.",
+          ],
+        },
+        "candidate-parts": {
+          title: "Bağlantı kontrol listesi",
+          bullets: [
+            "Klasik ESP32'de şema bir sensör için GPIO 34'ü (ADC1), isteğe bağlı ikinci sensör için GPIO 35'i kullanır. Tarayıcı, desteklenen diğer ADC1 pinlerini seçmenize izin verir.",
+            "Tam sensör modül(ler)ine göre boyutlandırılmış ayrı, regüleli bir 5 V kaynak kullanın; ESP32'yi ayrıca besleyin. Sensör toprağını, kaynağın eksi ucunu ve ESP32 toprağını birleştirin.",
+            "5 V analog çıkış için, ADC'den önce her kanala 12 kΩ seri / GND'ye 20 kΩ bölücü koyun. ADC noktasının ≤3,3 V kaldığını doğrulayın. Önce modülü kontrol edin: zaten sınırlanmış bir çıkışı bir kez daha bölmeyin.",
+            "DOUT'u kullanmayın. Sensör modülü ve kart revizyonunu not edin, üreticinin belirttiği ısınma süresine uyun. Ham ADC değerleri ppm, hava kalitesi indeksi ya da tehlike tespiti anlamına gelmez.",
+            "Yazılımı yüklemek ESP32'deki mevcut programı ve verileri siler. Yalnızca yeniden yüklemeye hazır olduğunuz bir kart kullanın.",
+          ],
+          links: ["Katılım akışını açın"],
+        },
+        "module-differences": {
+          title: "Tam modül neden önemli",
+          paragraphs: [
+            "Bir sensör yongası ile bir modül kartı birbirinin yerine geçmez: kartların regülatörleri, seviye dönüştürücüleri, pin etiketleri ve analog çıkış aralıkları farklı olabilir. MQ ailesi modüller ayrıca ısıtıcı beslemesi gerektirir ve ESP32 girişlerine doğrudan bağlamak için güvenli olmayan gerilimler verebilir. Bir bağlantı tasarlamadan önce kullandığınız kartın ve modülün veri sayfalarını doğrulayın.",
+          ],
+        },
+        "electrical-safety": {
+          title: "Elektrik güvenliği",
+          paragraphs: [
+            "Montajdan önce mantık gerilimini, sensör modülünün gereksinimlerini, pin eşlemesini, ısıtıcı akımını ve çıkış seviyelerini üreticinin belgeleriyle karşılaştırın. Bilinmeyen bir modül çıkışını doğrudan bir ESP32 girişine bağlamayın. Her testte kullanılan kartın ve modülün tam revizyonunu kaydedin.",
+          ],
+          callout: "BME688 donanım yol haritasında; mevcut düğüm yazılımı MQ-135 ve MQ-3'ü destekler. Herhangi bir modüle güç vermeden önce gerilimini ve pin etiketlerini doğrulayın.",
+        },
+      },
+    },
+    "firmware": {
+      title: "Düğüm yazılımı (firmware)",
+      description: "roint-node yazılımı: cihaz anahtarı, USB protokolü ve imzalı yüklemeler.",
+      sections: {
+        overview: {
+          title: "Her düğüm için tek yazılım",
+          paragraphs: [
+            "Katılım akışı roint-node yazılımını klasik ESP32 veya ESP32-S3 kartlara doğrudan tarayıcıdan yükler. Aynı yazılım, desteklenen herhangi bir analog pinde bir veya iki MQ-135 / MQ-3 sensörünü yönetir.",
+          ],
+          bullets: [
+            "Cihaz kimliği: ilk açılışta donanım rastgele sayı üreteciyle oluşturulan ve flash belleğe kaydedilen bir P-256 anahtarı. Düğüm kimliği, SHA-256(açık anahtar) değerinin ilk 8 baytıdır.",
+            "Donanım doğrulaması: sunucunun tek kullanımlık sınamalarını USB üzerinden imzalar.",
+            "Canlı test: her 2 saniyede bir ham okumaları USB üzerinden yazdırır.",
+            "İmzalı yüklemeler: okumaları her 10 saniyede bir X-ROInt-Signature başlığıyla gönderir (POST) (tam gövdenin SHA-256'sı üzerinde DER biçiminde ECDSA).",
+            "Gerçek zaman (0.3): saatini NTP ile ayarlar ve her yüklemeye measured_at ekler; böylece okumalar alındıkları anı korur.",
+            "Çevrim dışı tampon (0.3): yüklemeler ulaşamazsa her 30 saniyede bir okuma imzalamaya devam eder ve flash belleğe kaydeder (yaklaşık 12 saat), ardından birikenleri en eskiden başlayarak gönderir. Ağ, tamponlanmış okumaları 24 saate kadar gecikmeyle kabul eder.",
+            "Kurulum erişim noktası (0.3): BOOT'u 3 saniye basılı tutun (veya Wi-Fi ayarlanmadan başlatın); ROInt-xxxxxx adlı bir Wi-Fi ağı açılır ve telefonunuzdan yeni ağ seçebileceğiniz bir sayfa sunar. Orada yalnızca Wi-Fi değiştirilebilir; 10 dakika sonra kapanır.",
+            "Numune oturumları (0.4): düğüm, normal yüklemesine gelen yanıttan rehberli bir kaydı alır, 1 Hz'de kaydeder ve tüm kaydı imzalar.",
+            "Kararlılık düzeltmesi (0.4.1): önceki sürümler bir yüklemeden hemen sonra çökebiliyor (yeniden başlatma nedeni panic veya watchdog) ve ~10 saniyede bir yeniden başlıyordu. USB ile güncelleyin; düğüm kimliğiniz korunur.",
+            "Güvenlik (0.4.2, güncel): roint.network'e yapılan yüklemeler sunucunun sertifikasını kontrol eder, böylece kötü niyetli bir Wi-Fi ağın yerine geçemez; kurulum erişim noktası da Wi-Fi kesildiğinde artık kendiliğinden açılmaz. USB ile güncelleyin; düğüm kimliğiniz korunur.",
+          ],
+        },
+        "keep-your-id": {
+          title: "Güncellemeler düğüm kimliğinizi korur",
+          paragraphs: [
+            "Düğümün anahtarı, yazılım güncellemelerinin dokunmadığı flash depolamada (0x9000'deki NVS) durur; bu yüzden güncelleme aynı düğümü, adı, ödülleri ve geçmişi korur. Yalnızca başka bir yazılım çalıştıran karta kurulum yapmak onu siler ve yeni bir düğüm oluşturur.",
+            "Her silme önce sorulur. Başka yazılım çalıştıran bir kart neyin silineceğini gösterir. Zaten ROInt Node olan bir kart Keep this node (güncelle, kimlik korunur) ya da anahtarı yok eden ve ERASE yazmanızı isteyen Erase and start as a new node seçeneklerini sunar.",
+            "Tam kurulumdan sonraki ilk açılış çevrim dışı tampon depolamasını hazırlar ve kartın yanıt vermesi 30 saniyeyi bulabilir.",
+            "Yeniden katılmadan güncellemek veya Wi-Fi değiştirmek için: App → Add node → \"A node I already have\" ve USB ile bağlayın. Oradan, taşındıktan sonra düğümün konumunu da güncelleyebilirsiniz.",
+          ],
+        },
+        "usb-protocol": {
+          title: "USB protokolü",
+          paragraphs: [
+            "Her satırda bir JSON nesnesi, 115200 baud. Tarayıcının gönderdiği komutlar:",
+          ],
+        },
+        build: {
+          title: "Kendiniz derleyin",
+          callout: "İlk kurulum kartı siler; güncellemeler düğüm kimliğini korur. Wi-Fi bilgileri kartta kalır ve asla ROInt'e gönderilmez. Klasik ESP32 derlemesi huge_app bölüm tablosunu kullanır (3 MB uygulama, çevrim dışı tampon için 896 KB).",
         },
       },
     },

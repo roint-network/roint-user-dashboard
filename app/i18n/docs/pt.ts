@@ -37,7 +37,7 @@ const t: DocsTranslation = {
             "Entre com um ESP32 real + MQ-135 / MQ-3 pelo app de colaboradores: ligação gerada, gravação pelo navegador, verificação de hardware, reivindicação pela carteira e um nome e avatar para o seu nó.",
             "Uma carteira, vários nós, cada um com seus sensores. Os nós podem ser renomeados, gerenciados (Wi-Fi, firmware, localização) por USB e transferidos para outra carteira com duas assinaturas.",
             "Envios assinados a cada 10 segundos, transmitidos ao vivo para o explorador, as páginas dos nós e o app.",
-            "Firmware 0.3: um buffer offline que guarda leituras assinadas por cerca de 12 horas sem Wi-Fi e um ponto de acesso de configuração para trocar o Wi-Fi pelo celular.",
+            "Firmware 0.4.2 (atual): um buffer offline que guarda leituras assinadas por cerca de 12 horas sem Wi-Fi, um ponto de acesso de configuração (segure BOOT) para trocar o Wi-Fi pelo celular, sessões de amostra guiadas e envios que verificam o certificado do servidor.",
             "Recompensas de teste: 0,01 tROINT por envio válido (até 50 por nó por dia), níveis, sequências, conquistas e um ranking público. Veja Recompensas e transações para todos os cálculos.",
             "IA: detecção automática de eventos de cheiro e um modelo aberto treinado com os rótulos dos donos.",
             "Provas: os envios são selados em raízes de Merkle enviadas à Peaq; cada dia concluído é publicado como um CSV aberto cujo hash (e endereço IPFS, quando fixado) vai on-chain.",
@@ -134,6 +134,89 @@ const t: DocsTranslation = {
             "Perguntas de pesquisa",
             "Como contribuir",
           ],
+        },
+      },
+    },
+    "hardware": {
+      title: "Montagem do hardware",
+      description: "Planeje um nó sensor e revise as limitações elétricas e de pesquisa antes de montar.",
+      sections: {
+        "supported-configurations": {
+          title: "Protótipo atual",
+          image: {
+            alt: "Um módulo MQ-135 ligado a um ESP32 DevKit clássico: VCC em uma fonte de 5 V separada, AO por um divisor de 12 kΩ / 20 kΩ até o GPIO 34 e todos os terras unidos",
+            caption: "Um sensor em um ESP32 clássico. O fluxo de cadastro desenha este esquema para a sua placa, seus sensores e seus pinos exatos. Confira os rótulos dos pinos do seu módulo antes de ligar.",
+          },
+          paragraphs: [
+            "O firmware de nó ROInt (0.4.2) roda em um ESP32 clássico ou ESP32-S3 com um ou dois sensores analógicos MQ-135 / MQ-3. Ele informa os valores brutos do ADC e os milivolts no pino do ADC, assina cada leitura com a chave do próprio chip e envia pelo Wi-Fi. Não fornece concentrações de gás calibradas e não é um instrumento de segurança certificado.",
+          ],
+        },
+        "candidate-parts": {
+          title: "Lista de verificação das ligações",
+          bullets: [
+            "Em um ESP32 clássico, o diagrama usa o GPIO 34 (ADC1) para um sensor e o GPIO 35 para um segundo sensor opcional. O navegador permite escolher outros pinos ADC1 compatíveis.",
+            "Use uma fonte regulada de 5 V separada, dimensionada para o(s) módulo(s) exato(s); alimente o ESP32 à parte. Una o terra do sensor, o negativo da fonte e o terra do ESP32.",
+            "Para uma saída analógica de 5 V, use por canal um divisor de 12 kΩ em série / 20 kΩ para o GND antes do ADC. Confira se o ponto do ADC fica ≤ 3,3 V. Verifique o módulo antes: não divida duas vezes uma saída que já é limitada.",
+            "Deixe o DOUT sem uso. Anote a revisão do módulo sensor e da placa e respeite o aquecimento indicado pelo fabricante. Valores brutos do ADC não equivalem a ppm, IQA ou avaliação de perigo.",
+            "Instalar o firmware apaga o programa e os dados atuais do ESP32. Use só uma placa que você aceite regravar.",
+          ],
+          links: ["Abrir o fluxo de cadastro"],
+        },
+        "module-differences": {
+          title: "Por que o módulo exato importa",
+          paragraphs: [
+            "Um sensor e um módulo breakout não são descrições intercambiáveis: os módulos podem ter reguladores, conversão de nível, rótulos de pinos e faixa de saída analógica diferentes. Módulos da família MQ também precisam de energia para o aquecedor e podem ter tensões que não são seguras para ligar direto às entradas do ESP32. Confira as folhas de dados da placa e do módulo específicos antes de projetar a ligação.",
+          ],
+        },
+        "electrical-safety": {
+          title: "Segurança elétrica",
+          paragraphs: [
+            "Antes de montar, confira a tensão lógica, os requisitos do módulo sensor, o mapa de pinos, a corrente do aquecedor e os níveis de saída na documentação do fabricante. Não ligue a saída de um módulo desconhecido direto em uma entrada do ESP32. Anote as revisões exatas da placa e do módulo usados em qualquer teste.",
+          ],
+          callout: "O BME688 está no roteiro de hardware; o firmware atual do nó suporta MQ-135 e MQ-3. Confira a tensão e os rótulos dos pinos de qualquer módulo antes de ligá-lo.",
+        },
+      },
+    },
+    "firmware": {
+      title: "Firmware e software do nó",
+      description: "O firmware roint-node: chave do dispositivo, protocolo USB e envios assinados.",
+      sections: {
+        overview: {
+          title: "Um firmware para todos os nós",
+          paragraphs: [
+            "O fluxo de cadastro grava o roint-node em placas ESP32 clássicas ou ESP32-S3 direto pelo navegador. O mesmo firmware trata um ou dois sensores MQ-135 / MQ-3 em qualquer pino analógico compatível.",
+          ],
+          bullets: [
+            "Identidade do dispositivo: uma chave P-256 gerada com o gerador aleatório do hardware na primeira inicialização e guardada na flash. O ID do nó são os primeiros 8 bytes de SHA-256(chave pública).",
+            "Verificação de hardware: assina pelo USB desafios de uso único enviados pelo servidor.",
+            "Teste ao vivo: imprime leituras brutas pelo USB a cada 2 segundos.",
+            "Envios assinados: faz POST das leituras a cada 10 segundos com um cabeçalho X-ROInt-Signature (ECDSA em DER sobre o SHA-256 do corpo exato).",
+            "Hora real (0.3): acerta o relógio por NTP e adiciona measured_at a cada envio, para que as leituras guardem o momento em que foram feitas.",
+            "Buffer offline (0.3): quando os envios não passam, continua assinando uma leitura a cada 30 segundos e guarda na flash (cerca de 12 horas); depois envia o acumulado começando pela mais antiga. A rede aceita leituras do buffer com até 24 horas de atraso.",
+            "Ponto de acesso de configuração (0.3): segure BOOT por 3 segundos (ou ligue sem Wi-Fi configurado) e ele abre uma rede Wi-Fi chamada ROInt-xxxxxx com uma página para escolher uma nova rede pelo celular. Ali só dá para trocar o Wi-Fi; ele fecha após 10 minutos.",
+            "Sessões de amostra (0.4): o nó recebe uma gravação guiada na resposta ao seu envio normal, grava a 1 Hz e assina a gravação inteira.",
+            "Correção de estabilidade (0.4.1): versões anteriores podiam travar logo depois de um envio (motivo de reinício panic ou watchdog) e reiniciar a cada ~10 segundos. Atualize pelo USB; o ID do nó é mantido.",
+            "Segurança (0.4.2, atual): os envios para roint.network verificam o certificado do servidor, então um Wi-Fi malicioso não consegue se passar pela rede, e o ponto de acesso de configuração não abre mais sozinho quando o Wi-Fi cai. Atualize pelo USB; o ID do nó é mantido.",
+          ],
+        },
+        "keep-your-id": {
+          title: "Atualizações mantêm o ID do nó",
+          paragraphs: [
+            "A chave do nó fica na memória flash (NVS em 0x9000), que as atualizações de firmware não alteram; por isso, atualizar mantém o mesmo nó, nome, recompensas e histórico. Só instalar em uma placa com outro firmware apaga a chave e cria um novo nó.",
+            "Todo apagamento é confirmado antes. Uma placa com outro firmware mostra o que será apagado. Uma placa que já é um ROInt Node oferece Keep this node (atualizar, identidade mantida) ou Erase and start as a new node, que destrói a chave e exige que você digite ERASE.",
+            "A primeira inicialização depois de uma instalação completa prepara o armazenamento do buffer offline e pode levar até 30 segundos para a placa responder.",
+            "Para atualizar ou trocar o Wi-Fi sem se cadastrar de novo: App → Add node → \"A node I already have\" e ligue pelo USB. Dali você também pode atualizar a localização do nó depois de uma mudança.",
+          ],
+        },
+        "usb-protocol": {
+          title: "Protocolo USB",
+          paragraphs: [
+            "Objetos JSON, um por linha, a 115200 baud. Comandos que o navegador envia:",
+          ],
+        },
+        build: {
+          title: "Compile você mesmo",
+          callout: "A primeira instalação apaga a placa; as atualizações mantêm o ID do nó. Os dados do Wi-Fi ficam na placa e nunca são enviados ao ROInt. A versão para ESP32 clássico usa a tabela de partições huge_app (3 MB de aplicativo, 896 KB para o buffer offline).",
         },
       },
     },
