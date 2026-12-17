@@ -291,11 +291,11 @@ export const docsPages: DocPage[] = [
     title: "Hardware setup",
     description: "Plan a sensor node and review electrical and research limitations before assembly.",
     category: "Build a node",
-    status: "Proposed",
+    status: "Guide",
     sections: [
       {
         id: "supported-configurations",
-        title: "Experimental prototype target",
+        title: "Current prototype",
         image: {
           src: "/mq135-mq3-wiring.svg",
           alt: "An MQ-135 module wired to a classic ESP32 DevKit: VCC to a separate 5 V supply, AO through a 12 kΩ / 20 kΩ divider to GPIO 34, and all grounds joined",
@@ -303,7 +303,7 @@ export const docsPages: DocPage[] = [
             "One sensor on a classic ESP32. The Join flow draws this for your exact board, sensors, and pins. Check your module's pin labels before powering.",
         },
         paragraphs: [
-          "The browser offers separate Wi-Fi-only firmware and an experimental MQ analog bench-test firmware. The MQ firmware supports one or two MQ-3 / MQ-135 analog channels and displays raw ADC counts and ADC-pin millivolts over local USB. It has no calibrated concentration, sample classification, sensor upload, or blockchain integration. This is not a certified safety instrument.",
+          "The ROInt node firmware (0.4.2) runs on a classic ESP32 or an ESP32-S3 with one or two MQ-135 / MQ-3 analog sensors. It reports raw ADC counts and ADC-pin millivolts, signs every reading with the chip's own key, and uploads over Wi-Fi. It does not give calibrated gas concentrations, and it is not a certified safety instrument.",
         ],
       },
       {
