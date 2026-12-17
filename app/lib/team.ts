@@ -7,6 +7,8 @@ export type TeamMember = {
   /** Path under /public, e.g. "/team/founder.jpg" (square, at least 400 px). Null shows initials. */
   photo: string | null;
   location: string;
+  /** ORCID iD as a full URL: the permanent researcher identifier academics look for. */
+  orcid?: string;
   links: { website?: string; github?: string; linkedin?: string; x?: string };
 };
 
@@ -14,6 +16,7 @@ export const FOUNDER: TeamMember = {
   name: "Janak Singh Raikhola",
   photo: "/team/janak.jpg",
   location: "Kathmandu, Nepal",
+  orcid: "https://orcid.org/0009-0000-7974-8107",
   links: {
     website: "https://jraikhola.com.np/",
     github: "https://github.com/lushiv",

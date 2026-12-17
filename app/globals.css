@@ -3018,6 +3018,7 @@ a.node-badge:hover b { color: var(--accent-ink); }
   .about-story .about-founder .about-founder__role { margin-top: 4px; color: var(--accent-ink); font-size: 14px; font-weight: 600; }
   .about-story .about-founder .about-founder__skills { color: var(--muted); font-family: var(--font-geist-mono), monospace; font-size: 12.5px; letter-spacing: .04em; }
   .about-founder .community-icons a { font-weight: 700; }
+  .about-founder .community-icons a.orcid-link { color: #a6ce39; font-size: 13px; letter-spacing: -.02em; }
   .contact-band { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 40px 28px; border-radius: calc(var(--r-lg) + 8px); background: radial-gradient(60% 120% at 0% 0%, rgba(46, 242, 193, .18), transparent 60%), radial-gradient(60% 120% at 100% 100%, rgba(139, 124, 255, .28), transparent 60%), #07090D; }
   @media (min-width: 960px) { .contact-band { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 56px; } }
   .contact-band h2 { margin: 0; font-size: clamp(28px, 3.6vw, 40px); font-weight: 750; letter-spacing: -.03em; }
