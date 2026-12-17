@@ -137,6 +137,89 @@ const t: DocsTranslation = {
         },
       },
     },
+    "hardware": {
+      title: "Installation du matériel",
+      description: "Préparez un nœud capteur et passez en revue les limites électriques et scientifiques avant l’assemblage.",
+      sections: {
+        "supported-configurations": {
+          title: "Prototype actuel",
+          image: {
+            alt: "Un module MQ-135 câblé à un ESP32 DevKit classique : VCC vers une alimentation 5 V séparée, AO via un diviseur 12 kΩ / 20 kΩ vers GPIO 34, et toutes les masses reliées",
+            caption: "Un capteur sur un ESP32 classique. Le parcours d’inscription dessine ce schéma pour votre carte, vos capteurs et vos broches exacts. Vérifiez les noms des broches de votre module avant de le mettre sous tension.",
+          },
+          paragraphs: [
+            "Le firmware de nœud ROInt (0.4.2) fonctionne sur un ESP32 classique ou un ESP32-S3 avec un ou deux capteurs analogiques MQ-135 / MQ-3. Il fournit les valeurs ADC brutes et la tension en millivolts sur la broche de l’ADC, signe chaque mesure avec la clé propre à la puce et l’envoie en Wi-Fi. Il ne donne pas de concentrations de gaz étalonnées et n’est pas un instrument de sécurité certifié.",
+          ],
+        },
+        "candidate-parts": {
+          title: "Liste de contrôle du câblage",
+          bullets: [
+            "Sur un ESP32 classique, le schéma utilise GPIO 34 (ADC1) pour un capteur et GPIO 35 pour un second capteur facultatif. Le navigateur permet de choisir d’autres broches ADC1 compatibles.",
+            "Utilisez une alimentation 5 V régulée séparée, dimensionnée pour le ou les modules exacts ; alimentez l’ESP32 à part. Reliez la masse du capteur, le négatif de l’alimentation et la masse de l’ESP32.",
+            "Pour une sortie analogique en 5 V, utilisez par voie un diviseur 12 kΩ en série / 20 kΩ vers GND avant l’ADC. Vérifiez que le point de l’ADC reste ≤ 3,3 V. Contrôlez d’abord le module : ne divisez pas deux fois une sortie déjà limitée.",
+            "Laissez DOUT inutilisé. Notez la révision du module capteur et de la carte, et respectez le temps de chauffe indiqué par le fabricant. Les valeurs ADC brutes ne sont ni des ppm, ni un indice AQI, ni une évaluation du danger.",
+            "L’installation du firmware efface le programme et les données de l’ESP32. N’utilisez qu’une carte que vous acceptez de reprogrammer.",
+          ],
+          links: ["Ouvrir le parcours d’inscription"],
+        },
+        "module-differences": {
+          title: "Pourquoi le module exact compte",
+          paragraphs: [
+            "Un capteur et un module de breakout ne sont pas interchangeables : les modules peuvent différer par leurs régulateurs, leur adaptation de niveaux, les noms de broches et la plage de sortie analogique. Les modules de la famille MQ demandent aussi d’alimenter un élément chauffant et peuvent présenter des tensions dangereuses pour les entrées de l’ESP32. Consultez les fiches techniques de la carte et du module précis avant de concevoir un raccordement.",
+          ],
+        },
+        "electrical-safety": {
+          title: "Sécurité électrique",
+          paragraphs: [
+            "Avant l’assemblage, vérifiez la tension logique, les besoins du module capteur, l’affectation des broches, le courant de chauffe et les niveaux de sortie dans la documentation du fabricant. Ne branchez pas la sortie d’un module inconnu directement sur une entrée de l’ESP32. Notez les révisions exactes de la carte et du module utilisés lors de tout essai.",
+          ],
+          callout: "Le BME688 figure dans la feuille de route matérielle ; le firmware actuel du nœud prend en charge le MQ-135 et le MQ-3. Vérifiez la tension et les noms de broches de tout module avant de l’alimenter.",
+        },
+      },
+    },
+    "firmware": {
+      title: "Firmware et logiciel du nœud",
+      description: "Le firmware roint-node : clé de l’appareil, protocole USB et envois signés.",
+      sections: {
+        overview: {
+          title: "Un seul firmware pour tous les nœuds",
+          paragraphs: [
+            "Le parcours d’inscription flashe roint-node sur des cartes ESP32 classiques ou ESP32-S3 directement depuis le navigateur. Le même firmware gère un ou deux capteurs MQ-135 / MQ-3 sur n’importe quelle broche analogique compatible.",
+          ],
+          bullets: [
+            "Identité de l’appareil : une clé P-256 générée au premier démarrage avec le générateur aléatoire matériel et stockée en flash. L’ID du nœud correspond aux 8 premiers octets de SHA-256(clé publique).",
+            "Vérification matérielle : signe par USB des défis à usage unique envoyés par le serveur.",
+            "Test en direct : affiche les mesures brutes par USB toutes les 2 secondes.",
+            "Envois signés : envoie (POST) les mesures toutes les 10 secondes avec un en-tête X-ROInt-Signature (ECDSA au format DER sur le SHA-256 du corps exact).",
+            "Heure réelle (0.3) : règle son horloge par NTP et ajoute measured_at à chaque envoi, pour que les mesures gardent l’instant où elles ont été prises.",
+            "Mémoire tampon hors ligne (0.3) : si les envois n’aboutissent pas, il continue de signer une mesure toutes les 30 secondes et la stocke en flash (environ 12 heures), puis envoie l’arriéré en commençant par la plus ancienne. Le réseau accepte les mesures en tampon jusqu’à 24 heures de retard.",
+            "Point d’accès de configuration (0.3) : maintenez BOOT 3 secondes (ou démarrez sans Wi-Fi configuré) et il ouvre un réseau Wi-Fi nommé ROInt-xxxxxx avec une page pour choisir un nouveau réseau depuis votre téléphone. Seul le Wi-Fi peut y être modifié ; il se ferme après 10 minutes.",
+            "Sessions d’échantillonnage (0.4) : le nœud reçoit un enregistrement guidé dans la réponse à son envoi habituel, enregistre à 1 Hz et signe l’enregistrement complet.",
+            "Correctif de stabilité (0.4.1) : les versions précédentes pouvaient planter juste après un envoi (cause de redémarrage panic ou watchdog) et redémarrer toutes les ~10 secondes. Mettez à jour par USB ; l’ID du nœud est conservé.",
+            "Sécurité (0.4.2, actuelle) : les envois vers roint.network vérifient le certificat du serveur, si bien qu’un Wi-Fi malveillant ne peut pas se faire passer pour le réseau, et le point d’accès de configuration ne s’ouvre plus tout seul en cas de perte du Wi-Fi. Mettez à jour par USB ; l’ID du nœud est conservé.",
+          ],
+        },
+        "keep-your-id": {
+          title: "Les mises à jour conservent l’ID du nœud",
+          paragraphs: [
+            "La clé du nœud se trouve dans la mémoire flash (NVS à 0x9000), que les mises à jour du firmware ne touchent pas : une mise à jour conserve le même nœud, son nom, ses récompenses et son historique. Seule une installation sur une carte qui tourne sous un autre firmware l’efface et crée un nouveau nœud.",
+            "Chaque effacement est demandé avant. Une carte avec un autre firmware indique ce qui sera effacé. Une carte qui est déjà un ROInt Node propose Keep this node (mise à jour, identité conservée) ou Erase and start as a new node, qui détruit sa clé et vous demande de taper ERASE.",
+            "Le premier démarrage après une installation complète prépare le stockage de la mémoire tampon hors ligne et peut prendre jusqu’à 30 secondes avant que la carte réponde.",
+            "Pour mettre à jour ou changer de Wi-Fi sans vous réinscrire : App → Add node → « A node I already have », puis branchez en USB. De là, vous pouvez aussi mettre à jour l’emplacement du nœud après un déménagement.",
+          ],
+        },
+        "usb-protocol": {
+          title: "Protocole USB",
+          paragraphs: [
+            "Des objets JSON, un par ligne, à 115200 bauds. Commandes envoyées par le navigateur :",
+          ],
+        },
+        build: {
+          title: "Le compiler vous-même",
+          callout: "Une première installation efface la carte ; les mises à jour conservent l’ID du nœud. Les informations Wi-Fi restent sur la carte et ne sont jamais envoyées à ROInt. La version pour ESP32 classique utilise la table de partitions huge_app (3 Mo d’application, 896 Ko pour la mémoire tampon hors ligne).",
+        },
+      },
+    },
   },
   dev: {
     "quickstart": {

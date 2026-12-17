@@ -2,4 +2,4 @@
 // translation files) so config.ts can stay small and safe for the browser and the proxy.
 // tests/docs-i18n.test.ts checks this list against the translations.
 
-export const TRANSLATED_DOC_PATHS: string[] = ["/docs/quickstart", "/developers/quickstart"];
+export const TRANSLATED_DOC_PATHS: string[] = ["/docs/quickstart", "/developers/quickstart", "/docs/hardware", "/docs/firmware"];
