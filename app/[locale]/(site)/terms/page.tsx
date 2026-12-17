@@ -20,7 +20,8 @@ const SECTIONS: LegalSection[] = [
     title: "These terms",
     body: (
       <>
-        <p>These Terms of Use (&ldquo;Terms&rdquo;) are an agreement between you and the ROInt Network team (&ldquo;ROInt&rdquo;, &ldquo;we&rdquo;), which runs roint.network, app.roint.network, the Open API, and the network services nodes upload to (together, the &ldquo;Services&rdquo;).</p>
+        <p>These Terms of Use (&ldquo;Terms&rdquo;) are an agreement between you and the operator of ROInt (&ldquo;ROInt&rdquo;, &ldquo;we&rdquo;), which runs roint.network, app.roint.network, the Open API, and the network services nodes upload to (together, the &ldquo;Services&rdquo;).</p>
+        <p>ROInt is independent, non-commercial research. It is not a company: it is run by its founder, an individual researcher based in Kathmandu, Nepal, named on the <Link href="/about">About</Link> page, with help from open-source contributors.</p>
         <p>By using the Services, for example by connecting a wallet, adding a node, creating an API key, or calling the API, you agree to these Terms and confirm you have read our <Link href="/privacy">Privacy Policy</Link>. If you use the Services for an organisation, you confirm you may accept these Terms for it. If you don&apos;t agree, please don&apos;t use the Services.</p>
       </>
     ),
@@ -172,6 +173,16 @@ const SECTIONS: LegalSection[] = [
     ),
   },
   {
+    id: "law",
+    title: "Governing law and disputes",
+    body: (
+      <>
+        <p>These Terms are governed by the laws of Nepal. If something goes wrong, please write to {mail} first: we will try to resolve it with you informally within 30 days.</p>
+        <p>If that doesn&apos;t work, the courts of Kathmandu, Nepal have jurisdiction. If you use the Services as a consumer, you also keep the protection of the mandatory laws of the country where you live, and you may bring a claim in its courts where that law allows.</p>
+      </>
+    ),
+  },
+  {
     id: "changes",
     title: "Changes to these terms",
     body: <p>We may update these Terms as the project grows. We will change the date at the top and, for changes that matter, announce them on the site before they take effect. If you keep using the Services after a change takes effect, the new Terms apply.</p>,
@@ -191,6 +202,7 @@ export default function TermsPage() {
       updated={TERMS_UPDATED}
       intro="The rules for using ROInt.network: an open research network, running as a public testnet beta."
       summary={[
+        "ROInt is independent, non-commercial research run by one researcher in Nepal, not a company.",
         "ROInt is an experimental testnet beta. The contracts are unaudited, and things may change or be reset.",
         "tROINT is a test token with no monetary value. It's not for sale and not an investment.",
         "Data your node sends is published as open data under CC BY 4.0, and its fingerprints go on the blockchain.",

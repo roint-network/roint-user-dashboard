@@ -19,7 +19,7 @@ const SECTIONS: LegalSection[] = [
     title: "Who we are",
     body: (
       <>
-        <p>ROInt.network (&ldquo;ROInt&rdquo;, &ldquo;we&rdquo;) is an open research network for machine olfaction, run by the ROInt Network team. We are responsible for the personal data described here (the &ldquo;controller&rdquo; in data-protection law).</p>
+        <p>ROInt.network (&ldquo;ROInt&rdquo;, &ldquo;we&rdquo;) is an open research network for machine olfaction. It is independent, non-commercial research, not a company: it is run by its founder, an individual researcher based in Kathmandu, Nepal, named on the <Link href="/about">About</Link> page. That researcher is responsible for the personal data described here (the &ldquo;controller&rdquo; in data-protection law).</p>
         <p>Contact for anything about privacy: {mail}.</p>
       </>
     ),
