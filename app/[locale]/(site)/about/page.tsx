@@ -5,7 +5,8 @@ import { CodeIcon, FlaskIcon, GitHubIcon, GlobeIcon, LinkedInIcon, SensorIcon, X
 import Link from "@/app/i18n/Link";
 import { translatedAlternates } from "@/app/i18n/seo";
 import { getMessages } from "@/app/i18n/server";
-import { CONTACT_EMAIL } from "@/app/lib/site-metadata";
+import { JsonLd } from "@/app/components/JsonLd";
+import { CONTACT_EMAIL, SITE_URL } from "@/app/lib/site-metadata";
 import { FOUNDER } from "@/app/lib/team";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +21,19 @@ const INVOLVED: { href: string; icon: ReactNode }[] = [
   { href: "/developers", icon: <CodeIcon /> },
   { href: "/support", icon: <GlobeIcon /> },
 ];
+/** The founder as a researcher: search engines and academic indexes match the ORCID iD. */
+const PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: FOUNDER.name,
+  url: `${SITE_URL}/about`,
+  jobTitle: "Independent Researcher",
+  address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
+  ...(FOUNDER.orcid && { identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: FOUNDER.orcid.split("/").pop() } }),
+  sameAs: [FOUNDER.orcid, ...Object.values(FOUNDER.links)].filter(Boolean),
+  knowsAbout: ["Electronic nose", "Machine olfaction", "Gas sensors", "Edge AI", "Distributed sensor networks", "Research reproducibility"],
+  affiliation: { "@type": "Organization", name: "ROInt (Real-time Olfactory Intelligence Network)", url: SITE_URL },
+};
 const initials = (name: string) => name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase();
 const SECURITY_POLICY = "https://github.com/roint-network/.github/blob/main/SECURITY.md";
 
@@ -28,6 +42,7 @@ export default async function AboutPage() {
   const t = m.about;
   return (
     <main className="site-shell about">
+      <JsonLd data={PERSON_SCHEMA} />
       <section className="night night-hero">
         <div className="container">
           <p className="night-pill"><span className="night-pill__dot" aria-hidden="true" />{t.eyebrow}</p>
@@ -77,6 +92,7 @@ export default async function AboutPage() {
               <p className="about-founder__skills">{t.founderSkills}</p>
               <div className="community-icons">
                 {FOUNDER.links.website && <a href={FOUNDER.links.website} target="_blank" rel="noopener noreferrer" aria-label="Website"><GlobeIcon size={18} /></a>}
+                {FOUNDER.orcid && <a href={FOUNDER.orcid} target="_blank" rel="noopener noreferrer me" aria-label="ORCID" className="orcid-link">iD</a>}
                 {FOUNDER.links.github && <a href={FOUNDER.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon /></a>}
                 {FOUNDER.links.linkedin && <a href={FOUNDER.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>}
                 {FOUNDER.links.x && <a href={FOUNDER.links.x} target="_blank" rel="noopener noreferrer" aria-label="X"><XIcon /></a>}

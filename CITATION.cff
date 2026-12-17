@@ -4,6 +4,10 @@ message: If you use this work, please cite it as below.
 title: "ROInt.network: website, contributor app, network server, and Open API"
 type: software
 authors:
+  - given-names: "Janak Singh"
+    family-names: "Raikhola"
+    orcid: "https://orcid.org/0009-0000-7974-8107"
+    affiliation: "ROInt (Real-time Olfactory Intelligence Network)"
   - name: "ROInt.network contributors"
     website: "https://roint.network"
 abstract: "Source of roint.network: the public website, the contributor app, the network server that verifies chip-signed sensor uploads and commits them to the Peaq blockchain, and the free ROInt Open API."
