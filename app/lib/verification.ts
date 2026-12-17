@@ -10,7 +10,9 @@ export type VerificationStatus = "none" | "pending" | "approved" | "rejected";
 
 /** The QR sticker links to the node's public page, so a scan proves which node is in front of the camera. */
 export function qrMatchesNode(qrText: string, nodeId: string): boolean {
-  return new RegExp(`/nodes/${nodeId}(?:[/?#]|$)`).test(qrText.trim());
+  const id = nodeId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // nosemgrep: detect-non-literal-regexp -- the id is escaped on the line above
+  return new RegExp(`/nodes/${id}(?:[/?#]|$)`).test(qrText.trim());
 }
 
 /** The exact text the owner's wallet signs; it binds the node, both photos, and the time. */

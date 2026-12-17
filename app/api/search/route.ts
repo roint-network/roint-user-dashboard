@@ -11,6 +11,7 @@ export async function GET(request: Request) {
   if (q.length < 2 || q.length > 64) return Response.json({ results: [] });
   try {
     const db = await networkDb();
+    // nosemgrep: detect-non-literal-regexp -- input is escaped and capped at 64 chars
     const pattern = new RegExp(escapeRegex(q), "i");
     const nodes = await db
       .collection<NodeDoc>("nodes")
