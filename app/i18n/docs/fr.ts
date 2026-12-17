@@ -37,7 +37,7 @@ const t: DocsTranslation = {
             "Rejoignez le réseau avec un vrai ESP32 + MQ-135 / MQ-3 depuis l’app contributeur : câblage généré, flashage depuis le navigateur, vérification matérielle, revendication par portefeuille, et un nom et un avatar pour votre nœud.",
             "Un portefeuille, plusieurs nœuds, chacun avec ses capteurs. Les nœuds peuvent être renommés, gérés (Wi-Fi, firmware, emplacement) par USB et transférés vers un autre portefeuille avec deux signatures.",
             "Envois signés toutes les 10 secondes, diffusés en direct vers l’explorateur, les pages des nœuds et l’app.",
-            "Firmware 0.3 : une mémoire tampon hors ligne qui conserve environ 12 heures de mesures signées sans Wi-Fi, et un point d’accès de configuration pour changer de Wi-Fi depuis un téléphone.",
+            "Firmware 0.4.2 (actuel) : une mémoire tampon hors ligne qui conserve environ 12 heures de mesures signées sans Wi-Fi, un point d’accès de configuration (maintenez BOOT) pour changer de Wi-Fi depuis un téléphone, des sessions d’échantillonnage guidées et des envois qui vérifient le certificat du serveur.",
             "Récompenses de test : 0,01 tROINT par envoi valide (jusqu’à 50 par nœud et par jour), niveaux, séries, succès et un classement public. Voir Récompenses et transactions pour le détail des calculs.",
             "IA : détection automatique des événements d’odeur et un modèle ouvert entraîné sur les étiquettes des propriétaires.",
             "Preuves : les envois sont scellés dans des racines de Merkle envoyées sur Peaq ; chaque journée terminée est publiée en CSV ouvert dont le hash (et l’adresse IPFS, une fois épinglé) est inscrit on-chain.",
