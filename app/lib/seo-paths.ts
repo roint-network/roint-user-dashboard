@@ -10,6 +10,7 @@ import { stripLocale } from "../i18n/config.ts";
 export function isHiddenFromSearch(path: string, patterns: string[]): boolean {
   const candidates = new Set([path, stripLocale(path)]);
   return patterns.some((pattern) => {
+    // nosemgrep: detect-non-literal-regexp -- admin-set patterns, escaped; only * becomes .*
     const re = new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}`);
     return [...candidates].some((candidate) => re.test(candidate));
   });

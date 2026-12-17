@@ -98,6 +98,7 @@ async function PostContent({ params }: Pick<Props, "params">) {
   return (
     <>
       {/* JSON-LD: "<" is escaped so post text can't close the script tag. */}
+      {/* nosemgrep: react-dangerouslysetinnerhtml */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <article className="post">
         <header className="container post__head">
@@ -124,6 +125,7 @@ async function PostContent({ params }: Pick<Props, "params">) {
 
         <div className="container post__layout">
           <div className="post__main">
+            {/* nosemgrep: react-dangerouslysetinnerhtml -- renderMarkdown escapes all text and allows only safe tags and URLs */}
             <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
             {updated && <p className="post__updated">Updated {formatDate(post.updatedAt)}</p>}
             {post.tags.length > 0 && (

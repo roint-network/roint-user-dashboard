@@ -67,6 +67,7 @@ export async function listPosts(db: Db, options: { category?: string; tag?: stri
   if (options.tag) filter.tags = options.tag;
   const q = options.q?.trim().slice(0, 80);
   if (q) {
+    // nosemgrep: detect-non-literal-regexp -- input is escaped and capped at 80 chars
     const pattern = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
     filter.$or = [{ title: pattern }, { excerpt: pattern }, { tags: pattern }];
   }
