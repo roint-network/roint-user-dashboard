@@ -4,7 +4,8 @@ import Link from "@/app/i18n/Link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DocsSearch } from "@/app/components/docs/DocsSearch";
-import { stripLocale } from "@/app/i18n/config";
+import { useMessages } from "@/app/i18n/client";
+import { format, stripLocale } from "@/app/i18n/config";
 import { activeTab, type DocsTab, type SearchEntry } from "@/app/lib/docs-tabs";
 
 const SearchIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
@@ -18,6 +19,7 @@ export function DocsNav({ tabs, index }: { tabs: DocsTab[]; index: SearchEntry[]
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   const [searching, setSearching] = useState(false);
+  const t = useMessages()?.docs;
   const current = tab.groups.flatMap((group) => group.items).find((item) => item.href === pathname);
 
   useEffect(() => {
@@ -35,14 +37,14 @@ export function DocsNav({ tabs, index }: { tabs: DocsTab[]; index: SearchEntry[]
   return (
     <>
       <div className="dx-tabs">
-        <nav className="dx-tabs__list" aria-label="Docs sections">
+        <nav className="dx-tabs__list" aria-label={t?.sections ?? "Docs sections"}>
           {tabs.map((item) => (
             <Link key={item.id} href={item.href} aria-current={item.id === tab.id ? "true" : undefined}>{item.title}</Link>
           ))}
         </nav>
         <button type="button" className="dx-search-button" onClick={() => setSearching(true)}>
           <SearchIcon />
-          <span>Search docs</span>
+          <span>{t?.searchDocs ?? "Search docs"}</span>
           <kbd>⌘K</kbd>
         </button>
       </div>
@@ -52,10 +54,10 @@ export function DocsNav({ tabs, index }: { tabs: DocsTab[]; index: SearchEntry[]
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           <span>{current?.title ?? tab.title}</span>
         </button>
-        <button type="button" className="dx-mobilebar__search" aria-label="Search the docs" onClick={() => setSearching(true)}><SearchIcon /></button>
+        <button type="button" className="dx-mobilebar__search" aria-label={t?.searchTheDocs ?? "Search the docs"} onClick={() => setSearching(true)}><SearchIcon /></button>
       </div>
 
-      <aside id="dx-side" className="dx-side" data-open={open || undefined} aria-label={`${tab.title} pages`}>
+      <aside id="dx-side" className="dx-side" data-open={open || undefined} aria-label={format(t?.pages ?? "{tab} pages", { tab: tab.title })}>
         <div className="dx-side__inner">
           {tab.groups.map((group) => (
             <nav key={group.title} className="dx-nav" aria-label={group.title}>
@@ -89,11 +91,11 @@ export function DocsNav({ tabs, index }: { tabs: DocsTab[]; index: SearchEntry[]
           ))}
           {tab.id === "api" && (
             <div className="dx-side__links">
-              <a href="/v1/openapi.json" target="_blank" rel="noopener noreferrer">OpenAPI 3.1 spec ↗</a>
-              <Link href="/app/api">Get an API key</Link>
+              <a href="/v1/openapi.json" target="_blank" rel="noopener noreferrer">{t?.openApiSpec ?? "OpenAPI 3.1 spec"} ↗</a>
+              <Link href="/app/api">{t?.getApiKey ?? "Get an API key"}</Link>
             </div>
           )}
-          <nav className="dx-side__tabs" aria-label="Other docs sections">
+          <nav className="dx-side__tabs" aria-label={t?.otherSections ?? "Other docs sections"}>
             {tabs.filter((item) => item.id !== tab.id).map((item) => <Link key={item.id} href={item.href}>{item.title}</Link>)}
           </nav>
         </div>

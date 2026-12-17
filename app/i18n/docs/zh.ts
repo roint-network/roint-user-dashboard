@@ -1,0 +1,197 @@
+// Docs in Chinese (Simplified). Text only, laid over the English pages (see ./types.ts and TRANSLATING.md):
+// code, links and anchors stay as in English; tests/docs-i18n.test.ts checks that they line up.
+
+import type { DocsTranslation } from "./types";
+
+const t: DocsTranslation = {
+  docs: {
+    "quickstart": {
+      title: "ROInt 入门",
+      description: "一站式了解：ROInt 是什么，这个公开测试版里哪些功能可用，以及如何从一块 ESP32 和一个 MQ-135 做到在浏览器里看到实时传感器读数。",
+      sections: {
+        "what-is-roint": {
+          title: "ROInt 是什么",
+          paragraphs: [
+            "ROInt（Real-time Olfactory Intelligence Network，实时嗅觉智能网络）是一个开源项目，正在建设一个由低成本电子鼻组成的全球网络。三层协同工作：ROInt Node（带气体传感器的 ESP32）采集读数，Peaq 区块链为每个节点提供可验证的身份并记录奖励，开放的 AI 研究把经过审核的数据变成能识别气味的模型。",
+            "背后的研究问题是：一个由廉价且各不相同的传感器组成的网络，能否跨设备、跨地点、跨时间可靠地识别气味？",
+          ],
+        },
+        "what-is-a-node": {
+          title: "ROInt Node 是什么",
+          paragraphs: [
+            "ROInt Node 是一台实体传感设备：一块 ESP32 加上它的传感器（目前是 MQ-135 和 MQ-3，之后会有噪声等模块），放在某处用来监测环境或录制样本。首次启动时，芯片会生成一把永不离开芯片的私钥；节点 ID 由这把私钥派生，所以同一块板子永远是同一个节点。它发送的每条读数都用这把私钥签名，并归属于认领它的钱包。",
+            "在区块链领域，“节点”通常指运行链的计算机。ROInt Node 不是这样。它是 DePIN 意义上的数据节点：贡献真实世界的测量数据，而 Peaq 区块链（由 Peaq 自己的验证者运行）保存这些数据的证明以及节点的链上身份。",
+          ],
+          bullets: [
+            "它会做：测量空气（之后还有噪声），用芯片密钥为每条读数签名，上传到 ROInt 网络，显示在浏览器中，并为其所有者赚取测试奖励（tROINT）。",
+            "它不会做：存储或验证区块链、出块、参与共识投票、持有资金，也不需要自己的代币或 gas。",
+            "ROInt 网络服务器会检查每个签名和数据质量，存储数据，并将其封存为 Peaq 上的证明。",
+            "你的钱包拥有你的节点：它认领节点、为变更（名称、用途、转让）签名，并接收奖励。",
+          ],
+          callout: "简而言之：ROInt Node 是带有自己加密身份的传感器盒子。它不是验证者、矿工，也不是全节点。",
+          links: ["术语表"],
+        },
+        "beta-status": {
+          title: "公开测试版中可用的功能",
+          bullets: [
+            "在贡献者应用中用真实的 ESP32 + MQ-135 / MQ-3 加入：自动生成接线图、浏览器烧录、硬件验证、钱包认领，以及为节点设置名称和头像。",
+            "一个钱包，多个节点，每个节点有自己的传感器。节点可以改名，可以通过 USB 管理（Wi-Fi、固件、位置），也可以用两次签名转让给另一个钱包。",
+            "每 10 秒一次签名上传，实时推送到浏览器、节点页面和应用。",
+            "固件 0.3：离线缓存可在没有 Wi-Fi 时保存约 12 小时的签名读数；配置热点让你用手机更换 Wi-Fi。",
+            "测试奖励：每次有效上传 0.01 tROINT（每个节点每天最多 50），另有等级、连续记录、成就和一个公开排行榜。完整计算见“奖励与交易”。",
+            "AI：自动检测气味事件，以及一个用所有者标签训练的开放模型。",
+            "证明：上传被封存进 Merkle 根并发送到 Peaq；每个完整的一天都会发布为开放 CSV，其哈希（以及固定后的 IPFS 地址）写入链上。",
+            "身份：链上 NodeRegistry 合约会检查每块芯片自己的 P-256 签名。可选的摄像头验证会给节点加上蓝色认证标记。",
+            "两种参与方式：环境监测（设置一次即可）或样本采集（对命名样本进行有引导、带签名的录制，并检查完整性和物理合理性），也可以两者兼顾。",
+            "Peaq Agung 链上：数据证明、NodeRegistry，以及你在应用中（Rewards）领取的每日 tROINT 奖励根。",
+          ],
+        },
+        "what-you-need": {
+          title: "你需要准备",
+          bullets: [
+            "一块经典 ESP32 或 ESP32-S3 开发板，以及一根 USB 数据线（只能充电的线不行）。",
+            "一个 MQ-135（或 MQ-3）模拟气体传感器模块。",
+            "一个给传感器加热器供电的稳压 5 V 电源，以及每个传感器两只电阻：12 kΩ 和 20 kΩ。",
+            "台式电脑上的 Chrome 或 Edge（需要 Web Serial）。",
+            "可选：一个 EVM 钱包（例如 MetaMask），用于加入测试网。",
+          ],
+        },
+        path: {
+          title: "五步上手",
+          steps: [
+            { title: "选择硬件", detail: "打开应用（Launch app → Add node），选择 Classic ESP32 或 ESP32-S3，再选择 MQ-135 和/或 MQ-3。" },
+            { title: "接线", detail: "按照为你的具体元件生成的接线图操作：5 V 电源接 VCC，共地，并在 AOUT 与指定 GPIO 之间接一个 12 kΩ / 20 kΩ 分压器。" },
+            { title: "连接并测试", detail: "插上 USB 并点击 Connect。如果板子上是其他固件，就在浏览器里安装 ROInt 节点固件，然后观察实时读数，直到每个传感器都显示良好信号。" },
+            { title: "命名并认领", detail: "为节点设置名称和头像（可选）。你的板子用自己的私钥签署一次性挑战（硬件验证），你的钱包签名认领它。你会得到一个节点 ID 和一张二维码卡片。" },
+            { title: "上线", detail: "输入你的 2.4 GHz Wi-Fi。网络收到第一条签名上传后，会弹出确认并打开你的节点页面。节点每 10 秒上传一次，并带着所在国家和城市显示在浏览器中。" },
+          ],
+          links: ["加入网络", "查看实时数据"],
+        },
+        wiring: {
+          title: "MQ-135 接线",
+          image: {
+            alt: "一个 MQ-135 模块接到经典 ESP32 DevKit：VCC 接独立 5 V 电源，AO 经 12 kΩ / 20 kΩ 分压器接 GPIO 34，所有地线相连",
+            caption: "一个 MQ-135 接在经典 ESP32 DevKit 的 GPIO 34 上。第二个传感器在 GPIO 35 上重复同样的电路。通电前请核对模块的引脚标识。",
+          },
+          bullets: [
+            "传感器 VCC → 外部稳压 5 V。ESP32 用 USB 供电。不要向板子的 5 V/VIN 引脚反向供电。",
+            "传感器 GND、电源负极和 ESP32 GND → 连在一起。没有共地，读数就没有意义。",
+            "传感器 AOUT → 12 kΩ → GPIO 34，GPIO 34 → 20 kΩ → GND。在 5 V 下，引脚电压约为 3.1 V，在 ESP32 的限值以内。",
+            "DOUT 不接。第二个传感器在 GPIO 35 上用它自己的分压器重复接法。",
+          ],
+          callout: "如果你的模块已经把 AOUT 限制在 3.3 V，请先测量，不要再加第二个分压器。读数卡在 4095 表示引脚电压达到或超过上限：请断开并重新检查分压器。",
+        },
+        "reading-output": {
+          title: "读取输出",
+          paragraphs: [
+            "通过 USB，节点固件每 2 秒为每条读数打印一行 JSON（加入流程会实时显示；任何 115200 波特率的串口监视器也可以）。通过 Wi-Fi，它每 10 秒上传同样的数值，并用节点密钥签名。",
+            "adc_raw 是 12 位 ADC 数值（0–4095），adc_pin_mv 是 ESP32 引脚上的电压。数值越高，表示 MQ-135 敏感的气体（酒精蒸气、氨、烟雾等）越多。这些是未经校准的原始数值，不是 ppm、AQI，也不是安全警报。",
+          ],
+        },
+        troubleshooting: {
+          title: "如果遇到问题",
+          bullets: [
+            "端口列表里看不到板子：请使用数据线，并安装板子芯片对应的 USB 转串口驱动（CP210x 或 CH340）。",
+            "烧录失败或卡住：连接时按住板子上的 BOOT 键，然后松开。",
+            "端口被占用：关闭正在使用该板子的 Arduino IDE、PlatformIO 或其他串口监视器。",
+            "读数接近 0：GPIO 接错或 AOUT 未连接。读数卡在 4095：缺少分压器，请立即断开。",
+            "前几分钟读数漂移：这是正常的加热预热。MQ 传感器需要较长的老化时间才能稳定。",
+          ],
+          links: ["更多故障排查"],
+        },
+        "network-details": { title: "网络信息", callout: "本网站只会向你的钱包请求公开地址。永远不要分享助记词或私钥。" },
+        "go-further": {
+          title: "深入了解",
+          bullets: [
+            "硬件与固件：开发板选择、BME688 节点设计，以及固件的工作原理。",
+            "数据与验证：计划中的数据结构、质量检查和数据来源。",
+            "研究：开放问题、采样规程，以及如何公平地评估模型。",
+            "参与贡献：代码、硬件、研究、文档和翻译都欢迎。",
+          ],
+          links: ["你的节点、名称与所有权", "奖励与交易", "数据来源与链上证明", "硬件安装", "研究问题", "如何参与贡献"],
+        },
+      },
+    },
+  },
+  dev: {
+    "quickstart": {
+      title: "快速开始",
+      description: "一分钟内向 ROInt Open API 发出第一个请求。无需密钥，无需注册。",
+      body: `ROInt Open API 提供网络产生的一切：ROInt Node 及其原始传感器读数、带 Peaq 上 Merkle 证明的签名上传、每日开放数据集、奖励和 AI 模块。它免费、开放并支持 CORS，所以你可以从服务器、notebook 或浏览器调用它。
+
+基础 URL 是 \`https://roint.network/v1\`。
+
+## 1. 调用 API {#1-call-the-api}
+
+不需要密钥。先请求网络概况：
+
+\`\`\`bash curl
+curl https://roint.network/v1/network
+\`\`\`
+
+\`\`\`js JavaScript
+const response = await fetch("https://roint.network/v1/network");
+const { data } = await response.json();
+console.log(data);
+\`\`\`
+
+\`\`\`python Python
+import requests
+
+data = requests.get("https://roint.network/v1/network").json()["data"]
+print(data)
+\`\`\`
+
+每个响应都是 JSON，结果放在 \`data\` 下。列表还带有一个 \`page\` 对象；出错时则是一个 \`error\` 对象。参见[响应与错误](/developers/responses)。
+
+## 2. 列出节点并读取数据 {#2-list-nodes-and-read-their-data}
+
+列出当前在线的节点，然后请求其中一个节点最近 24 小时的读数：
+
+\`\`\`bash curl
+curl "https://roint.network/v1/nodes?online=true&limit=5"
+curl "https://roint.network/v1/nodes/302babc01a8f7d64/readings?sensor=MQ-135"
+\`\`\`
+
+\`\`\`js JavaScript
+const BASE = "https://roint.network/v1";
+const { data: nodes } = await (await fetch(\`\${BASE}/nodes?online=true&limit=5\`)).json();
+const { data: readings } = await (await fetch(\`\${BASE}/nodes/\${nodes[0].id}/readings?sensor=MQ-135\`)).json();
+console.log(nodes[0].name, readings.at(-1));
+\`\`\`
+
+\`\`\`python Python
+from roint import Client   # pip install roint
+
+roint = Client()
+node = next(roint.nodes(online=True))
+for reading in roint.readings(node["id"], sensor="MQ-135"):
+    print(reading["ts"], reading["raw"])
+\`\`\`
+
+这些读数是 MQ 气体传感器的**原始、未校准**数值：用它们来比较随时间和地点的变化，而不要当作浓度。
+
+## 3. 获取免费密钥 {#3-get-a-free-key}
+
+没有密钥时每分钟可发 30 个请求。若要每分钟 300 个，请在 [API 密钥](/app/api) 页面用钱包登录（只需一次签名，无需邮箱），并在 \`X-API-Key\` 请求头中发送密钥：
+
+\`\`\`bash
+curl -H "X-API-Key: roint_..." https://roint.network/v1/nodes
+\`\`\`
+
+参见 [API 密钥](/developers/authentication) 和[速率限制](/developers/rate-limits)。
+
+## 4. 验证，而不是信任 {#4-verify-don-t-trust}
+
+ROInt 的不同之处在于：你不必信任我们的服务器。每次上传都附带一个 Merkle 证明，指向写在 Peaq 区块链上的根；每个每日数据集的哈希也都在链上。[自己验证一条读数](/developers/guides/verify-reading)用大约 20 行代码展示了完整的检查过程。
+
+## 下一步 {#next-steps}
+
+- [核心概念](/developers/nodes-and-readings)：节点、上传、证明和数据集如何组合在一起。
+- [API 参考](/developers/reference)：所有端点，可直接在浏览器中发起实时请求。
+- [Python SDK](/developers/sdk-python) 和 [TypeScript SDK](/developers/sdk-typescript)。`,
+    },
+  },
+};
+
+export default t;

@@ -2000,5 +2000,58 @@
     ],
     "partLabel": "ส่วนที่ {n}",
     "chapterCount": "13 บท"
+  },
+  "docs": {
+    "tabs": {
+      "start": "เริ่มที่นี่",
+      "build": "สร้างโหนด",
+      "data": "ข้อมูล",
+      "api": "API",
+      "guides": "คู่มือ",
+      "research": "งานวิจัย"
+    },
+    "groups": {
+      "start": "เริ่มที่นี่",
+      "node": "โหนดของคุณ",
+      "build": "สร้างโหนด",
+      "data": "ข้อมูลและการตรวจสอบ",
+      "gettingStarted": "เริ่มต้นใช้งาน",
+      "concepts": "แนวคิดหลัก",
+      "sdks": "SDK",
+      "reference": "เอกสารอ้างอิง",
+      "guides": "คู่มือ",
+      "research": "งานวิจัย",
+      "project": "โครงการ"
+    },
+    "overview": "ภาพรวม",
+    "allEndpoints": "เอนด์พอยต์ทั้งหมด",
+    "allGuides": "คู่มือทั้งหมด",
+    "status": {
+      "Guide": "คู่มือ",
+      "Proposed": "ข้อเสนอ",
+      "Reference": "อ้างอิง"
+    },
+    "searchDocs": "ค้นหาเอกสาร",
+    "searchTheDocs": "ค้นหาเอกสาร",
+    "sections": "หมวดของเอกสาร",
+    "otherSections": "หมวดอื่นของเอกสาร",
+    "pages": "หน้าใน {tab}",
+    "onThisPage": "ในหน้านี้",
+    "copyMarkdown": "คัดลอก Markdown",
+    "copied": "คัดลอกแล้ว",
+    "copyFailed": "คัดลอกไม่สำเร็จ",
+    "copy": "คัดลอก",
+    "reportProblem": "แจ้งปัญหาของหน้านี้",
+    "editOnGitHub": "แก้ไขหน้านี้บน GitHub",
+    "previous": "ก่อนหน้า",
+    "next": "ถัดไป",
+    "pager": "หน้าก่อนหน้าและถัดไป",
+    "openApiSpec": "ข้อกำหนด OpenAPI 3.1",
+    "getApiKey": "รับคีย์ API",
+    "callouts": {
+      "Note": "หมายเหตุ",
+      "Tip": "เคล็ดลับ",
+      "Warning": "คำเตือน"
+    }
   }
 }

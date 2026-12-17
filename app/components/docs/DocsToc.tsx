@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMessages } from "@/app/i18n/client";
 import type { Heading } from "@/app/lib/markdown";
 
 /** "On this page", highlighting the section being read. */
 export function DocsToc({ headings }: { headings: Heading[] }) {
   const [active, setActive] = useState(headings[0]?.id);
+  const label = useMessages()?.docs.onThisPage ?? "On this page";
 
   useEffect(() => {
     const targets = headings.map((heading) => document.getElementById(heading.id)).filter((element): element is HTMLElement => element !== null);
@@ -22,8 +24,8 @@ export function DocsToc({ headings }: { headings: Heading[] }) {
 
   if (headings.length < 2) return null;
   return (
-    <nav className="dx-toc" aria-label="On this page">
-      <p>On this page</p>
+    <nav className="dx-toc" aria-label={label}>
+      <p>{label}</p>
       <ul>
         {headings.filter((heading) => heading.level < 4).map((heading) => (
           <li key={heading.id} data-level={heading.level}>

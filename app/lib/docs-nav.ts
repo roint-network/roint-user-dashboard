@@ -9,6 +9,12 @@ import spec from "@/app/lib/openapi-v1.json";
 import { groups, type Operation, type Spec } from "@/app/lib/openapi-view";
 
 import { activeTab, type DocsTab, type NavItem, type SearchEntry } from "@/app/lib/docs-tabs";
+import en from "@/app/i18n/messages/en.json";
+import type { DocsTranslation } from "@/app/i18n/docs/types";
+
+/** The docs' own words (tabs, groups) and its page titles in the reader's language. */
+export type DocsLabels = { ui: typeof en.docs; text: DocsTranslation | null };
+const ENGLISH: DocsLabels = { ui: en.docs, text: null };
 
 /** What each API reference page covers, in the spec's tag order. */
 const TAGS: Record<string, { title: string; intro: string }> = {
@@ -28,32 +34,33 @@ export const referenceGroups = () => groups(spec as unknown as Spec).map((group)
 export const operationHref = (op: Operation) => `/developers/reference/${tagSlug(op.tag)}#${op.id}`;
 export const apiVersion = (spec.info as { version: string }).version;
 
-const doc = (slug: string): NavItem => {
-  const page = docsPages.find((item) => item.slug === slug);
-  if (!page) throw new Error(`docs-nav: no docs page "${slug}"`);
-  return { title: page.title, href: `/docs/${slug}` };
-};
-const dev = (section: DevSection): NavItem[] => DEV_DOCS.filter((item) => item.section === section).map((item) => ({ title: item.title, href: devDocHref(item) }));
-
 /** The tabs, in order. Every page appears exactly once. */
-export function docsTabs(): DocsTab[] {
+export function docsTabs({ ui, text }: DocsLabels = ENGLISH): DocsTab[] {
+  const doc = (slug: string): NavItem => {
+    const page = docsPages.find((item) => item.slug === slug);
+    if (!page) throw new Error(`docs-nav: no docs page "${slug}"`);
+    return { title: text?.docs[slug]?.title ?? page.title, href: `/docs/${slug}` };
+  };
+  const dev = (section: DevSection): NavItem[] =>
+    DEV_DOCS.filter((item) => item.section === section).map((item) => ({ title: text?.dev[item.slug]?.title ?? item.title, href: devDocHref(item) }));
+  const { tabs, groups: g } = ui;
   return [
-    { id: "start", title: "Start here", href: "/docs/quickstart", groups: [
-      { title: "Start here", items: [doc("quickstart"), doc("architecture"), doc("glossary")] },
-      { title: "Your node", items: [doc("nodes-and-ownership"), doc("rewards"), doc("sample-sessions"), doc("verified-nodes"), doc("troubleshooting")] },
+    { id: "start", title: tabs.start, href: "/docs/quickstart", groups: [
+      { title: g.start, items: [doc("quickstart"), doc("architecture"), doc("glossary")] },
+      { title: g.node, items: [doc("nodes-and-ownership"), doc("rewards"), doc("sample-sessions"), doc("verified-nodes"), doc("troubleshooting")] },
     ] },
-    { id: "build", title: "Build a node", href: "/docs/hardware", groups: [
-      { title: "Build a node", items: [doc("hardware"), doc("firmware")] },
+    { id: "build", title: tabs.build, href: "/docs/hardware", groups: [
+      { title: g.build, items: [doc("hardware"), doc("firmware")] },
     ] },
-    { id: "data", title: "Data", href: "/docs/data-schema", groups: [
-      { title: "Data and validation", items: [doc("data-schema"), doc("validation"), doc("provenance")] },
+    { id: "data", title: tabs.data, href: "/docs/data-schema", groups: [
+      { title: g.data, items: [doc("data-schema"), doc("validation"), doc("provenance")] },
     ] },
-    { id: "api", title: "API", href: "/developers", groups: [
-      { title: "Getting started", items: [{ title: "Overview", href: "/developers" }, ...dev("start")] },
-      { title: "Core concepts", items: dev("concepts") },
-      { title: "SDKs", items: dev("sdks") },
-      { title: "Reference", items: [
-        { title: "All endpoints", href: "/developers/reference" },
+    { id: "api", title: tabs.api, href: "/developers", groups: [
+      { title: g.gettingStarted, items: [{ title: ui.overview, href: "/developers" }, ...dev("start")] },
+      { title: g.concepts, items: dev("concepts") },
+      { title: g.sdks, items: dev("sdks") },
+      { title: g.reference, items: [
+        { title: ui.allEndpoints, href: "/developers/reference" },
         ...referenceGroups().map((group) => ({
           title: group.title,
           href: `/developers/reference/${group.slug}`,
@@ -61,12 +68,12 @@ export function docsTabs(): DocsTab[] {
         })),
       ] },
     ] },
-    { id: "guides", title: "Guides", href: "/developers/guides", groups: [
-      { title: "Guides", items: [{ title: "All guides", href: "/developers/guides" }, ...dev("guides")] },
+    { id: "guides", title: tabs.guides, href: "/developers/guides", groups: [
+      { title: g.guides, items: [{ title: ui.allGuides, href: "/developers/guides" }, ...dev("guides")] },
     ] },
-    { id: "research", title: "Research", href: "/docs/research-questions", groups: [
-      { title: "Research", items: [doc("research-questions"), doc("ai-ml"), doc("research-protocols")] },
-      { title: "Project", items: [doc("security-privacy"), doc("contributing")] },
+    { id: "research", title: tabs.research, href: "/docs/research-questions", groups: [
+      { title: g.research, items: [doc("research-questions"), doc("ai-ml"), doc("research-protocols")] },
+      { title: g.project, items: [doc("security-privacy"), doc("contributing")] },
     ] },
   ];
 }
@@ -74,8 +81,8 @@ export function docsTabs(): DocsTab[] {
 const items = (tab: DocsTab) => tab.groups.flatMap((group) => group.items.map((item) => ({ ...item, group: group.title, tab })));
 
 /** Previous and next page across all tabs, and where this page sits. */
-export function neighbours(href: string) {
-  const order = docsTabs().flatMap(items);
+export function neighbours(href: string, labels: DocsLabels = ENGLISH) {
+  const order = docsTabs(labels).flatMap(items);
   const index = order.findIndex((page) => page.href === href);
   const here = order[index];
   return {

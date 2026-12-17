@@ -1999,5 +1999,58 @@
     ],
     "partLabel": "Partie {n}",
     "chapterCount": "13 chapitres"
+  },
+  "docs": {
+    "tabs": {
+      "start": "Commencer",
+      "build": "Construire un nœud",
+      "data": "Données",
+      "api": "API",
+      "guides": "Guides",
+      "research": "Recherche"
+    },
+    "groups": {
+      "start": "Commencer",
+      "node": "Votre nœud",
+      "build": "Construire un nœud",
+      "data": "Données et validation",
+      "gettingStarted": "Premiers pas",
+      "concepts": "Concepts clés",
+      "sdks": "SDK",
+      "reference": "Référence",
+      "guides": "Guides",
+      "research": "Recherche",
+      "project": "Projet"
+    },
+    "overview": "Vue d’ensemble",
+    "allEndpoints": "Tous les endpoints",
+    "allGuides": "Tous les guides",
+    "status": {
+      "Guide": "Guide",
+      "Proposed": "Proposition",
+      "Reference": "Référence"
+    },
+    "searchDocs": "Rechercher dans la doc",
+    "searchTheDocs": "Rechercher dans la documentation",
+    "sections": "Sections de la documentation",
+    "otherSections": "Autres sections de la documentation",
+    "pages": "Pages « {tab} »",
+    "onThisPage": "Sur cette page",
+    "copyMarkdown": "Copier le Markdown",
+    "copied": "Copié",
+    "copyFailed": "Échec de la copie",
+    "copy": "Copier",
+    "reportProblem": "Signaler un problème sur cette page",
+    "editOnGitHub": "Modifier cette page sur GitHub",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pager": "Page précédente et suivante",
+    "openApiSpec": "Spécification OpenAPI 3.1",
+    "getApiKey": "Obtenir une clé d’API",
+    "callouts": {
+      "Note": "Remarque",
+      "Tip": "Astuce",
+      "Warning": "Attention"
+    }
   }
 }

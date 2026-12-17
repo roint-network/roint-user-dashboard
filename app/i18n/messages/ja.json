@@ -1999,5 +1999,58 @@
     ],
     "partLabel": "パート {n}",
     "chapterCount": "全 13 章"
+  },
+  "docs": {
+    "tabs": {
+      "start": "はじめに",
+      "build": "ノードを作る",
+      "data": "データ",
+      "api": "API",
+      "guides": "ガイド",
+      "research": "研究"
+    },
+    "groups": {
+      "start": "はじめに",
+      "node": "あなたのノード",
+      "build": "ノードを作る",
+      "data": "データと検証",
+      "gettingStarted": "はじめよう",
+      "concepts": "基本概念",
+      "sdks": "SDK",
+      "reference": "リファレンス",
+      "guides": "ガイド",
+      "research": "研究",
+      "project": "プロジェクト"
+    },
+    "overview": "概要",
+    "allEndpoints": "すべてのエンドポイント",
+    "allGuides": "すべてのガイド",
+    "status": {
+      "Guide": "ガイド",
+      "Proposed": "提案",
+      "Reference": "リファレンス"
+    },
+    "searchDocs": "ドキュメントを検索",
+    "searchTheDocs": "ドキュメントを検索",
+    "sections": "ドキュメントのセクション",
+    "otherSections": "ほかのセクション",
+    "pages": "{tab}のページ",
+    "onThisPage": "このページの内容",
+    "copyMarkdown": "Markdown をコピー",
+    "copied": "コピーしました",
+    "copyFailed": "コピーできませんでした",
+    "copy": "コピー",
+    "reportProblem": "このページの問題を報告",
+    "editOnGitHub": "GitHub でこのページを編集",
+    "previous": "前へ",
+    "next": "次へ",
+    "pager": "前後のページ",
+    "openApiSpec": "OpenAPI 3.1 仕様",
+    "getApiKey": "API キーを取得",
+    "callouts": {
+      "Note": "メモ",
+      "Tip": "ヒント",
+      "Warning": "注意"
+    }
   }
 }

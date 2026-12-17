@@ -2,6 +2,8 @@
 // (/explorer); every other language lives under its code (/fr/explorer). To add a language,
 // add it here and add messages/<code>.json (see TRANSLATING.md). Safe for client and server.
 
+import { TRANSLATED_DOC_PATHS } from "./docs/translated.ts";
+
 export const LOCALES = [
   { code: "en", name: "English", english: "English", hreflang: "en", dir: "ltr" },
   { code: "es", name: "Español", english: "Spanish", hreflang: "es", dir: "ltr" },
@@ -27,7 +29,7 @@ export const localeInfo = (code: Locale) => LOCALES.find((locale) => locale.code
  * Pages whose content is translated. Every other page shows the translated menus around
  * English content, with a notice, and points search engines at the English page.
  */
-export const TRANSLATED_PATHS = ["/", "/intelligence", "/support", "/about", "/contact", "/faq", "/testnet", "/use-cases", "/leaderboard", "/whitepaper", "/guide"];
+export const TRANSLATED_PATHS = ["/", "/intelligence", "/support", "/about", "/contact", "/faq", "/testnet", "/use-cases", "/leaderboard", "/whitepaper", "/guide", ...TRANSLATED_DOC_PATHS];
 export const isTranslatedPath = (path: string) => TRANSLATED_PATHS.includes(path);
 
 /** Paths outside the localized site: the contributor app, stickers, APIs, and files. */

@@ -3,7 +3,7 @@
 // paths, anchors, and mailto only. Mirrored in roint-admin-dashboard/src/lib/markdown.ts (preview);
 // only the site maps /app links to the app host (app/lib/hosts.ts).
 //
-// Blocks: ## / ### / #### headings (# is the post title), paragraphs, - and 1. lists, > quotes,
+// Blocks: ## / ### / #### headings (# is the post title; a trailing {#id} sets the anchor), paragraphs, - and 1. lists, > quotes,
 // ``` code fences (```lang Optional title; JS/TS, Python, shell and JSON are highlighted),
 // --- rules, | tables |, and an image on its own line as a figure (![alt](src "caption")).
 // Inline: **bold**, *italic*, `code`, [links](url), ~~strike~~.
@@ -124,13 +124,16 @@ export function renderMarkdown(source: string): Rendered {
     if (heading) {
       flush();
       const level = heading[1]!.length as 2 | 3 | 4;
-      const text = plain(heading[2]!);
-      const base = slugify(text) || "section";
+      // "## Título {#call-the-api}" keeps the English anchor in a translation, so links still land.
+      const explicit = /^(.*?)\s*\{#([a-z0-9-]+)\}$/.exec(heading[2]!);
+      const source = explicit ? explicit[1]! : heading[2]!;
+      const text = plain(source);
+      const base = explicit ? explicit[2]! : slugify(text) || "section";
       const seen = used.get(base) ?? 0;
       used.set(base, seen + 1);
       const id = seen ? `${base}-${seen + 1}` : base;
       headings.push({ id, text, level });
-      html.push(`<h${level} id="${id}"><a href="#${id}" class="heading-anchor" aria-hidden="true" tabindex="-1">#</a>${inline(heading[2]!)}</h${level}>`);
+      html.push(`<h${level} id="${id}"><a href="#${id}" class="heading-anchor" aria-hidden="true" tabindex="-1">#</a>${inline(source)}</h${level}>`);
       continue;
     }
 

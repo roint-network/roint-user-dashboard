@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useMessages } from "@/app/i18n/client";
 
 const LANG_KEY = "roint:docs-lang";
 
@@ -18,6 +19,7 @@ function selectTab(group: Element, label: string): boolean {
  * switch together across the page and are remembered (per browser).
  */
 export function DocsEnhancer() {
+  const copied = useMessages()?.docs.copied ?? "Copied";
   useEffect(() => {
     const applyPreference = () => {
       try {
@@ -43,13 +45,14 @@ export function DocsEnhancer() {
       if (copy) {
         const block = copy.closest(".code");
         const code = block?.querySelector<HTMLElement>("pre:not([hidden]) code")?.innerText ?? "";
+        const label = copy.dataset.label ?? (copy.dataset.label = copy.textContent ?? "Copy");
         try {
           await navigator.clipboard.writeText(code);
-          copy.textContent = "Copied";
+          copy.textContent = copied;
         } catch {
           copy.textContent = "Press ⌘C";
         }
-        window.setTimeout(() => { copy.textContent = "Copy"; }, 1600);
+        window.setTimeout(() => { copy.textContent = label; }, 1600);
       }
     };
     document.addEventListener("click", onClick);
@@ -57,6 +60,6 @@ export function DocsEnhancer() {
       observer.disconnect();
       document.removeEventListener("click", onClick);
     };
-  }, []);
+  }, [copied]);
   return null;
 }

@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DocsArticle } from "@/app/components/docs/DocsArticle";
+import { devDocInLanguage, docsMetadata } from "@/app/i18n/docs";
 import { DEV_DOCS, devDocHref } from "@/app/lib/dev-docs";
-import { renderDoc } from "@/app/lib/dev-render";
-import { pageMetadata } from "@/app/lib/site-metadata";
 
 type Props = PageProps<"/[locale]/developers/guides/[slug]">;
 
@@ -16,9 +15,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const doc = guides.find((item) => item.slug === slug);
-  if (!doc) return {};
-  return pageMetadata({ title: `${doc.title} | ROInt developer guides`, description: doc.description, path: devDocHref(doc), type: "article" });
+  const english = guides.find((item) => item.slug === slug);
+  if (!english) return {};
+  const { doc, translated } = await devDocInLanguage(english, devDocHref(english));
+  return docsMetadata({ title: `${doc.title} | ROInt developer guides`, description: doc.description, path: devDocHref(doc), translated });
 }
 
 export default function GuidePage({ params }: Props) {
@@ -31,8 +31,8 @@ export default function GuidePage({ params }: Props) {
 
 async function Content({ params }: Pick<Props, "params">) {
   const { slug } = await params;
-  const doc = guides.find((item) => item.slug === slug);
-  if (!doc) notFound();
-  const { html, headings } = renderDoc(doc.body);
-  return <DocsArticle href={devDocHref(doc)} title={doc.title} description={doc.description} html={html} headings={headings} markdown={doc.body} source="app/lib/dev-docs.ts" />;
+  const english = guides.find((item) => item.slug === slug);
+  if (!english) notFound();
+  const { doc, html, headings, source } = await devDocInLanguage(english, devDocHref(english));
+  return <DocsArticle href={devDocHref(doc)} title={doc.title} description={doc.description} html={html} headings={headings} markdown={doc.body} source={source} />;
 }
