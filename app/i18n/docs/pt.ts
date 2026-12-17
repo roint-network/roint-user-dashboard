@@ -37,7 +37,7 @@ const t: DocsTranslation = {
             "Entre com um ESP32 real + MQ-135 / MQ-3 pelo app de colaboradores: ligação gerada, gravação pelo navegador, verificação de hardware, reivindicação pela carteira e um nome e avatar para o seu nó.",
             "Uma carteira, vários nós, cada um com seus sensores. Os nós podem ser renomeados, gerenciados (Wi-Fi, firmware, localização) por USB e transferidos para outra carteira com duas assinaturas.",
             "Envios assinados a cada 10 segundos, transmitidos ao vivo para o explorador, as páginas dos nós e o app.",
-            "Firmware 0.3: um buffer offline que guarda leituras assinadas por cerca de 12 horas sem Wi-Fi e um ponto de acesso de configuração para trocar o Wi-Fi pelo celular.",
+            "Firmware 0.4.2 (atual): um buffer offline que guarda leituras assinadas por cerca de 12 horas sem Wi-Fi, um ponto de acesso de configuração (segure BOOT) para trocar o Wi-Fi pelo celular, sessões de amostra guiadas e envios que verificam o certificado do servidor.",
             "Recompensas de teste: 0,01 tROINT por envio válido (até 50 por nó por dia), níveis, sequências, conquistas e um ranking público. Veja Recompensas e transações para todos os cálculos.",
             "IA: detecção automática de eventos de cheiro e um modelo aberto treinado com os rótulos dos donos.",
             "Provas: os envios são selados em raízes de Merkle enviadas à Peaq; cada dia concluído é publicado como um CSV aberto cujo hash (e endereço IPFS, quando fixado) vai on-chain.",
