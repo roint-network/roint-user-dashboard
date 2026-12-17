@@ -2024,5 +2024,58 @@
     ],
     "partLabel": "Part {n}",
     "chapterCount": "13 chapters"
+  },
+  "docs": {
+    "tabs": {
+      "start": "Start here",
+      "build": "Build a node",
+      "data": "Data",
+      "api": "API",
+      "guides": "Guides",
+      "research": "Research"
+    },
+    "groups": {
+      "start": "Start here",
+      "node": "Your node",
+      "build": "Build a node",
+      "data": "Data and validation",
+      "gettingStarted": "Getting started",
+      "concepts": "Core concepts",
+      "sdks": "SDKs",
+      "reference": "Reference",
+      "guides": "Guides",
+      "research": "Research",
+      "project": "Project"
+    },
+    "overview": "Overview",
+    "allEndpoints": "All endpoints",
+    "allGuides": "All guides",
+    "status": {
+      "Guide": "Guide",
+      "Proposed": "Proposed",
+      "Reference": "Reference"
+    },
+    "searchDocs": "Search docs",
+    "searchTheDocs": "Search the docs",
+    "sections": "Docs sections",
+    "otherSections": "Other docs sections",
+    "pages": "{tab} pages",
+    "onThisPage": "On this page",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
+    "copy": "Copy",
+    "reportProblem": "Report a problem with this page",
+    "editOnGitHub": "Edit this page on GitHub",
+    "previous": "Previous",
+    "next": "Next",
+    "pager": "Previous and next page",
+    "openApiSpec": "OpenAPI 3.1 spec",
+    "getApiKey": "Get an API key",
+    "callouts": {
+      "Note": "Note",
+      "Tip": "Tip",
+      "Warning": "Warning"
+    }
   }
 }

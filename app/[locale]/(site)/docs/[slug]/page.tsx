@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DocsArticle } from "@/app/components/docs/DocsArticle";
 import { docsPages, type DocPage } from "../docs-content";
-import { pageMetadata } from "@/app/lib/site-metadata";
+import { docInLanguage, docsMetadata } from "@/app/i18n/docs";
+import { getMessages } from "@/app/i18n/server";
 
 type DocsPageProps = {
   params: Promise<{ slug: string }>;
@@ -17,9 +18,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: DocsPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const doc = docsPages.find((page) => page.slug === slug);
-  if (!doc) return {};
-  return pageMetadata({ title: `${doc.title} | ROInt.network Docs`, description: doc.description, path: `/docs/${doc.slug}`, type: "article" });
+  const english = docsPages.find((page) => page.slug === slug);
+  if (!english) return {};
+  const { page: doc, translated } = await docInLanguage(english);
+  return docsMetadata({ title: `${doc.title} | ROInt.network Docs`, description: doc.description, path: `/docs/${doc.slug}`, translated });
 }
 
 export default function DocsPage({ params }: DocsPageProps) {
@@ -48,8 +50,10 @@ function toMarkdown(doc: DocPage): string {
 
 async function DocsPageContent({ params }: DocsPageProps) {
   const { slug } = await params;
-  const doc = docsPages.find((page) => page.slug === slug);
-  if (!doc) notFound();
+  const english = docsPages.find((page) => page.slug === slug);
+  if (!english) notFound();
+  const [{ page: doc, source }, messages] = await Promise.all([docInLanguage(english), getMessages()]);
+  const copy = messages.docs.copy;
 
   return (
     <DocsArticle
@@ -59,7 +63,7 @@ async function DocsPageContent({ params }: DocsPageProps) {
       badge={doc.status}
       headings={doc.sections.map((section) => ({ id: section.id, text: section.title, level: 2 as const }))}
       markdown={toMarkdown(doc)}
-      source="app/[locale]/(site)/docs/docs-content.ts"
+      source={source}
     >
       <div className="prose dx-prose">
         {doc.sections.map((section) => (
@@ -107,7 +111,7 @@ async function DocsPageContent({ params }: DocsPageProps) {
             )}
             {section.code && (
               <div className="code">
-                <div className="code__head"><span>{section.codeLabel ?? "Shell"}</span><button type="button" className="code__copy" data-copy aria-label="Copy code">Copy</button></div>
+                <div className="code__head"><span>{section.codeLabel ?? "Shell"}</span><button type="button" className="code__copy" data-copy aria-label={copy}>{copy}</button></div>
                 <pre><code>{section.code}</code></pre>
               </div>
             )}

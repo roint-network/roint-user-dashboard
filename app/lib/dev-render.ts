@@ -12,27 +12,35 @@ const LANG_LABELS: Record<string, string> = { bash: "Shell", sh: "Shell", shell:
 const BODY = String.raw`((?:(?!<\/code><\/pre>)[\s\S])*)`;
 const PRE = new RegExp(String.raw`<pre(?: data-lang="([^"]*)")?(?: data-title="([^"]*)")?><code>${BODY}<\/code><\/pre>`);
 const RUN = new RegExp(String.raw`(?:<pre data-lang="[^"]*" data-title="[^"]*"><code>${BODY}<\/code><\/pre>\n?){2,}`, "g");
-const copyButton = `<button type="button" class="code__copy" data-copy aria-label="Copy code">Copy</button>`;
+const copyButton = (label: string) => `<button type="button" class="code__copy" data-copy aria-label="${label}">${label}</button>`;
 
-function tabs(run: string): string {
+function tabs(run: string, copy: string): string {
   const blocks = [...run.matchAll(new RegExp(PRE.source, "g"))];
   const buttons = blocks.map((block, i) => `<button type="button" role="tab" data-tab="${i}" aria-selected="${i === 0}">${block[2]}</button>`).join("");
   const panels = blocks.map((block, i) => `<pre data-panel="${i}" data-lang="${block[1]}"${i ? " hidden" : ""}><code>${block[3]}</code></pre>`).join("");
-  return `<div class="code" data-tabs><div class="code__head"><div class="code__tabs" role="tablist">${buttons}</div>${copyButton}</div>${panels}</div>\n`;
+  return `<div class="code" data-tabs><div class="code__head"><div class="code__tabs" role="tablist">${buttons}</div>${copyButton(copy)}</div>${panels}</div>\n`;
 }
 
-export function docHtml(html: string): string {
+/** Words in the page's language: callout labels ("> **Nota:**") by kind, and the Copy button. */
+export type DocWords = { callouts: Record<"Note" | "Tip" | "Warning", string>; copy: string };
+const ENGLISH: DocWords = { callouts: { Note: "Note", Tip: "Tip", Warning: "Warning" }, copy: "Copy" };
+const escapeRe = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export function docHtml(html: string, words: DocWords = ENGLISH): string {
+  const kinds = new Map(Object.entries(words.callouts).flatMap(([kind, label]) => [[kind, kind], [label, kind]] as const));
+  // nosemgrep: detect-non-literal-regexp -- labels come from our own message files and are escaped
+  const callout = new RegExp(`<blockquote><p><strong>(${[...kinds.keys()].map(escapeRe).join("|")}):</strong>`, "g");
   return html
-    .replace(RUN, tabs)
+    .replace(RUN, (run: string) => tabs(run, words.copy))
     .replace(new RegExp(PRE.source, "g"), (_, lang: string | undefined, title: string | undefined, code: string) => {
       const label = title ?? LANG_LABELS[lang ?? ""] ?? lang ?? "";
-      return `<div class="code"><div class="code__head"><span>${label}</span>${copyButton}</div><pre data-lang="${lang ?? ""}"><code>${code}</code></pre></div>`;
+      return `<div class="code"><div class="code__head"><span>${label}</span>${copyButton(words.copy)}</div><pre data-lang="${lang ?? ""}"><code>${code}</code></pre></div>`;
     })
-    .replace(/<blockquote><p><strong>(Note|Tip|Warning):<\/strong>/g, (_, kind: string) => `<blockquote class="callout" data-kind="${kind.toLowerCase()}"><p><strong>${kind}:</strong>`);
+    .replace(callout, (_, label: string) => `<blockquote class="callout" data-kind="${kinds.get(label)!.toLowerCase()}"><p><strong>${label}:</strong>`);
 }
 
 /** Markdown → docs HTML, plus its headings (for "On this page"). */
-export function renderDoc(markdown: string) {
+export function renderDoc(markdown: string, words?: DocWords) {
   const { html, headings } = renderMarkdown(markdown);
-  return { html: docHtml(html), headings };
+  return { html: docHtml(html, words), headings };
 }

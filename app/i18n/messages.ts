@@ -36,5 +36,5 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
 }
 
 /** The strings client components need (sent to the browser), not whole pages. */
-export const clientMessages = (messages: Messages) => ({ nav: messages.nav, footer: messages.footer, i18n: messages.i18n, live: messages.live, notFound: messages.notFound, testnet: messages.testnet, engage: messages.engage });
+export const clientMessages = (messages: Messages) => ({ nav: messages.nav, footer: messages.footer, i18n: messages.i18n, live: messages.live, notFound: messages.notFound, testnet: messages.testnet, engage: messages.engage, docs: messages.docs });
 export type ClientMessages = ReturnType<typeof clientMessages>;

@@ -6,6 +6,7 @@ import { OpenFeedbackButton } from "@/app/components/engage/OpenFeedbackButton";
 import { JsonLd } from "@/app/components/JsonLd";
 import { SITE_URL } from "@/app/lib/site-metadata";
 import { neighbours } from "@/app/lib/docs-nav";
+import { docsLabels } from "@/app/i18n/docs";
 import type { Heading } from "@/app/lib/markdown";
 
 /** One docs page: breadcrumbs, title, content, "On this page", and previous/next across the whole docs. */
@@ -34,7 +35,7 @@ function docsSchema(href: string, title: string, description: string | null, tab
   ];
 }
 
-export function DocsArticle({ href, title, description, badge, html, headings = [], markdown, source, children, wide = false }: {
+export async function DocsArticle({ href, title, description, badge, html, headings = [], markdown, source, children, wide = false }: {
   href: string;
   title: string;
   /** The lead under the title: text, or rich content (no Copy Markdown then). */
@@ -49,7 +50,9 @@ export function DocsArticle({ href, title, description, badge, html, headings = 
   children?: ReactNode;
   wide?: boolean;
 }) {
-  const { previous, next, tab, tabHref, group } = neighbours(href);
+  const labels = await docsLabels();
+  const t = labels.ui;
+  const { previous, next, tab, tabHref, group } = neighbours(href, labels);
   return (
     <div className="dx-page" data-wide={wide || undefined}>
       <JsonLd data={docsSchema(href, title, typeof description === "string" ? description : null, tab, tabHref)} />
@@ -62,20 +65,20 @@ export function DocsArticle({ href, title, description, badge, html, headings = 
           {markdown && <CopyMarkdown markdown={`# ${title}\n\n${typeof description === "string" ? `${description}\n\n` : ""}${markdown}`} />}
         </div>
         <header className="dx-head">
-          {badge && <span className="dx-badge">{badge}</span>}
+          {badge && <span className="dx-badge">{t.status[badge as keyof typeof t.status] ?? badge}</span>}
           <h1>{title}</h1>
           {description && <p>{description}</p>}
         </header>
         {html && <div className="prose dx-prose" dangerouslySetInnerHTML={{ __html: html }} />}
         {children}
         <footer className="dx-foot">
-          <OpenFeedbackButton className="dx-foot__button">Report a problem with this page</OpenFeedbackButton>
-          {source && <a href={`${SOURCE_REPO}/${source.split("/").map(encodeURIComponent).join("/")}`} target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a>}
+          <OpenFeedbackButton className="dx-foot__button">{t.reportProblem}</OpenFeedbackButton>
+          {source && <a href={`${SOURCE_REPO}/${source.split("/").map(encodeURIComponent).join("/")}`} target="_blank" rel="noopener noreferrer">{t.editOnGitHub} ↗</a>}
         </footer>
         {(previous || next) && (
-          <nav className="dx-pager" aria-label="Previous and next page">
-            {previous ? <Link href={previous.href} rel="prev"><small>← Previous</small><span>{previous.title}</span></Link> : <span />}
-            {next ? <Link href={next.href} rel="next" className="dx-pager__next"><small>Next →</small><span>{next.title}</span></Link> : <span />}
+          <nav className="dx-pager" aria-label={t.pager}>
+            {previous ? <Link href={previous.href} rel="prev"><small>← {t.previous}</small><span>{previous.title}</span></Link> : <span />}
+            {next ? <Link href={next.href} rel="next" className="dx-pager__next"><small>{t.next} →</small><span>{next.title}</span></Link> : <span />}
           </nav>
         )}
       </article>

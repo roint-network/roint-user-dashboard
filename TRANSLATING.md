@@ -1,7 +1,7 @@
 # Translating ROInt.network
 
 The public site is available in English, Español, Français, Português (Brasil), Türkçe, 简体中文,
-日本語, and 한국어.
+日本語, 한국어, and ไทย.
 Translations were made with AI assistance and are reviewed by the community. If you read one of
 these languages, your review is the most useful contribution you can make. New languages are
 welcome too.
@@ -15,10 +15,32 @@ welcome too.
 - **Addresses:** English has no prefix (`/explorer`); other languages use theirs (`/fr/explorer`).
   The language menu remembers a visitor's choice. Browser language is only ever offered as a
   suggestion, never forced.
-- **What's translated:** menus, footer, buttons, the home page, and the AI research page
-  (`TRANSLATED_PATHS` in [`app/i18n/config.ts`](app/i18n/config.ts)). Docs, blog posts, the
-  explorer's data, and the contributor app are in English for now; translated menus surround
-  them with a short notice, and search engines are pointed at the English page.
+- **What's translated:** menus, footer, buttons, the main pages (`TRANSLATED_PATHS` in
+  [`app/i18n/config.ts`](app/i18n/config.ts)), the docs' own words (tabs, "On this page"…), and
+  the docs pages listed in [`app/i18n/docs/translated.ts`](app/i18n/docs/translated.ts). Other
+  docs pages, blog posts, the explorer's data, and the contributor app are in English for now;
+  translated menus surround them with a short notice, and search engines are pointed at the
+  English page.
+
+## Docs pages
+
+Docs translations live in [`app/i18n/docs/<code>.ts`](app/i18n/docs), one file per language, laid
+over the English pages ([`docs-content.ts`](app/[locale]/(site)/docs/docs-content.ts) and
+[`dev-docs.ts`](app/lib/dev-docs.ts)). Only text goes there: code, links, and images come from
+English, and anything left out shows in English.
+
+- **/docs pages:** the title, description, and each section by its English `id`. Lists
+  (`paragraphs`, `bullets`, `steps`, `links` labels) need exactly as many items as English, or the
+  English list is shown.
+- **/developers articles:** the whole Markdown `body`. Keep every code block exactly as in
+  English and every link target the same, and end each `##` heading with its English anchor, so
+  links into the page still land: `## Llama a la API {#1-call-the-api}`. Callouts can use the
+  translated label from `docs.callouts` in the messages (`> **Nota:** …`).
+- **Publishing a page:** when a page is translated in every language, add its path to
+  `TRANSLATED_DOC_PATHS`. That makes the translated pages indexable, with hreflang links between
+  the languages. `npm test` checks all of the above (`tests/docs-i18n.test.ts`).
+- Names of buttons in the contributor app (`Launch app → Add node`) stay in English, because the
+  app is in English.
 
 ## Review or improve a translation
 
@@ -53,7 +75,8 @@ welcome too.
 1. Add it to `LOCALES` in `app/i18n/config.ts` (code, native name, English name, `hreflang`,
    `dir`: `"rtl"` for Arabic, Hebrew, Persian, Urdu).
 2. Add `app/i18n/messages/<code>.json` (start by copying `en.json`) and register it in
-   `app/i18n/messages.ts`.
+   `app/i18n/messages.ts`. Add `app/i18n/docs/<code>.ts` (it can start empty:
+   `{ docs: {}, dev: {} }`) and register it in `app/i18n/docs/index.ts`.
 3. Add the "available in …" line for it in `app/components/LanguageNotices.tsx`.
 4. For scripts Geist doesn't cover, add a font stack in the "Languages" block of `app/globals.css`.
 5. Run `npm test`, check the pages, and open a pull request.

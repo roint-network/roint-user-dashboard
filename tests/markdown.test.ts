@@ -59,3 +59,9 @@ test("code: titled fences and highlighting stay escaped", () => {
   assert.match(highlight("x = 1  # n", "python"), /<span class="tk-c"># n<\/span>/);
   assert.equal(highlight("<b>", "unknown"), "&lt;b&gt;");
 });
+
+test("a heading can set its own anchor, so translations keep the English ids", () => {
+  const { html, headings } = renderMarkdown("## はじめに {#call-the-api}\n\nText");
+  assert.deepEqual(headings, [{ id: "call-the-api", text: "はじめに", level: 2 }]);
+  assert.match(html, /<h2 id="call-the-api">.*はじめに<\/h2>/);
+});

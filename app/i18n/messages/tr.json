@@ -1999,5 +1999,58 @@
     ],
     "partLabel": "Kısım {n}",
     "chapterCount": "13 bölüm"
+  },
+  "docs": {
+    "tabs": {
+      "start": "Buradan başlayın",
+      "build": "Düğüm kurun",
+      "data": "Veri",
+      "api": "API",
+      "guides": "Rehberler",
+      "research": "Araştırma"
+    },
+    "groups": {
+      "start": "Buradan başlayın",
+      "node": "Düğümünüz",
+      "build": "Düğüm kurun",
+      "data": "Veri ve doğrulama",
+      "gettingStarted": "Başlarken",
+      "concepts": "Temel kavramlar",
+      "sdks": "SDK'lar",
+      "reference": "Başvuru",
+      "guides": "Rehberler",
+      "research": "Araştırma",
+      "project": "Proje"
+    },
+    "overview": "Genel bakış",
+    "allEndpoints": "Tüm uç noktalar",
+    "allGuides": "Tüm rehberler",
+    "status": {
+      "Guide": "Rehber",
+      "Proposed": "Öneri",
+      "Reference": "Başvuru"
+    },
+    "searchDocs": "Belgelerde ara",
+    "searchTheDocs": "Belgelerde ara",
+    "sections": "Belge bölümleri",
+    "otherSections": "Diğer belge bölümleri",
+    "pages": "{tab} sayfaları",
+    "onThisPage": "Bu sayfada",
+    "copyMarkdown": "Markdown'ı kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "copy": "Kopyala",
+    "reportProblem": "Bu sayfadaki bir sorunu bildirin",
+    "editOnGitHub": "Bu sayfayı GitHub'da düzenleyin",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "pager": "Önceki ve sonraki sayfa",
+    "openApiSpec": "OpenAPI 3.1 belirtimi",
+    "getApiKey": "API anahtarı alın",
+    "callouts": {
+      "Note": "Not",
+      "Tip": "İpucu",
+      "Warning": "Uyarı"
+    }
   }
 }

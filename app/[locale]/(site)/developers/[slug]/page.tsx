@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DocsArticle } from "@/app/components/docs/DocsArticle";
+import { devDocInLanguage, docsMetadata } from "@/app/i18n/docs";
 import { DEV_DOCS, devDocHref } from "@/app/lib/dev-docs";
-import { renderDoc } from "@/app/lib/dev-render";
 import { JsonLd } from "@/app/components/JsonLd";
 import { DATA_LICENCE } from "@/app/lib/datasets";
-import { pageMetadata, SITE_URL } from "@/app/lib/site-metadata";
+import { SITE_URL } from "@/app/lib/site-metadata";
 
 type Props = PageProps<"/[locale]/developers/[slug]">;
 
@@ -18,9 +18,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const doc = articles.find((item) => item.slug === slug);
-  if (!doc) return {};
-  return pageMetadata({ title: `${doc.title} | ROInt developer docs`, description: doc.description, path: devDocHref(doc), type: "article" });
+  const english = articles.find((item) => item.slug === slug);
+  if (!english) return {};
+  const { doc, translated } = await devDocInLanguage(english, devDocHref(english));
+  return docsMetadata({ title: `${doc.title} | ROInt developer docs`, description: doc.description, path: devDocHref(doc), translated });
 }
 
 export default function DevDocPage({ params }: Props) {
@@ -33,13 +34,13 @@ export default function DevDocPage({ params }: Props) {
 
 async function Content({ params }: Pick<Props, "params">) {
   const { slug } = await params;
-  const doc = articles.find((item) => item.slug === slug);
-  if (!doc) notFound();
-  const { html, headings } = renderDoc(doc.body);
+  const english = articles.find((item) => item.slug === slug);
+  if (!english) notFound();
+  const { doc, html, headings, source } = await devDocInLanguage(english, devDocHref(english));
   return (
     <>
       {doc.slug === "datasets" && <JsonLd data={DATASET_SCHEMA} />}
-      <DocsArticle href={devDocHref(doc)} title={doc.title} description={doc.description} html={html} headings={headings} markdown={doc.body} source="app/lib/dev-docs.ts" />
+      <DocsArticle href={devDocHref(doc)} title={doc.title} description={doc.description} html={html} headings={headings} markdown={doc.body} source={source} />
     </>
   );
 }
