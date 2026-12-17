@@ -74,7 +74,7 @@ export const docsPages: DocPage[] = [
           "Join with a real ESP32 + MQ-135 / MQ-3 from the contributor app: generated wiring, browser flashing, hardware verification, wallet claim, and a name and avatar for your node.",
           "One wallet, many nodes, each with its own sensors. Nodes can be renamed, managed (Wi-Fi, firmware, location) over USB, and transferred to another wallet with two signatures.",
           "Signed uploads every 10 seconds, streamed live to the explorer, node pages, and the app.",
-          "Firmware 0.3: an offline buffer that keeps signed readings for about 12 hours without Wi-Fi, and a setup hotspot to change Wi-Fi from a phone.",
+          "Firmware 0.4.2 (current): an offline buffer that keeps signed readings for about 12 hours without Wi-Fi, a setup hotspot (hold BOOT) to change Wi-Fi from a phone, guided sample sessions, and uploads that check the server's certificate.",
           "Test rewards: 0.01 tROINT per valid upload (up to 50 per node per day), tiers, streaks, achievements, and one public leaderboard. See Rewards and transactions for the full math.",
           "AI: automatic smell-event detection and an open model trained on owners' labels.",
           "Proof: uploads sealed into Merkle roots and sent to Peaq; each finished day published as an open CSV whose hash (and IPFS address, when pinned) goes on-chain.",
@@ -133,7 +133,7 @@ export const docsPages: DocPage[] = [
           "Over USB, the node firmware prints one JSON line per reading every 2 seconds (the join flow shows them live; any serial monitor at 115200 baud works too). Over Wi-Fi it uploads the same values every 10 seconds, signed with the node's key.",
           "adc_raw is the 12-bit ADC value (0–4095) and adc_pin_mv is the voltage at the ESP32 pin. Higher means more of the gases the MQ-135 reacts to (alcohol vapour, ammonia, smoke and similar). These are raw, uncalibrated values, not ppm, AQI, or a safety alarm.",
         ],
-        code: '{"type":"reading","firmware":"0.2.0-node","sequence":42,"uptime_ms":84000,"sensor":"MQ-135","gpio":34,"adc_raw":1234,"adc_pin_mv":980}',
+        code: '{"type":"reading","firmware":"0.4.2-node","sequence":42,"uptime_ms":84000,"sensor":"MQ-135","gpio":34,"adc_raw":1234,"adc_pin_mv":980}',
       },
       {
         id: "troubleshooting",
@@ -411,7 +411,7 @@ export const docsPages: DocPage[] = [
       {
         id: "example",
         title: "What the MQ firmware sends today",
-        code: '{"type":"reading","firmware":"0.2.0-node","sequence":42,"uptime_ms":84000,"sensor":"MQ-3","gpio":34,"adc_raw":1234,"adc_pin_mv":980}',
+        code: '{"type":"reading","firmware":"0.4.2-node","sequence":42,"uptime_ms":84000,"sensor":"MQ-3","gpio":34,"adc_raw":1234,"adc_pin_mv":980}',
         callout:
           "This is the exact line format that roint-firmware (mq_sensor.cpp) prints over USB serial, one JSON object per line (the values shown are an example). It is a raw, uncalibrated reading with no device signature; the network schema adds device identity, protocol, and environment context.",
       },
@@ -867,7 +867,7 @@ export const docsPages: DocPage[] = [
         title: "My node is offline",
         bullets: [
           "Check power first: a weak charger or the MQ heater on the ESP32's 5V pin causes brownouts. The node page shows the last restart reason.",
-          "New router or password? App → Add node → \"A node I already have\", plug in by USB, Change Wi-Fi. Or hold BOOT for 3 seconds and set it from your phone via the ROInt-xxxxxx hotspot (firmware 0.3).",
+          "New router or password? App → Add node → \"A node I already have\", plug in by USB, Change Wi-Fi. Or hold BOOT for 3 seconds and set it from your phone via the ROInt-xxxxxx hotspot (firmware 0.3 and later).",
           "Server address changed? Use the same \"A node I already have\" screen; the node keeps its ID.",
           "With firmware 0.3 nothing is lost during short outages: the backlog arrives when it's back online.",
         ],

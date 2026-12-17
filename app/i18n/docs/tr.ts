@@ -37,7 +37,7 @@ const t: DocsTranslation = {
             "Katkıcı uygulamasından gerçek bir ESP32 + MQ-135 / MQ-3 ile katılın: oluşturulan bağlantı şeması, tarayıcıdan yazılım yükleme, donanım doğrulaması, cüzdanla sahiplenme ve düğümünüz için bir ad ve avatar.",
             "Bir cüzdan, birçok düğüm, her biri kendi sensörleriyle. Düğümler yeniden adlandırılabilir, USB üzerinden yönetilebilir (Wi-Fi, yazılım, konum) ve iki imzayla başka bir cüzdana devredilebilir.",
             "Her 10 saniyede bir imzalı yüklemeler; gezgine, düğüm sayfalarına ve uygulamaya canlı aktarılır.",
-            "Firmware 0.3: Wi-Fi olmadan yaklaşık 12 saat imzalı okuma saklayan çevrim dışı tampon ve Wi-Fi'yi telefondan değiştirmek için bir kurulum erişim noktası.",
+            "Firmware 0.4.2 (güncel): Wi-Fi olmadan yaklaşık 12 saat imzalı okuma saklayan çevrim dışı tampon, Wi-Fi'yi telefondan değiştirmek için bir kurulum erişim noktası (BOOT'a basılı tutun), rehberli numune oturumları ve sunucu sertifikasını kontrol eden yüklemeler.",
             "Test ödülleri: geçerli yükleme başına 0,01 tROINT (düğüm başına günde en çok 50), seviyeler, seriler, başarılar ve tek bir herkese açık sıralama. Tüm hesap için Ödüller ve işlemler sayfasına bakın.",
             "Yapay zekâ: otomatik koku olayı tespiti ve sahiplerin etiketleriyle eğitilmiş açık bir model.",
             "Kanıt: yüklemeler Merkle köklerine mühürlenip Peaq'e gönderilir; biten her gün, hash'i (ve sabitlendiğinde IPFS adresi) zincire yazılan açık bir CSV olarak yayımlanır.",

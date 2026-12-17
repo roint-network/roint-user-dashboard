@@ -37,7 +37,7 @@ const t: DocsTranslation = {
             "Únete con un ESP32 real + MQ-135 / MQ-3 desde la app de colaboradores: cableado generado, flasheo desde el navegador, verificación de hardware, reclamación con billetera y un nombre y avatar para tu nodo.",
             "Una billetera, muchos nodos, cada uno con sus propios sensores. Los nodos se pueden renombrar, gestionar (Wi-Fi, firmware, ubicación) por USB y transferir a otra billetera con dos firmas.",
             "Subidas firmadas cada 10 segundos, transmitidas en directo al explorador, a las páginas de los nodos y a la app.",
-            "Firmware 0.3: un búfer sin conexión que guarda lecturas firmadas unas 12 horas sin Wi-Fi, y un punto de acceso de configuración para cambiar el Wi-Fi desde el móvil.",
+            "Firmware 0.4.2 (actual): un búfer sin conexión que guarda lecturas firmadas unas 12 horas sin Wi-Fi, un punto de acceso de configuración (mantén BOOT) para cambiar el Wi-Fi desde el móvil, sesiones de muestra guiadas y subidas que comprueban el certificado del servidor.",
             "Recompensas de prueba: 0,01 tROINT por subida válida (hasta 50 por nodo al día), niveles, rachas, logros y una clasificación pública. Consulta Recompensas y transacciones para ver todos los cálculos.",
             "IA: detección automática de eventos de olor y un modelo abierto entrenado con las etiquetas de los propietarios.",
             "Pruebas: las subidas se sellan en raíces de Merkle enviadas a Peaq; cada día terminado se publica como un CSV abierto cuyo hash (y dirección IPFS, cuando está fijado) va on-chain.",
