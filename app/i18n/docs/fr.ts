@@ -299,6 +299,185 @@ Ce qui distingue ROInt : vous n’avez pas à faire confiance à notre serveur. 
 - [Référence de l’API](/developers/reference) : tous les endpoints, avec des requêtes en direct depuis votre navigateur.
 - [SDK Python](/developers/sdk-python) et [SDK TypeScript](/developers/sdk-typescript).`,
     },
+    "authentication": {
+      title: "Clés d'API",
+      description: "L'API fonctionne sans clé. Une clé gratuite, créée en vous connectant avec votre portefeuille, relève vos limites.",
+      body: `Tous les endpoints sont publics. Une clé sert seulement à vous identifier : vous obtenez des limites plus hautes que les appels anonymes qui partagent une IP.
+
+| Niveau | Comment l'obtenir | Par minute | Par jour UTC |
+|---|---|---|---|
+| Anonyme | Rien à faire | 30 | 1 000 par IP |
+| Gratuit | Connectez-vous avec votre portefeuille sur [Clés d'API](/app/api) | 300 | 50 000 |
+| Recherche | Demandez sur GitHub avec une courte description du projet | 1 200 | 500 000 |
+
+## Créer une clé {#create-a-key}
+
+1. Ouvrez [roint.network/app/api](/app/api).
+2. Connectez-vous avec votre portefeuille (Sign-In with Ethereum : une signature, aucune transaction, aucun e-mail).
+3. Créez une clé et copiez-la. Les clés commencent par \`roint_\` et ne s'affichent qu'une fois.
+
+Vous pouvez avoir plusieurs clés, les nommer et révoquer n'importe laquelle sur la même page.
+
+## Envoyer la clé {#send-the-key}
+
+Utilisez l'un ou l'autre de ces en-têtes :
+
+\`\`\`bash curl
+curl -H "X-API-Key: roint_..." https://roint.network/v1/network
+# or
+curl -H "Authorization: Bearer roint_..." https://roint.network/v1/network
+\`\`\`
+
+\`\`\`js JavaScript
+const response = await fetch("https://roint.network/v1/network", {
+  headers: { "X-API-Key": process.env.ROINT_API_KEY },
+});
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key=os.environ["ROINT_API_KEY"])
+\`\`\`
+
+Chaque réponse indique le niveau appliqué dans \`X-ROInt-Tier\`.
+
+> **Remarque:** Une clé inconnue ou révoquée reçoit \`401 unauthorized\` ; la requête n'est pas rétrogradée en anonyme sans le dire. Retirez l'en-tête si vous vouliez appeler sans clé.
+
+## Garder les clés privées {#keep-keys-private}
+
+Les clés sont liées au quota de votre portefeuille. Gardez-les sur un serveur ou dans des variables d'environnement, pas dans du code front-end ni dans des dépôts publics. Si l'une fuit, révoquez-la sur [Clés d'API](/app/api) et créez-en une autre.`,
+    },
+    "rate-limits": {
+      title: "Limites de débit",
+      description: "Limites par minute et par jour selon le niveau, les en-têtes qui les indiquent et comment patienter avant de réessayer.",
+      body: `Les limites sont comptées par clé, ou par IP pour les appels anonymes, sur une fenêtre d'une minute et par jour UTC.
+
+| Niveau | Par minute | Par jour UTC |
+|---|---|---|
+| Anonyme | 30 | 1 000 |
+| Clé gratuite | 300 | 50 000 |
+| Clé recherche | 1 200 | 500 000 |
+
+## En-têtes {#headers}
+
+Chaque réponse, erreurs comprises, indique où vous en êtes :
+
+| En-tête | Signification |
+|---|---|
+| \`X-RateLimit-Limit\` | Requêtes autorisées pendant la minute en cours |
+| \`X-RateLimit-Remaining\` | Requêtes restantes pendant la minute en cours |
+| \`X-RateLimit-Reset\` | Secondes avant la remise à zéro de la minute |
+| \`X-ROInt-Tier\` | \`anonymous\`, \`free\` ou \`research\` |
+
+## Quand vous atteignez la limite {#when-you-hit-the-limit}
+
+Vous recevez \`429 rate_limited\` avec un en-tête \`Retry-After\` en secondes. Attendez ce délai, puis réessayez :
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+\`\`\`
+
+\`\`\`python Python
+import time, requests
+
+def get(url, key=None):
+    while True:
+        response = requests.get(url, headers={"X-API-Key": key} if key else {})
+        if response.status_code != 429:
+            return response.json()
+        time.sleep(int(response.headers["Retry-After"]))
+\`\`\`
+
+Le SDK Python le fait pour vous.
+
+> **Astuce:** Pour tout l'historique, téléchargez un [jeu de données quotidien](/developers/datasets) (un fichier par jour) au lieu de parcourir les lectures page par page. Cela coûte une seule requête.`,
+    },
+    "responses": {
+      title: "Réponses et erreurs",
+      description: "L'enveloppe de réponse, la pagination, les codes d'erreur et les conventions suivies par tous les endpoints.",
+      body: `## L'enveloppe {#the-envelope}
+
+Chaque réponse est du JSON sous l'une de ces trois formes :
+
+\`\`\`json One object
+{ "data": { "id": "302babc01a8f7d64", "name": "mq3-raksi-hound" } }
+\`\`\`
+
+\`\`\`json A list
+{ "data": [ { "id": "302babc01a8f7d64" } ], "page": { "number": 1, "size": 25, "total": 2, "pages": 1 } }
+\`\`\`
+
+\`\`\`json An error
+{ "error": { "code": "not_found", "message": "No node with that ID." } }
+\`\`\`
+
+## Pagination {#pagination}
+
+Les listes acceptent \`page\` (à partir de 1) et \`limit\` (25 par défaut, jusqu'à 100 ; lectures jusqu'à 1 000). L'objet \`page\` indique où vous en êtes :
+
+| Champ | Signification |
+|---|---|
+| \`number\` | Cette page |
+| \`size\` | Éléments par page |
+| \`total\` | Éléments dans toute la liste |
+| \`pages\` | Nombre de pages |
+
+Continuez à demander \`page + 1\` jusqu'à ce que \`number\` soit égal à \`pages\`. Les SDK parcourent les pages pour vous.
+
+## Erreurs {#errors}
+
+| Statut | \`code\` | Quand |
+|---|---|---|
+| 400 | \`bad_request\` | Un paramètre manque ou n'est pas valide ; \`message\` dit lequel |
+| 401 | \`unauthorized\` | La clé d'API est inconnue ou révoquée |
+| 404 | \`not_found\` | Aucun nœud, envoi, jour ou module de ce type |
+| 429 | \`rate_limited\` | Limite dépassée ; voir \`Retry-After\` |
+| 503 | \`unavailable\` | Une dépendance (base de données ou chaîne) est brièvement injoignable ; réessayez |
+
+## Conventions {#conventions}
+
+- **Les dates et heures** sont en ISO-8601, en UTC (\`2026-10-31T17:37:00.000Z\`). Les jours sont des jours UTC (\`2026-10-31\`).
+- **Les ID de nœud** font 16 caractères hexadécimaux, dérivés de la clé publique du nœud.
+- **Les hachages** sont des SHA-256 en hexadécimal minuscule sans \`0x\` ; les hachages de transaction et les adresses utilisent \`0x\`.
+- **Les montants de jetons** sont des chaînes décimales dans l'unité de base à 18 décimales, avec une chaîne \`tROINT\` lisible à côté.
+- **Données simulées** : tout ce que produit le simulateur de nœuds ouvert porte \`simulated: true\`. Passez \`origin=real\` pour l'exclure.
+- **CORS** est ouvert : les applications web peuvent appeler l'API directement.
+
+L'API suit le versionnage sémantique ; cette documentation correspond à la [spécification OpenAPI 3.1](/v1/openapi.json).`,
+    },
+    "limits": {
+      title: "Gérer les clés et les limites de débit",
+      description: "Réglez le rythme de vos requêtes avec les en-têtes de limite et réessayez correctement après un 429.",
+      body: `Sans clé : 30 requêtes par minute et 1 000 par jour par IP. Avec une clé gratuite (connectez-vous avec votre portefeuille sur [Clés d'API](/app/api)) : 300 par minute, 50 000 par jour. Lisez les en-têtes pour régler votre rythme ; après un \`429\`, attendez \`Retry-After\` secondes.
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+// X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset (s), X-ROInt-Tier on every response.
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key="roint_...")   # retries 429 after Retry-After automatically
+list(roint.nodes())
+print(roint.rate_limit)               # the last X-RateLimit-* values
+\`\`\`
+
+Plus de détails dans [Limites de débit](/developers/rate-limits).`,
+    },
   },
 };
 

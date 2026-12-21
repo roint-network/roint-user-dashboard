@@ -299,6 +299,185 @@ ROInt'i farklı kılan şey: sunucumuza güvenmek zorunda değilsiniz. Her yükl
 - [API başvurusu](/developers/reference): tarayıcınızdan canlı isteklerle tüm uç noktalar.
 - [Python SDK](/developers/sdk-python) ve [TypeScript SDK](/developers/sdk-typescript).`,
     },
+    "authentication": {
+      title: "API anahtarları",
+      description: "API anahtarsız çalışır. Cüzdanınızla giriş yaparak oluşturduğunuz ücretsiz bir anahtar limitlerinizi yükseltir.",
+      body: `Tüm uç noktalar herkese açıktır. Anahtar yalnızca sizi tanımlar; böylece aynı IP'yi paylaşan anonim çağrılardan daha yüksek limitler alırsınız.
+
+| Seviye | Nasıl alınır | Dakikada | UTC gününde |
+|---|---|---|---|
+| Anonim | Bir şey yapmanız gerekmez | 30 | IP başına 1.000 |
+| Ücretsiz | [API anahtarları](/app/api) sayfasında cüzdanınızla giriş yapın | 300 | 50.000 |
+| Araştırma | Projenin kısa bir açıklamasıyla GitHub'da isteyin | 1.200 | 500.000 |
+
+## Anahtar oluşturun {#create-a-key}
+
+1. [roint.network/app/api](/app/api) adresini açın.
+2. Cüzdanınızla giriş yapın (Sign-In with Ethereum: tek imza, işlem yok, e-posta yok).
+3. Bir anahtar oluşturup kopyalayın. Anahtarlar \`roint_\` ile başlar ve yalnızca bir kez gösterilir.
+
+Birden fazla anahtarınız olabilir; aynı sayfada onlara ad verebilir ve istediğinizi iptal edebilirsiniz.
+
+## Anahtarı gönderin {#send-the-key}
+
+İki başlıktan birini kullanın:
+
+\`\`\`bash curl
+curl -H "X-API-Key: roint_..." https://roint.network/v1/network
+# or
+curl -H "Authorization: Bearer roint_..." https://roint.network/v1/network
+\`\`\`
+
+\`\`\`js JavaScript
+const response = await fetch("https://roint.network/v1/network", {
+  headers: { "X-API-Key": process.env.ROINT_API_KEY },
+});
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key=os.environ["ROINT_API_KEY"])
+\`\`\`
+
+Her yanıt, hangi seviyenin uygulandığını \`X-ROInt-Tier\` içinde bildirir.
+
+> **Not:** Bilinmeyen veya iptal edilmiş bir anahtar \`401 unauthorized\` alır; istek sessizce anonime düşürülmez. Anahtarsız çağırmak istediyseniz başlığı kaldırın.
+
+## Anahtarları gizli tutun {#keep-keys-private}
+
+Anahtarlar cüzdanınızın kotasına bağlıdır. Onları ön yüz kodunda veya herkese açık depolarda değil, bir sunucuda ya da ortam değişkenlerinde tutun. Biri sızarsa [API anahtarları](/app/api) sayfasında iptal edip yenisini oluşturun.`,
+    },
+    "rate-limits": {
+      title: "İstek limitleri",
+      description: "Seviyeye göre dakikalık ve günlük limitler, bunları bildiren başlıklar ve yeniden denemeden önce nasıl bekleneceği.",
+      body: `Limitler anahtar başına, anonim çağrılarda ise IP başına; bir dakikalık pencerede ve UTC günü başına sayılır.
+
+| Seviye | Dakikada | UTC gününde |
+|---|---|---|
+| Anonim | 30 | 1.000 |
+| Ücretsiz anahtar | 300 | 50.000 |
+| Araştırma anahtarı | 1.200 | 500.000 |
+
+## Başlıklar {#headers}
+
+Hatalar dahil her yanıt durumunuzu bildirir:
+
+| Başlık | Anlamı |
+|---|---|
+| \`X-RateLimit-Limit\` | Geçerli dakikada izin verilen istek sayısı |
+| \`X-RateLimit-Remaining\` | Geçerli dakikada kalan istek sayısı |
+| \`X-RateLimit-Reset\` | Dakikanın sıfırlanmasına kalan saniye |
+| \`X-ROInt-Tier\` | \`anonymous\`, \`free\` veya \`research\` |
+
+## Limite ulaştığınızda {#when-you-hit-the-limit}
+
+Saniye cinsinden bir \`Retry-After\` başlığıyla \`429 rate_limited\` alırsınız. O kadar bekleyin, sonra yeniden deneyin:
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+\`\`\`
+
+\`\`\`python Python
+import time, requests
+
+def get(url, key=None):
+    while True:
+        response = requests.get(url, headers={"X-API-Key": key} if key else {})
+        if response.status_code != 429:
+            return response.json()
+        time.sleep(int(response.headers["Retry-After"]))
+\`\`\`
+
+Python SDK bunu sizin yerinize yapar.
+
+> **İpucu:** Geçmişin tamamı için okumaları sayfa sayfa gezmek yerine bir [günlük veri seti](/developers/datasets) indirin (her gün için bir dosya). Tek bir istek tutar.`,
+    },
+    "responses": {
+      title: "Yanıtlar ve hatalar",
+      description: "Yanıt zarfı, sayfalama, hata kodları ve tüm uç noktaların uyduğu kurallar.",
+      body: `## Zarf {#the-envelope}
+
+Her yanıt şu üç biçimden birinde JSON'dur:
+
+\`\`\`json One object
+{ "data": { "id": "302babc01a8f7d64", "name": "mq3-raksi-hound" } }
+\`\`\`
+
+\`\`\`json A list
+{ "data": [ { "id": "302babc01a8f7d64" } ], "page": { "number": 1, "size": 25, "total": 2, "pages": 1 } }
+\`\`\`
+
+\`\`\`json An error
+{ "error": { "code": "not_found", "message": "No node with that ID." } }
+\`\`\`
+
+## Sayfalama {#pagination}
+
+Listeler \`page\` (1'den başlar) ve \`limit\` (varsayılan 25, en çok 100; okumalarda en çok 1.000) alır. \`page\` nesnesi nerede olduğunuzu gösterir:
+
+| Alan | Anlamı |
+|---|---|
+| \`number\` | Bu sayfa |
+| \`size\` | Sayfa başına öğe |
+| \`total\` | Listenin tamamındaki öğe sayısı |
+| \`pages\` | Sayfa sayısı |
+
+\`number\`, \`pages\` değerine eşit olana kadar \`page + 1\` istemeye devam edin. SDK'lar sayfaları sizin için dolaşır.
+
+## Hatalar {#errors}
+
+| Durum | \`code\` | Ne zaman |
+|---|---|---|
+| 400 | \`bad_request\` | Bir parametre eksik veya geçersiz; hangisi olduğunu \`message\` söyler |
+| 401 | \`unauthorized\` | API anahtarı bilinmiyor veya iptal edilmiş |
+| 404 | \`not_found\` | Böyle bir düğüm, yükleme, gün veya modül yok |
+| 429 | \`rate_limited\` | Limitinizi aştınız; \`Retry-After\` değerine bakın |
+| 503 | \`unavailable\` | Bir bağımlılığa (veritabanı veya zincir) kısa süreliğine ulaşılamıyor; yeniden deneyin |
+
+## Kurallar {#conventions}
+
+- **Zamanlar** UTC'de ISO-8601 biçimindedir (\`2026-10-31T17:37:00.000Z\`). Günler UTC günleridir (\`2026-10-31\`).
+- **Düğüm kimlikleri**, düğümün açık anahtarından türetilen 16 onaltılık karakterdir.
+- **Özetler (hash)** \`0x\` olmadan küçük harfli onaltılık SHA-256'dır; işlem özetleri ve adresler \`0x\` kullanır.
+- **Token miktarları** 18 ondalıklı temel birimde ondalık dizelerdir; yanlarında okunabilir bir \`tROINT\` dizesi bulunur.
+- **Simüle edilmiş veri**: açık düğüm simülatörünün ürettiği her şey \`simulated: true\` ile işaretlenir. Hariç tutmak için \`origin=real\` gönderin.
+- **CORS** açıktır; tarayıcı uygulamaları API'yi doğrudan çağırabilir.
+
+API anlamsal sürümlemeyi izler; bu belgeler [OpenAPI 3.1 belirtimi](/v1/openapi.json) ile uyumludur.`,
+    },
+    "limits": {
+      title: "Anahtarları ve istek limitlerini yönetin",
+      description: "İstek hızınızı limit başlıklarıyla ayarlayın ve 429 aldığınızda doğru şekilde yeniden deneyin.",
+      body: `Anahtarsız: IP başına dakikada 30, günde 1.000 istek. Ücretsiz anahtarla ([API anahtarları](/app/api) sayfasında cüzdanınızla giriş yapın): dakikada 300, günde 50.000. Hızınızı ayarlamak için başlıkları okuyun; \`429\` aldığınızda \`Retry-After\` saniye bekleyin.
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+// X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset (s), X-ROInt-Tier on every response.
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key="roint_...")   # retries 429 after Retry-After automatically
+list(roint.nodes())
+print(roint.rate_limit)               # the last X-RateLimit-* values
+\`\`\`
+
+Ayrıntılar [İstek limitleri](/developers/rate-limits) sayfasında.`,
+    },
   },
 };
 
