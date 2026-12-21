@@ -478,6 +478,125 @@ print(roint.rate_limit)               # the last X-RateLimit-* values
 
 ดูเพิ่มเติมที่[ขีดจำกัดอัตราการเรียก](/developers/rate-limits)`,
     },
+    "verify-dataset": {
+      title: "ตรวจสอบชุดข้อมูลรายวัน",
+      description: "ดาวน์โหลดชุดข้อมูลเปิดของหนึ่งวัน แล้วตรวจทีละไบต์เทียบกับแฮชที่บันทึกไว้บน Peaq",
+      body: `เมื่อจบแต่ละวันตามเวลา UTC ค่าที่อ่านได้ทั้งหมดของวันนั้นจะรวมเป็น CSV ไฟล์เดียว SHA-256 ของไฟล์นี้บันทึกไว้บนเชน ไฟล์ที่คุณดาวน์โหลดจึงตรวจสอบได้ทีละไบต์
+
+\`\`\`bash Shell
+curl -s https://roint.network/v1/datasets | jq '.data[0] | {day, sha256, tx: .commitment.txHash}'
+curl -s -o day.csv https://roint.network/v1/datasets/2026-10-31
+shasum -a 256 day.csv     # must equal sha256 above
+
+# The commitment transaction's data is ROINT-DATASET:v1:<day>:<sha256>
+# (v2 adds :<ipfs cid> when the file is pinned).
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+# Raises if the file's SHA-256 differs from the published (on-chain) hash.
+Client().download_dataset("2026-10-31", path="day.csv")
+\`\`\`
+
+## Parquet {#parquet}
+
+เวอร์ชัน Parquet (\`?format=parquet\`) มีแถวเดียวกันพร้อมชนิดข้อมูล ไฟล์นี้ไม่ใช่ไฟล์ที่บันทึกไว้ แต่การตอบกลับมีแฮชทั้งสองค่า: \`X-ROInt-SHA256\` (ไฟล์ Parquet) และ \`X-ROInt-CSV-SHA256\` (CSV ที่บันทึกไว้) ดู[ชุดข้อมูล](/developers/datasets)`,
+    },
+    "reward-root": {
+      title: "สร้างรากรางวัลขึ้นใหม่",
+      description: "สร้างรากรางวัล tROINT รายวันจากรายการสาธารณะ แล้วเทียบกับสัญญาบน Peaq",
+      body: `วันละครั้ง ยอดรวม tROINT ที่แต่ละวอลเล็ตได้รับจะกลายเป็นราก Merkle หนึ่งค่าบน RewardDistributor รายการทั้งหมดเปิดสาธารณะ: สร้างต้นไม้ขึ้นใหม่แล้วเทียบกับเชน ดู[รางวัล](/developers/rewards)
+
+\`\`\`ts TypeScript
+import { buildRewardTree, createAgungPublicClient, AGUNG_CONTRACTS, REWARD_DISTRIBUTOR_ABI } from "@roint/sdk";
+
+const { data: epoch } = await (await fetch("https://roint.network/v1/rewards/epochs/1")).json();
+const tree = buildRewardTree(epoch.entries.map((e) => ({ account: e.account, cumulative: BigInt(e.cumulative) })));
+console.log("list builds the published root:", tree.root === epoch.root);
+
+const chain = createAgungPublicClient();
+const active = await chain.readContract({ address: AGUNG_CONTRACTS.rewardDistributor, abi: REWARD_DISTRIBUTOR_ABI, functionName: "activeEpoch" });
+console.log("and it's the root on-chain:", active.root === epoch.root);
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+from roint.rewards import build_reward_tree   # pip install "roint[rewards]"
+
+epoch = Client().reward_epoch(1)
+assert build_reward_tree(epoch["entries"]).root == epoch["root"]
+\`\`\``,
+    },
+    "readings-python": {
+      title: "วิเคราะห์ค่าที่อ่านได้ด้วย Python",
+      description: "โหลดค่าที่อ่านได้ของโหนดเข้า pandas แล้ว resample โดยจัดการการแบ่งหน้าและขีดจำกัดอัตราการเรียกให้แล้ว",
+      body: `ใช้ SDK แค่บรรทัดเดียว:
+
+\`\`\`python
+from roint import Client
+from roint.frames import readings_frame   # pip install "roint[pandas]"
+
+mq3 = readings_frame(Client(), "302babc01a8f7d64", sensor="MQ-3").raw.resample("15min").mean()
+\`\`\`
+
+## ไม่ใช้ SDK {#without-the-sdk}
+
+ไล่ดึงค่าที่อ่านได้ทีละหน้า (สูงสุด 1,000 ต่อหน้า ช่วงเวลาไม่เกิน 7 วัน) และรออย่างสุภาพเมื่อถึงขีดจำกัดอัตราการเรียก:
+
+\`\`\`python
+import time, requests, pandas as pd
+
+BASE = "https://roint.network/v1"
+HEADERS = {"X-API-Key": "YOUR_API_KEY"}   # optional
+rows, page = [], 1
+while True:
+    r = requests.get(f"{BASE}/nodes/302babc01a8f7d64/readings",
+                     params={"sensor": "MQ-3", "page": page, "limit": 1000}, headers=HEADERS)
+    if r.status_code == 429:
+        time.sleep(int(r.headers["Retry-After"])); continue
+    body = r.json()
+    rows += body["data"]
+    if page >= body["page"]["pages"]: break
+    page += 1
+
+df = pd.DataFrame(rows).assign(ts=lambda d: pd.to_datetime(d["ts"])).set_index("ts")
+print(df["raw"].resample("15min").mean().tail())
+\`\`\`
+
+## ทั้งวันในครั้งเดียว {#a-whole-day-at-once}
+
+ถ้าต้องการข้อมูลเต็มวัน ชุดข้อมูลจะเร็วกว่าและใช้เพียงคำขอเดียว:
+
+\`\`\`python
+from roint.frames import dataset_frame
+
+day = dataset_frame(Client(), "2026-10-31")
+real = day[~day.simulated & (day.quality == "ok")]
+\`\`\``,
+    },
+    "real-vs-simulated": {
+      title: "ข้อมูลจริงและข้อมูลจำลอง",
+      description: "แยกบอร์ดจริงออกจากตัวจำลองโหนดแบบเปิด และกรองได้ทั้งสองทาง",
+      body: `นอกจากบอร์ดจริงแล้ว ROInt มีตัวจำลองโหนดแบบเปิด เพื่อให้พัฒนาและทดสอบเครื่องมือและโมเดลได้ก่อนที่เครือข่ายจริงจะใหญ่ขึ้น โหนดจำลองใช้ API เดียวกันและเชนเดียวกัน ทุกอย่างที่มันสร้างจะมี \`simulated: true\` กำกับไว้ในโหนด การอัปโหลด เซสชัน และแถวของชุดข้อมูล และจะไม่ได้รับรางวัลที่เคลมได้เลย
+
+กรองด้วย \`origin\`:
+
+\`\`\`bash Shell
+curl "https://roint.network/v1/nodes?origin=real"         # physical boards only
+curl "https://roint.network/v1/uploads?origin=simulated"  # only the simulator
+curl "https://roint.network/v1/sessions?origin=real&status=calibrated"
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+for node in Client().nodes(origin="real"):
+    print(node["name"])
+\`\`\`
+
+> **เคล็ดลับ:** หากผลลัพธ์ของคุณต้องมาจากฮาร์ดแวร์จริงเท่านั้น ให้ส่ง \`origin=real\` เสมอ แม้ว่าตอนนี้เครือข่ายจะไม่มีโหนดจำลองก็ตาม`,
+    },
   },
 };
 

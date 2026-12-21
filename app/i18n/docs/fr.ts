@@ -478,6 +478,125 @@ print(roint.rate_limit)               # the last X-RateLimit-* values
 
 Plus de détails dans [Limites de débit](/developers/rate-limits).`,
     },
+    "verify-dataset": {
+      title: "Vérifier un jeu de données quotidien",
+      description: "Téléchargez le jeu de données ouvert d'une journée et vérifiez-le octet par octet avec le hachage enregistré sur Peaq.",
+      body: `À la fin de chaque jour UTC, toutes ses lectures forment un seul CSV. Son SHA-256 est enregistré on-chain : le fichier que vous téléchargez peut donc être vérifié octet par octet.
+
+\`\`\`bash Shell
+curl -s https://roint.network/v1/datasets | jq '.data[0] | {day, sha256, tx: .commitment.txHash}'
+curl -s -o day.csv https://roint.network/v1/datasets/2026-10-31
+shasum -a 256 day.csv     # must equal sha256 above
+
+# The commitment transaction's data is ROINT-DATASET:v1:<day>:<sha256>
+# (v2 adds :<ipfs cid> when the file is pinned).
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+# Raises if the file's SHA-256 differs from the published (on-chain) hash.
+Client().download_dataset("2026-10-31", path="day.csv")
+\`\`\`
+
+## Parquet {#parquet}
+
+La version Parquet (\`?format=parquet\`) contient les mêmes lignes, typées. Ce n'est pas le fichier enregistré, mais la réponse porte les deux hachages : \`X-ROInt-SHA256\` (le fichier Parquet) et \`X-ROInt-CSV-SHA256\` (le CSV enregistré). Voir [Jeux de données](/developers/datasets).`,
+    },
+    "reward-root": {
+      title: "Reconstruire une racine de récompenses",
+      description: "Reconstruisez une racine quotidienne de récompenses tROINT à partir de sa liste publique et comparez-la au contrat sur Peaq.",
+      body: `Une fois par jour, le total de tROINT gagné par chaque portefeuille devient une racine de Merkle sur le RewardDistributor. La liste complète est publique : reconstruisez l'arbre et comparez-le à la chaîne. Voir [Récompenses](/developers/rewards).
+
+\`\`\`ts TypeScript
+import { buildRewardTree, createAgungPublicClient, AGUNG_CONTRACTS, REWARD_DISTRIBUTOR_ABI } from "@roint/sdk";
+
+const { data: epoch } = await (await fetch("https://roint.network/v1/rewards/epochs/1")).json();
+const tree = buildRewardTree(epoch.entries.map((e) => ({ account: e.account, cumulative: BigInt(e.cumulative) })));
+console.log("list builds the published root:", tree.root === epoch.root);
+
+const chain = createAgungPublicClient();
+const active = await chain.readContract({ address: AGUNG_CONTRACTS.rewardDistributor, abi: REWARD_DISTRIBUTOR_ABI, functionName: "activeEpoch" });
+console.log("and it's the root on-chain:", active.root === epoch.root);
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+from roint.rewards import build_reward_tree   # pip install "roint[rewards]"
+
+epoch = Client().reward_epoch(1)
+assert build_reward_tree(epoch["entries"]).root == epoch["root"]
+\`\`\``,
+    },
+    "readings-python": {
+      title: "Analyser les lectures en Python",
+      description: "Chargez les lectures d'un nœud dans pandas et rééchantillonnez-les, pagination et limites de débit comprises.",
+      body: `Avec le SDK, une seule ligne suffit :
+
+\`\`\`python
+from roint import Client
+from roint.frames import readings_frame   # pip install "roint[pandas]"
+
+mq3 = readings_frame(Client(), "302babc01a8f7d64", sensor="MQ-3").raw.resample("15min").mean()
+\`\`\`
+
+## Sans le SDK {#without-the-sdk}
+
+Parcourez les lectures page par page (jusqu'à 1 000 par page, sur des fenêtres de 7 jours au plus), en patientant poliment quand la limite de débit est atteinte :
+
+\`\`\`python
+import time, requests, pandas as pd
+
+BASE = "https://roint.network/v1"
+HEADERS = {"X-API-Key": "YOUR_API_KEY"}   # optional
+rows, page = [], 1
+while True:
+    r = requests.get(f"{BASE}/nodes/302babc01a8f7d64/readings",
+                     params={"sensor": "MQ-3", "page": page, "limit": 1000}, headers=HEADERS)
+    if r.status_code == 429:
+        time.sleep(int(r.headers["Retry-After"])); continue
+    body = r.json()
+    rows += body["data"]
+    if page >= body["page"]["pages"]: break
+    page += 1
+
+df = pd.DataFrame(rows).assign(ts=lambda d: pd.to_datetime(d["ts"])).set_index("ts")
+print(df["raw"].resample("15min").mean().tail())
+\`\`\`
+
+## Une journée entière d'un coup {#a-whole-day-at-once}
+
+Pour des journées complètes, un jeu de données est plus rapide et coûte une seule requête :
+
+\`\`\`python
+from roint.frames import dataset_frame
+
+day = dataset_frame(Client(), "2026-10-31")
+real = day[~day.simulated & (day.quality == "ok")]
+\`\`\``,
+    },
+    "real-vs-simulated": {
+      title: "Données réelles et simulées",
+      description: "Distinguez les cartes physiques du simulateur de nœuds ouvert, et filtrez dans un sens ou dans l'autre.",
+      body: `En plus des cartes physiques, ROInt dispose d'un simulateur de nœuds ouvert, pour développer et tester outils et modèles avant que le réseau physique soit étendu. Les nœuds simulés utilisent les mêmes API et la même chaîne. Tout ce qu'ils produisent porte \`simulated: true\` sur les nœuds, les envois, les sessions et les lignes des jeux de données, et ils ne reçoivent jamais de récompenses réclamables.
+
+Filtrez avec \`origin\` :
+
+\`\`\`bash Shell
+curl "https://roint.network/v1/nodes?origin=real"         # physical boards only
+curl "https://roint.network/v1/uploads?origin=simulated"  # only the simulator
+curl "https://roint.network/v1/sessions?origin=real&status=calibrated"
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+for node in Client().nodes(origin="real"):
+    print(node["name"])
+\`\`\`
+
+> **Astuce:** Si vos résultats doivent provenir uniquement de matériel physique, passez toujours \`origin=real\`, même si le réseau n'a actuellement aucun nœud simulé.`,
+    },
   },
 };
 

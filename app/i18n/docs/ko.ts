@@ -463,6 +463,125 @@ print(roint.rate_limit)               # the last X-RateLimit-* values
 
 자세한 내용은 [요청 한도](/developers/rate-limits)를 보세요.`,
     },
+    "verify-dataset": {
+      title: "일일 데이터셋 검증하기",
+      description: "하루치 공개 데이터셋을 내려받아 Peaq에 기록된 해시와 바이트 단위로 비교합니다.",
+      body: `UTC 하루가 끝날 때마다 그날의 모든 측정값이 하나의 CSV가 됩니다. 그 SHA-256은 온체인에 기록되므로, 내려받은 파일을 바이트 단위로 검증할 수 있습니다.
+
+\`\`\`bash Shell
+curl -s https://roint.network/v1/datasets | jq '.data[0] | {day, sha256, tx: .commitment.txHash}'
+curl -s -o day.csv https://roint.network/v1/datasets/2026-10-31
+shasum -a 256 day.csv     # must equal sha256 above
+
+# The commitment transaction's data is ROINT-DATASET:v1:<day>:<sha256>
+# (v2 adds :<ipfs cid> when the file is pinned).
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+# Raises if the file's SHA-256 differs from the published (on-chain) hash.
+Client().download_dataset("2026-10-31", path="day.csv")
+\`\`\`
+
+## Parquet {#parquet}
+
+Parquet 버전(\`?format=parquet\`)은 같은 행을 타입과 함께 담고 있습니다. 기록된 파일은 아니지만, 응답에 두 해시가 모두 들어 있습니다: \`X-ROInt-SHA256\`(Parquet 파일)과 \`X-ROInt-CSV-SHA256\`(기록된 CSV). [데이터셋](/developers/datasets)을 참고하세요.`,
+    },
+    "reward-root": {
+      title: "보상 루트 다시 만들기",
+      description: "공개 목록으로 일일 tROINT 보상 루트를 다시 만들고 Peaq의 컨트랙트와 비교합니다.",
+      body: `하루에 한 번, 각 지갑이 얻은 tROINT 합계가 RewardDistributor의 머클 루트 하나가 됩니다. 전체 목록은 공개되어 있으니 트리를 다시 만들어 체인과 비교하세요. [보상](/developers/rewards)을 참고하세요.
+
+\`\`\`ts TypeScript
+import { buildRewardTree, createAgungPublicClient, AGUNG_CONTRACTS, REWARD_DISTRIBUTOR_ABI } from "@roint/sdk";
+
+const { data: epoch } = await (await fetch("https://roint.network/v1/rewards/epochs/1")).json();
+const tree = buildRewardTree(epoch.entries.map((e) => ({ account: e.account, cumulative: BigInt(e.cumulative) })));
+console.log("list builds the published root:", tree.root === epoch.root);
+
+const chain = createAgungPublicClient();
+const active = await chain.readContract({ address: AGUNG_CONTRACTS.rewardDistributor, abi: REWARD_DISTRIBUTOR_ABI, functionName: "activeEpoch" });
+console.log("and it's the root on-chain:", active.root === epoch.root);
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+from roint.rewards import build_reward_tree   # pip install "roint[rewards]"
+
+epoch = Client().reward_epoch(1)
+assert build_reward_tree(epoch["entries"]).root == epoch["root"]
+\`\`\``,
+    },
+    "readings-python": {
+      title: "Python으로 측정값 분석하기",
+      description: "노드의 측정값을 pandas로 불러와 리샘플링합니다. 페이지 나누기와 요청 한도는 처리되어 있습니다.",
+      body: `SDK를 쓰면 한 줄입니다:
+
+\`\`\`python
+from roint import Client
+from roint.frames import readings_frame   # pip install "roint[pandas]"
+
+mq3 = readings_frame(Client(), "302babc01a8f7d64", sensor="MQ-3").raw.resample("15min").mean()
+\`\`\`
+
+## SDK 없이 {#without-the-sdk}
+
+측정값을 페이지별로 가져오고(페이지당 최대 1,000개, 최대 7일 범위), 요청 한도에 걸리면 정중하게 기다립니다:
+
+\`\`\`python
+import time, requests, pandas as pd
+
+BASE = "https://roint.network/v1"
+HEADERS = {"X-API-Key": "YOUR_API_KEY"}   # optional
+rows, page = [], 1
+while True:
+    r = requests.get(f"{BASE}/nodes/302babc01a8f7d64/readings",
+                     params={"sensor": "MQ-3", "page": page, "limit": 1000}, headers=HEADERS)
+    if r.status_code == 429:
+        time.sleep(int(r.headers["Retry-After"])); continue
+    body = r.json()
+    rows += body["data"]
+    if page >= body["page"]["pages"]: break
+    page += 1
+
+df = pd.DataFrame(rows).assign(ts=lambda d: pd.to_datetime(d["ts"])).set_index("ts")
+print(df["raw"].resample("15min").mean().tail())
+\`\`\`
+
+## 하루치를 한 번에 {#a-whole-day-at-once}
+
+하루 전체가 필요하면 데이터셋이 더 빠르고 요청도 한 번이면 됩니다:
+
+\`\`\`python
+from roint.frames import dataset_frame
+
+day = dataset_frame(Client(), "2026-10-31")
+real = day[~day.simulated & (day.quality == "ok")]
+\`\`\``,
+    },
+    "real-vs-simulated": {
+      title: "실제 데이터와 시뮬레이션 데이터",
+      description: "실제 보드와 공개 노드 시뮬레이터를 구분하고, 어느 쪽으로든 필터링합니다.",
+      body: `ROInt에는 실제 보드 외에 공개 노드 시뮬레이터가 있어, 실제 네트워크가 커지기 전에 도구와 모델을 개발하고 테스트할 수 있습니다. 시뮬레이션 노드는 같은 API와 같은 체인을 사용합니다. 이들이 만드는 모든 것에는 노드, 업로드, 세션, 데이터셋 행에 \`simulated: true\`가 붙으며, 청구할 수 있는 보상은 절대 받지 않습니다.
+
+\`origin\`으로 필터링하세요:
+
+\`\`\`bash Shell
+curl "https://roint.network/v1/nodes?origin=real"         # physical boards only
+curl "https://roint.network/v1/uploads?origin=simulated"  # only the simulator
+curl "https://roint.network/v1/sessions?origin=real&status=calibrated"
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+for node in Client().nodes(origin="real"):
+    print(node["name"])
+\`\`\`
+
+> **팁:** 결과가 실제 하드웨어에서만 나와야 한다면, 지금 네트워크에 시뮬레이션 노드가 없더라도 항상 \`origin=real\`을 넘기세요.`,
+    },
   },
 };
 
