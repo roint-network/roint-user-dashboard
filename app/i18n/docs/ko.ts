@@ -284,6 +284,185 @@ ROInt가 다른 점은 우리 서버를 믿을 필요가 없다는 것입니다.
 - [API 레퍼런스](/developers/reference): 브라우저에서 바로 요청해 볼 수 있는 모든 엔드포인트.
 - [Python SDK](/developers/sdk-python)와 [TypeScript SDK](/developers/sdk-typescript).`,
     },
+    "authentication": {
+      title: "API 키",
+      description: "API는 키 없이도 동작합니다. 지갑으로 로그인해 만드는 무료 키를 쓰면 한도가 올라갑니다.",
+      body: `모든 엔드포인트는 공개되어 있습니다. 키는 사용자를 식별할 뿐이므로, 같은 IP를 공유하는 익명 호출보다 높은 한도를 받습니다.
+
+| 등급 | 받는 방법 | 분당 | UTC 하루당 |
+|---|---|---|---|
+| 익명 | 할 일 없음 | 30 | IP당 1,000 |
+| 무료 | [API 키](/app/api)에서 지갑으로 로그인 | 300 | 50,000 |
+| 연구 | 프로젝트에 대한 짧은 설명과 함께 GitHub에서 요청 | 1,200 | 500,000 |
+
+## 키 만들기 {#create-a-key}
+
+1. [roint.network/app/api](/app/api)를 엽니다.
+2. 지갑으로 로그인합니다(Sign-In with Ethereum: 서명 한 번, 트랜잭션 없음, 이메일 없음).
+3. 키를 만들고 복사합니다. 키는 \`roint_\`로 시작하며 한 번만 표시됩니다.
+
+키를 여러 개 만들고 이름을 붙일 수 있으며, 같은 페이지에서 어느 것이든 폐기할 수 있습니다.
+
+## 키 보내기 {#send-the-key}
+
+다음 헤더 중 하나를 사용하세요:
+
+\`\`\`bash curl
+curl -H "X-API-Key: roint_..." https://roint.network/v1/network
+# or
+curl -H "Authorization: Bearer roint_..." https://roint.network/v1/network
+\`\`\`
+
+\`\`\`js JavaScript
+const response = await fetch("https://roint.network/v1/network", {
+  headers: { "X-API-Key": process.env.ROINT_API_KEY },
+});
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key=os.environ["ROINT_API_KEY"])
+\`\`\`
+
+모든 응답은 어떤 등급이 적용되었는지 \`X-ROInt-Tier\`로 알려 줍니다.
+
+> **참고:** 알 수 없거나 폐기된 키는 \`401 unauthorized\`를 받습니다. 요청이 조용히 익명으로 낮춰지지 않습니다. 키 없이 호출하려 했다면 헤더를 빼세요.
+
+## 키는 비공개로 {#keep-keys-private}
+
+키는 지갑의 할당량에 묶여 있습니다. 프런트엔드 코드나 공개 저장소가 아니라 서버나 환경 변수에 보관하세요. 키가 유출되면 [API 키](/app/api)에서 폐기하고 새로 만드세요.`,
+    },
+    "rate-limits": {
+      title: "요청 한도",
+      description: "등급별 분당·일일 한도, 한도를 알려 주는 헤더, 그리고 기다렸다가 다시 시도하는 방법.",
+      body: `한도는 키별로(익명 호출은 IP별로) 1분 창과 UTC 하루 단위로 계산합니다.
+
+| 등급 | 분당 | UTC 하루당 |
+|---|---|---|
+| 익명 | 30 | 1,000 |
+| 무료 키 | 300 | 50,000 |
+| 연구 키 | 1,200 | 500,000 |
+
+## 헤더 {#headers}
+
+오류를 포함한 모든 응답이 현재 상태를 알려 줍니다:
+
+| 헤더 | 의미 |
+|---|---|
+| \`X-RateLimit-Limit\` | 현재 1분 동안 허용되는 요청 수 |
+| \`X-RateLimit-Remaining\` | 현재 1분 동안 남은 요청 수 |
+| \`X-RateLimit-Reset\` | 1분이 초기화될 때까지 남은 초 |
+| \`X-ROInt-Tier\` | \`anonymous\`, \`free\`, \`research\` 중 하나 |
+
+## 한도에 도달하면 {#when-you-hit-the-limit}
+
+초 단위의 \`Retry-After\` 헤더와 함께 \`429 rate_limited\`를 받습니다. 그만큼 기다린 뒤 다시 시도하세요:
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+\`\`\`
+
+\`\`\`python Python
+import time, requests
+
+def get(url, key=None):
+    while True:
+        response = requests.get(url, headers={"X-API-Key": key} if key else {})
+        if response.status_code != 429:
+            return response.json()
+        time.sleep(int(response.headers["Retry-After"]))
+\`\`\`
+
+Python SDK는 이 작업을 대신 해 줍니다.
+
+> **팁:** 전체 기록이 필요하면 측정값을 페이지별로 넘기지 말고 [일일 데이터셋](/developers/datasets)(하루에 파일 하나)을 내려받으세요. 요청 한 번이면 됩니다.`,
+    },
+    "responses": {
+      title: "응답과 오류",
+      description: "응답 형식, 페이지 나누기, 오류 코드, 그리고 모든 엔드포인트가 따르는 규칙.",
+      body: `## 응답 형식 {#the-envelope}
+
+모든 응답은 다음 세 가지 형태 중 하나의 JSON입니다:
+
+\`\`\`json One object
+{ "data": { "id": "302babc01a8f7d64", "name": "mq3-raksi-hound" } }
+\`\`\`
+
+\`\`\`json A list
+{ "data": [ { "id": "302babc01a8f7d64" } ], "page": { "number": 1, "size": 25, "total": 2, "pages": 1 } }
+\`\`\`
+
+\`\`\`json An error
+{ "error": { "code": "not_found", "message": "No node with that ID." } }
+\`\`\`
+
+## 페이지 나누기 {#pagination}
+
+목록은 \`page\`(1부터)와 \`limit\`(기본 25, 최대 100, 측정값은 최대 1,000)을 받습니다. \`page\` 객체가 현재 위치를 알려 줍니다:
+
+| 필드 | 의미 |
+|---|---|
+| \`number\` | 현재 페이지 |
+| \`size\` | 페이지당 항목 수 |
+| \`total\` | 전체 목록의 항목 수 |
+| \`pages\` | 페이지 수 |
+
+\`number\`가 \`pages\`와 같아질 때까지 \`page + 1\`을 계속 요청하세요. SDK는 페이지를 자동으로 넘겨 줍니다.
+
+## 오류 {#errors}
+
+| 상태 | \`code\` | 발생 시점 |
+|---|---|---|
+| 400 | \`bad_request\` | 매개변수가 없거나 잘못됨. 어느 것인지 \`message\`에 나옵니다 |
+| 401 | \`unauthorized\` | API 키를 알 수 없거나 폐기됨 |
+| 404 | \`not_found\` | 해당 노드, 업로드, 날짜 또는 모듈이 없음 |
+| 429 | \`rate_limited\` | 한도 초과. \`Retry-After\` 참고 |
+| 503 | \`unavailable\` | 의존 서비스(데이터베이스 또는 체인)에 잠시 연결할 수 없음. 다시 시도하세요 |
+
+## 규칙 {#conventions}
+
+- **시간**은 UTC 기준 ISO-8601 형식입니다(\`2026-10-31T17:37:00.000Z\`). 날짜는 UTC 날짜입니다(\`2026-10-31\`).
+- **노드 ID**는 노드의 공개 키에서 만든 16자리 16진수입니다.
+- **해시**는 \`0x\` 없는 소문자 16진수 SHA-256입니다. 트랜잭션 해시와 주소에는 \`0x\`가 붙습니다.
+- **토큰 수량**은 소수점 18자리 기본 단위의 10진 문자열이며, 옆에 읽기 쉬운 \`tROINT\` 문자열이 함께 있습니다.
+- **시뮬레이션 데이터**: 공개 노드 시뮬레이터가 만든 모든 데이터에는 \`simulated: true\`가 붙습니다. 제외하려면 \`origin=real\`을 넘기세요.
+- **CORS**가 열려 있어 브라우저 앱에서 API를 바로 호출할 수 있습니다.
+
+API는 유의적 버전을 따르며, 이 문서는 [OpenAPI 3.1 명세](/v1/openapi.json)와 일치합니다.`,
+    },
+    "limits": {
+      title: "키와 요청 한도 다루기",
+      description: "요청 한도 헤더로 요청 속도를 조절하고, 429를 받으면 올바르게 다시 시도합니다.",
+      body: `키 없음: IP당 분당 30회, 하루 1,000회. 무료 키([API 키](/app/api)에서 지갑으로 로그인): 분당 300회, 하루 50,000회. 헤더를 읽어 속도를 조절하고, \`429\`를 받으면 \`Retry-After\`초 동안 기다리세요.
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+// X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset (s), X-ROInt-Tier on every response.
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key="roint_...")   # retries 429 after Retry-After automatically
+list(roint.nodes())
+print(roint.rate_limit)               # the last X-RateLimit-* values
+\`\`\`
+
+자세한 내용은 [요청 한도](/developers/rate-limits)를 보세요.`,
+    },
   },
 };
 

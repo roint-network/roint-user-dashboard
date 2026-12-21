@@ -299,6 +299,185 @@ Lo que hace distinto a ROInt: no tienes que confiar en nuestro servidor. Cada su
 - [Referencia de la API](/developers/reference): todos los endpoints, con peticiones en directo desde tu navegador.
 - [SDK de Python](/developers/sdk-python) y [SDK de TypeScript](/developers/sdk-typescript).`,
     },
+    "authentication": {
+      title: "Claves de API",
+      description: "La API funciona sin clave. Una clave gratuita, creada al iniciar sesión con tu billetera, aumenta tus límites.",
+      body: `Todos los endpoints son públicos. Una clave solo te identifica, así que obtienes límites más altos que quienes llaman de forma anónima y comparten una IP.
+
+| Nivel | Cómo conseguirlo | Por minuto | Por día UTC |
+|---|---|---|---|
+| Anónimo | Nada que hacer | 30 | 1.000 por IP |
+| Gratuito | Inicia sesión con tu billetera en [Claves de API](/app/api) | 300 | 50.000 |
+| Investigación | Pídelo en GitHub con una breve descripción del proyecto | 1.200 | 500.000 |
+
+## Crea una clave {#create-a-key}
+
+1. Abre [roint.network/app/api](/app/api).
+2. Inicia sesión con tu billetera (Sign-In with Ethereum: una firma, sin transacción, sin correo).
+3. Crea una clave y cópiala. Las claves empiezan por \`roint_\` y se muestran una sola vez.
+
+Puedes tener varias claves, ponerles nombre y revocar cualquiera de ellas en la misma página.
+
+## Envía la clave {#send-the-key}
+
+Usa cualquiera de estas cabeceras:
+
+\`\`\`bash curl
+curl -H "X-API-Key: roint_..." https://roint.network/v1/network
+# or
+curl -H "Authorization: Bearer roint_..." https://roint.network/v1/network
+\`\`\`
+
+\`\`\`js JavaScript
+const response = await fetch("https://roint.network/v1/network", {
+  headers: { "X-API-Key": process.env.ROINT_API_KEY },
+});
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key=os.environ["ROINT_API_KEY"])
+\`\`\`
+
+Cada respuesta indica en \`X-ROInt-Tier\` qué nivel se aplicó.
+
+> **Nota:** Una clave desconocida o revocada recibe \`401 unauthorized\`; la petición no pasa en silencio a anónima. Quita la cabecera si querías llamar sin clave.
+
+## Mantén las claves en privado {#keep-keys-private}
+
+Las claves están ligadas a la cuota de tu billetera. Guárdalas en un servidor o en variables de entorno, no en código de front-end ni en repositorios públicos. Si se filtra una, revócala en [Claves de API](/app/api) y crea otra.`,
+    },
+    "rate-limits": {
+      title: "Límites de uso",
+      description: "Límites por minuto y diarios según el nivel, las cabeceras que los informan y cómo esperar antes de reintentar.",
+      body: `Los límites se cuentan por clave, o por IP en las llamadas anónimas, en una ventana de un minuto y por día UTC.
+
+| Nivel | Por minuto | Por día UTC |
+|---|---|---|
+| Anónimo | 30 | 1.000 |
+| Clave gratuita | 300 | 50.000 |
+| Clave de investigación | 1.200 | 500.000 |
+
+## Cabeceras {#headers}
+
+Cada respuesta, incluidos los errores, indica dónde estás:
+
+| Cabecera | Significado |
+|---|---|
+| \`X-RateLimit-Limit\` | Peticiones permitidas en el minuto actual |
+| \`X-RateLimit-Remaining\` | Peticiones que quedan en el minuto actual |
+| \`X-RateLimit-Reset\` | Segundos hasta que se reinicia el minuto |
+| \`X-ROInt-Tier\` | \`anonymous\`, \`free\` o \`research\` |
+
+## Cuando llegas al límite {#when-you-hit-the-limit}
+
+Recibes \`429 rate_limited\` con una cabecera \`Retry-After\` en segundos. Espera ese tiempo y vuelve a intentarlo:
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+\`\`\`
+
+\`\`\`python Python
+import time, requests
+
+def get(url, key=None):
+    while True:
+        response = requests.get(url, headers={"X-API-Key": key} if key else {})
+        if response.status_code != 429:
+            return response.json()
+        time.sleep(int(response.headers["Retry-After"]))
+\`\`\`
+
+El SDK de Python lo hace por ti.
+
+> **Consejo:** Para el historial completo, descarga un [conjunto de datos diario](/developers/datasets) (un archivo por día) en lugar de paginar por las lecturas. Cuesta una sola petición.`,
+    },
+    "responses": {
+      title: "Respuestas y errores",
+      description: "El formato de respuesta, la paginación, los códigos de error y las convenciones que siguen todos los endpoints.",
+      body: `## El formato {#the-envelope}
+
+Cada respuesta es JSON con una de estas tres formas:
+
+\`\`\`json One object
+{ "data": { "id": "302babc01a8f7d64", "name": "mq3-raksi-hound" } }
+\`\`\`
+
+\`\`\`json A list
+{ "data": [ { "id": "302babc01a8f7d64" } ], "page": { "number": 1, "size": 25, "total": 2, "pages": 1 } }
+\`\`\`
+
+\`\`\`json An error
+{ "error": { "code": "not_found", "message": "No node with that ID." } }
+\`\`\`
+
+## Paginación {#pagination}
+
+Las listas aceptan \`page\` (desde 1) y \`limit\` (25 por defecto, hasta 100; lecturas hasta 1.000). El objeto \`page\` indica dónde estás:
+
+| Campo | Significado |
+|---|---|
+| \`number\` | Esta página |
+| \`size\` | Elementos por página |
+| \`total\` | Elementos en toda la lista |
+| \`pages\` | Número de páginas |
+
+Sigue pidiendo \`page + 1\` hasta que \`number\` sea igual a \`pages\`. Los SDK recorren las páginas por ti.
+
+## Errores {#errors}
+
+| Estado | \`code\` | Cuándo |
+|---|---|---|
+| 400 | \`bad_request\` | Falta un parámetro o no es válido; \`message\` dice cuál |
+| 401 | \`unauthorized\` | La clave de API es desconocida o está revocada |
+| 404 | \`not_found\` | No existe ese nodo, subida, día o módulo |
+| 429 | \`rate_limited\` | Has superado tu límite; consulta \`Retry-After\` |
+| 503 | \`unavailable\` | Una dependencia (base de datos o cadena) no responde por un momento; reintenta |
+
+## Convenciones {#conventions}
+
+- **Las horas** están en ISO-8601 y UTC (\`2026-10-31T17:37:00.000Z\`). Los días son días UTC (\`2026-10-31\`).
+- **Los ID de nodo** tienen 16 caracteres hexadecimales, derivados de la clave pública del nodo.
+- **Los hashes** son SHA-256 en hexadecimal en minúsculas sin \`0x\`; los hashes de transacción y las direcciones usan \`0x\`.
+- **Las cantidades de tokens** son cadenas decimales en la unidad base de 18 decimales, con una cadena \`tROINT\` legible al lado.
+- **Datos simulados**: todo lo que produce el simulador de nodos abierto lleva \`simulated: true\`. Pasa \`origin=real\` para excluirlo.
+- **CORS** está abierto, así que las aplicaciones del navegador pueden llamar a la API directamente.
+
+La API sigue el versionado semántico; esta documentación corresponde a la [especificación OpenAPI 3.1](/v1/openapi.json).`,
+    },
+    "limits": {
+      title: "Gestiona claves y límites de uso",
+      description: "Regula el ritmo de tus peticiones con las cabeceras de límite y reintenta correctamente ante un 429.",
+      body: `Sin clave: 30 peticiones por minuto y 1.000 al día por IP. Con una clave gratuita (inicia sesión con tu billetera en [Claves de API](/app/api)): 300 por minuto y 50.000 al día. Lee las cabeceras para regular tu ritmo; ante un \`429\`, espera los segundos que indique \`Retry-After\`.
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+// X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset (s), X-ROInt-Tier on every response.
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key="roint_...")   # retries 429 after Retry-After automatically
+list(roint.nodes())
+print(roint.rate_limit)               # the last X-RateLimit-* values
+\`\`\`
+
+Más en [Límites de uso](/developers/rate-limits).`,
+    },
   },
 };
 

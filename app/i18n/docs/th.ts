@@ -299,6 +299,185 @@ curl -H "X-API-Key: roint_..." https://roint.network/v1/nodes
 - [เอกสารอ้างอิง API](/developers/reference): ทุกเอนด์พอยต์ พร้อมส่งคำขอสดจากเบราว์เซอร์
 - [Python SDK](/developers/sdk-python) และ [TypeScript SDK](/developers/sdk-typescript)`,
     },
+    "authentication": {
+      title: "คีย์ API",
+      description: "API ใช้งานได้โดยไม่ต้องมีคีย์ คีย์ฟรีที่สร้างได้ด้วยการลงชื่อเข้าใช้ด้วยวอลเล็ตจะเพิ่มขีดจำกัดให้คุณ",
+      body: `ทุก endpoint เปิดสาธารณะ คีย์มีไว้ระบุตัวคุณเท่านั้น คุณจึงได้ขีดจำกัดสูงกว่าการเรียกแบบไม่ระบุตัวตนที่ใช้ IP ร่วมกัน
+
+| ระดับ | วิธีรับ | ต่อนาที | ต่อวัน (UTC) |
+|---|---|---|---|
+| ไม่ระบุตัวตน | ไม่ต้องทำอะไร | 30 | 1,000 ต่อ IP |
+| ฟรี | ลงชื่อเข้าใช้ด้วยวอลเล็ตที่ [คีย์ API](/app/api) | 300 | 50,000 |
+| งานวิจัย | ขอผ่าน GitHub พร้อมคำอธิบายโครงการสั้น ๆ | 1,200 | 500,000 |
+
+## สร้างคีย์ {#create-a-key}
+
+1. เปิด [roint.network/app/api](/app/api)
+2. ลงชื่อเข้าใช้ด้วยวอลเล็ต (Sign-In with Ethereum: ลงนามครั้งเดียว ไม่มีธุรกรรม ไม่ต้องใช้อีเมล)
+3. สร้างคีย์แล้วคัดลอกไว้ คีย์ขึ้นต้นด้วย \`roint_\` และแสดงเพียงครั้งเดียว
+
+คุณมีได้หลายคีย์ ตั้งชื่อ และเพิกถอนคีย์ใดก็ได้ในหน้าเดียวกัน
+
+## ส่งคีย์ {#send-the-key}
+
+ใช้ header ใด header หนึ่งต่อไปนี้:
+
+\`\`\`bash curl
+curl -H "X-API-Key: roint_..." https://roint.network/v1/network
+# or
+curl -H "Authorization: Bearer roint_..." https://roint.network/v1/network
+\`\`\`
+
+\`\`\`js JavaScript
+const response = await fetch("https://roint.network/v1/network", {
+  headers: { "X-API-Key": process.env.ROINT_API_KEY },
+});
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key=os.environ["ROINT_API_KEY"])
+\`\`\`
+
+ทุกการตอบกลับจะบอกใน \`X-ROInt-Tier\` ว่าใช้ระดับใด
+
+> **หมายเหตุ:** คีย์ที่ไม่รู้จักหรือถูกเพิกถอนจะได้ \`401 unauthorized\` คำขอจะไม่ถูกลดเป็นแบบไม่ระบุตัวตนโดยไม่แจ้ง หากตั้งใจเรียกโดยไม่ใช้คีย์ ให้เอา header ออก
+
+## เก็บคีย์เป็นความลับ {#keep-keys-private}
+
+คีย์ผูกกับโควตาของวอลเล็ตคุณ เก็บไว้บนเซิร์ฟเวอร์หรือในตัวแปรสภาพแวดล้อม ไม่ใช่ในโค้ดฝั่งหน้าเว็บหรือรีโพสาธารณะ หากคีย์รั่วไหล ให้เพิกถอนที่ [คีย์ API](/app/api) แล้วสร้างคีย์ใหม่`,
+    },
+    "rate-limits": {
+      title: "ขีดจำกัดอัตราการเรียก",
+      description: "ขีดจำกัดต่อนาทีและต่อวันตามระดับ header ที่รายงานค่าเหล่านี้ และวิธีรอก่อนลองใหม่",
+      body: `ขีดจำกัดนับต่อคีย์ หรือต่อ IP สำหรับการเรียกแบบไม่ระบุตัวตน ในช่วงเวลาหนึ่งนาทีและต่อวันตามเวลา UTC
+
+| ระดับ | ต่อนาที | ต่อวัน (UTC) |
+|---|---|---|
+| ไม่ระบุตัวตน | 30 | 1,000 |
+| คีย์ฟรี | 300 | 50,000 |
+| คีย์งานวิจัย | 1,200 | 500,000 |
+
+## Header {#headers}
+
+ทุกการตอบกลับ รวมถึงข้อผิดพลาด จะบอกสถานะปัจจุบันของคุณ:
+
+| Header | ความหมาย |
+|---|---|
+| \`X-RateLimit-Limit\` | จำนวนคำขอที่อนุญาตในนาทีนี้ |
+| \`X-RateLimit-Remaining\` | จำนวนคำขอที่เหลือในนาทีนี้ |
+| \`X-RateLimit-Reset\` | จำนวนวินาทีจนกว่านาทีนี้จะเริ่มนับใหม่ |
+| \`X-ROInt-Tier\` | \`anonymous\`, \`free\` หรือ \`research\` |
+
+## เมื่อถึงขีดจำกัด {#when-you-hit-the-limit}
+
+คุณจะได้ \`429 rate_limited\` พร้อม header \`Retry-After\` เป็นวินาที รอตามนั้นแล้วลองใหม่:
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+\`\`\`
+
+\`\`\`python Python
+import time, requests
+
+def get(url, key=None):
+    while True:
+        response = requests.get(url, headers={"X-API-Key": key} if key else {})
+        if response.status_code != 429:
+            return response.json()
+        time.sleep(int(response.headers["Retry-After"]))
+\`\`\`
+
+Python SDK ทำส่วนนี้ให้คุณอัตโนมัติ
+
+> **เคล็ดลับ:** หากต้องการประวัติทั้งหมด ให้ดาวน์โหลด[ชุดข้อมูลรายวัน](/developers/datasets) (หนึ่งไฟล์ต่อวัน) แทนการไล่ดูค่าที่อ่านได้ทีละหน้า ใช้เพียงคำขอเดียว`,
+    },
+    "responses": {
+      title: "การตอบกลับและข้อผิดพลาด",
+      description: "รูปแบบการตอบกลับ การแบ่งหน้า รหัสข้อผิดพลาด และข้อกำหนดที่ทุก endpoint ใช้ร่วมกัน",
+      body: `## รูปแบบการตอบกลับ {#the-envelope}
+
+ทุกการตอบกลับเป็น JSON ในรูปแบบใดรูปแบบหนึ่งจากสามแบบนี้:
+
+\`\`\`json One object
+{ "data": { "id": "302babc01a8f7d64", "name": "mq3-raksi-hound" } }
+\`\`\`
+
+\`\`\`json A list
+{ "data": [ { "id": "302babc01a8f7d64" } ], "page": { "number": 1, "size": 25, "total": 2, "pages": 1 } }
+\`\`\`
+
+\`\`\`json An error
+{ "error": { "code": "not_found", "message": "No node with that ID." } }
+\`\`\`
+
+## การแบ่งหน้า {#pagination}
+
+รายการรับ \`page\` (เริ่มที่ 1) และ \`limit\` (ค่าเริ่มต้น 25 สูงสุด 100 สำหรับค่าที่อ่านได้สูงสุด 1,000) ออบเจ็กต์ \`page\` บอกว่าคุณอยู่ตรงไหน:
+
+| ฟิลด์ | ความหมาย |
+|---|---|
+| \`number\` | หน้านี้ |
+| \`size\` | จำนวนรายการต่อหน้า |
+| \`total\` | จำนวนรายการทั้งหมด |
+| \`pages\` | จำนวนหน้า |
+
+ขอ \`page + 1\` ต่อไปจนกว่า \`number\` จะเท่ากับ \`pages\` SDK จะไล่หน้าให้คุณ
+
+## ข้อผิดพลาด {#errors}
+
+| สถานะ | \`code\` | เกิดเมื่อ |
+|---|---|---|
+| 400 | \`bad_request\` | พารามิเตอร์ขาดหรือไม่ถูกต้อง \`message\` บอกว่าตัวไหน |
+| 401 | \`unauthorized\` | ไม่รู้จักคีย์ API หรือถูกเพิกถอนแล้ว |
+| 404 | \`not_found\` | ไม่มีโหนด การอัปโหลด วัน หรือโมดูลนั้น |
+| 429 | \`rate_limited\` | เกินขีดจำกัด ดู \`Retry-After\` |
+| 503 | \`unavailable\` | ส่วนที่ต้องพึ่งพา (ฐานข้อมูลหรือเชน) ติดต่อไม่ได้ชั่วคราว ลองใหม่ |
+
+## ข้อกำหนด {#conventions}
+
+- **เวลา** เป็น ISO-8601 ตาม UTC (\`2026-10-31T17:37:00.000Z\`) วันเป็นวันตาม UTC (\`2026-10-31\`)
+- **ID ของโหนด** เป็นอักขระเลขฐานสิบหก 16 ตัว ได้มาจากกุญแจสาธารณะของโหนด
+- **แฮช** เป็น SHA-256 เลขฐานสิบหกตัวพิมพ์เล็กไม่มี \`0x\` ส่วนแฮชธุรกรรมและที่อยู่ใช้ \`0x\`
+- **จำนวนโทเคน** เป็นสตริงทศนิยมในหน่วยฐาน 18 ตำแหน่ง พร้อมสตริง \`tROINT\` ที่อ่านง่ายอยู่ข้างกัน
+- **ข้อมูลจำลอง**: ทุกอย่างที่มาจากตัวจำลองโหนดแบบเปิดจะมี \`simulated: true\` ส่ง \`origin=real\` เพื่อตัดออก
+- **CORS** เปิดอยู่ แอปในเบราว์เซอร์จึงเรียก API ได้โดยตรง
+
+API ใช้การกำหนดเวอร์ชันแบบ semantic versioning เอกสารนี้ตรงกับ[ข้อกำหนด OpenAPI 3.1](/v1/openapi.json)`,
+    },
+    "limits": {
+      title: "จัดการคีย์และขีดจำกัดอัตราการเรียก",
+      description: "คุมจังหวะคำขอด้วย header ขีดจำกัด และลองใหม่อย่างถูกต้องเมื่อได้ 429",
+      body: `ไม่มีคีย์: 30 คำขอต่อนาทีและ 1,000 ต่อวันต่อ IP คีย์ฟรี (ลงชื่อเข้าใช้ด้วยวอลเล็ตที่ [คีย์ API](/app/api)): 300 ต่อนาที 50,000 ต่อวัน อ่าน header เพื่อคุมจังหวะ เมื่อได้ \`429\` ให้รอ \`Retry-After\` วินาที
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+// X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset (s), X-ROInt-Tier on every response.
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key="roint_...")   # retries 429 after Retry-After automatically
+list(roint.nodes())
+print(roint.rate_limit)               # the last X-RateLimit-* values
+\`\`\`
+
+ดูเพิ่มเติมที่[ขีดจำกัดอัตราการเรียก](/developers/rate-limits)`,
+    },
   },
 };
 

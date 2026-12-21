@@ -269,6 +269,185 @@ ROInt 的不同之处在于：你不必信任我们的服务器。每次上传�
 - [API 参考](/developers/reference)：所有端点，可直接在浏览器中发起实时请求。
 - [Python SDK](/developers/sdk-python) 和 [TypeScript SDK](/developers/sdk-typescript)。`,
     },
+    "authentication": {
+      title: "API 密钥",
+      description: "API 无需密钥即可使用。用钱包登录即可创建免费密钥,提高你的限额。",
+      body: `所有端点都是公开的。密钥只用于识别你的身份,因此你能获得比共用同一 IP 的匿名调用更高的限额。
+
+| 等级 | 获取方式 | 每分钟 | 每个 UTC 日 |
+|---|---|---|---|
+| 匿名 | 无需任何操作 | 30 | 每个 IP 1,000 |
+| 免费 | 在 [API 密钥](/app/api) 页面用钱包登录 | 300 | 50,000 |
+| 研究 | 在 GitHub 上申请,并附上项目的简短说明 | 1,200 | 500,000 |
+
+## 创建密钥 {#create-a-key}
+
+1. 打开 [roint.network/app/api](/app/api)。
+2. 用钱包登录(Sign-In with Ethereum:签名一次,不发交易,不需要邮箱)。
+3. 创建密钥并复制。密钥以 \`roint_\` 开头,只显示一次。
+
+你可以拥有多个密钥、为它们命名,并在同一页面撤销其中任何一个。
+
+## 发送密钥 {#send-the-key}
+
+使用以下任一请求头:
+
+\`\`\`bash curl
+curl -H "X-API-Key: roint_..." https://roint.network/v1/network
+# or
+curl -H "Authorization: Bearer roint_..." https://roint.network/v1/network
+\`\`\`
+
+\`\`\`js JavaScript
+const response = await fetch("https://roint.network/v1/network", {
+  headers: { "X-API-Key": process.env.ROINT_API_KEY },
+});
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key=os.environ["ROINT_API_KEY"])
+\`\`\`
+
+每个响应都会在 \`X-ROInt-Tier\` 中说明所用的等级。
+
+> **注意:** 未知或已撤销的密钥会收到 \`401 unauthorized\`;请求不会被悄悄降级为匿名。如果你本想不带密钥调用,请去掉该请求头。
+
+## 保管好密钥 {#keep-keys-private}
+
+密钥与你钱包的配额绑定。请把它们放在服务器或环境变量中,不要放进前端代码或公开仓库。如果密钥泄露,请在 [API 密钥](/app/api) 页面撤销并重新创建一个。`,
+    },
+    "rate-limits": {
+      title: "速率限制",
+      description: "各等级的每分钟和每日限额、报告限额的响应头,以及如何退避重试。",
+      body: `限额按密钥计算(匿名调用按 IP 计算),分为一分钟窗口和每个 UTC 日两种。
+
+| 等级 | 每分钟 | 每个 UTC 日 |
+|---|---|---|
+| 匿名 | 30 | 1,000 |
+| 免费密钥 | 300 | 50,000 |
+| 研究密钥 | 1,200 | 500,000 |
+
+## 响应头 {#headers}
+
+每个响应(包括错误响应)都会告诉你当前状态:
+
+| 响应头 | 含义 |
+|---|---|
+| \`X-RateLimit-Limit\` | 当前这一分钟允许的请求数 |
+| \`X-RateLimit-Remaining\` | 当前这一分钟剩余的请求数 |
+| \`X-RateLimit-Reset\` | 距这一分钟重置还有多少秒 |
+| \`X-ROInt-Tier\` | \`anonymous\`、\`free\` 或 \`research\` |
+
+## 达到限额时 {#when-you-hit-the-limit}
+
+你会收到 \`429 rate_limited\`,并带有以秒为单位的 \`Retry-After\` 响应头。等待这段时间后再重试:
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+\`\`\`
+
+\`\`\`python Python
+import time, requests
+
+def get(url, key=None):
+    while True:
+        response = requests.get(url, headers={"X-API-Key": key} if key else {})
+        if response.status_code != 429:
+            return response.json()
+        time.sleep(int(response.headers["Retry-After"]))
+\`\`\`
+
+Python SDK 会自动帮你处理。
+
+> **提示:** 需要完整历史数据时,请下载[每日数据集](/developers/datasets)(每天一个文件),不要逐页翻阅读数。这样只需一次请求。`,
+    },
+    "responses": {
+      title: "响应与错误",
+      description: "响应封装格式、分页、错误码,以及所有端点遵循的约定。",
+      body: `## 封装格式 {#the-envelope}
+
+每个响应都是 JSON,形式为以下三种之一:
+
+\`\`\`json One object
+{ "data": { "id": "302babc01a8f7d64", "name": "mq3-raksi-hound" } }
+\`\`\`
+
+\`\`\`json A list
+{ "data": [ { "id": "302babc01a8f7d64" } ], "page": { "number": 1, "size": 25, "total": 2, "pages": 1 } }
+\`\`\`
+
+\`\`\`json An error
+{ "error": { "code": "not_found", "message": "No node with that ID." } }
+\`\`\`
+
+## 分页 {#pagination}
+
+列表接受 \`page\`(从 1 开始)和 \`limit\`(默认 25,最多 100;读数最多 1,000)。\`page\` 对象告诉你当前位置:
+
+| 字段 | 含义 |
+|---|---|
+| \`number\` | 当前页 |
+| \`size\` | 每页条目数 |
+| \`total\` | 整个列表的条目数 |
+| \`pages\` | 总页数 |
+
+持续请求 \`page + 1\`,直到 \`number\` 等于 \`pages\`。SDK 会替你自动翻页。
+
+## 错误 {#errors}
+
+| 状态码 | \`code\` | 何时出现 |
+|---|---|---|
+| 400 | \`bad_request\` | 缺少参数或参数无效;\`message\` 会指出是哪一个 |
+| 401 | \`unauthorized\` | API 密钥未知或已撤销 |
+| 404 | \`not_found\` | 没有该节点、上传、日期或模块 |
+| 429 | \`rate_limited\` | 超出限额;见 \`Retry-After\` |
+| 503 | \`unavailable\` | 某个依赖(数据库或链)暂时无法访问;请重试 |
+
+## 约定 {#conventions}
+
+- **时间**采用 UTC 的 ISO-8601 格式(\`2026-10-31T17:37:00.000Z\`)。日期为 UTC 日(\`2026-10-31\`)。
+- **节点 ID** 为 16 个十六进制字符,由节点公钥派生。
+- **哈希**为小写十六进制 SHA-256,不带 \`0x\`;交易哈希和地址使用 \`0x\`。
+- **代币数量**是以 18 位小数基本单位表示的十进制字符串,旁边附有易读的 \`tROINT\` 字符串。
+- **模拟数据**:开放节点模拟器产生的所有数据都标有 \`simulated: true\`。传入 \`origin=real\` 可将其排除。
+- **CORS** 已开放,浏览器应用可以直接调用 API。
+
+API 遵循语义化版本;本文档与 [OpenAPI 3.1 规范](/v1/openapi.json)一致。`,
+    },
+    "limits": {
+      title: "处理密钥和速率限制",
+      description: "用速率限制响应头控制请求节奏,并在收到 429 时正确重试。",
+      body: `无密钥:每个 IP 每分钟 30 次、每天 1,000 次请求。免费密钥(在 [API 密钥](/app/api) 页面用钱包登录):每分钟 300 次、每天 50,000 次。读取响应头来控制节奏;收到 \`429\` 时,等待 \`Retry-After\` 秒。
+
+\`\`\`js JavaScript
+async function get(url, key) {
+  for (;;) {
+    const response = await fetch(url, { headers: key ? { "X-API-Key": key } : {} });
+    if (response.status !== 429) return response.json();
+    await new Promise((resolve) => setTimeout(resolve, Number(response.headers.get("Retry-After")) * 1000));
+  }
+}
+// X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset (s), X-ROInt-Tier on every response.
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+roint = Client(api_key="roint_...")   # retries 429 after Retry-After automatically
+list(roint.nodes())
+print(roint.rate_limit)               # the last X-RateLimit-* values
+\`\`\`
+
+详见[速率限制](/developers/rate-limits)。`,
+    },
   },
 };
 
