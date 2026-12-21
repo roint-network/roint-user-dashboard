@@ -448,6 +448,125 @@ print(roint.rate_limit)               # the last X-RateLimit-* values
 
 详见[速率限制](/developers/rate-limits)。`,
     },
+    "verify-dataset": {
+      title: "校验每日数据集",
+      description: "下载某一天的开放数据集,并逐字节与记录在 Peaq 上的哈希比对。",
+      body: `每个 UTC 日结束后,当天的所有读数会合成一个 CSV。它的 SHA-256 记录在链上,因此你下载的文件可以逐字节校验。
+
+\`\`\`bash Shell
+curl -s https://roint.network/v1/datasets | jq '.data[0] | {day, sha256, tx: .commitment.txHash}'
+curl -s -o day.csv https://roint.network/v1/datasets/2026-10-31
+shasum -a 256 day.csv     # must equal sha256 above
+
+# The commitment transaction's data is ROINT-DATASET:v1:<day>:<sha256>
+# (v2 adds :<ipfs cid> when the file is pinned).
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+# Raises if the file's SHA-256 differs from the published (on-chain) hash.
+Client().download_dataset("2026-10-31", path="day.csv")
+\`\`\`
+
+## Parquet {#parquet}
+
+Parquet 版本(\`?format=parquet\`)包含相同的行,并带有类型。它不是上链记录的文件,但响应中带有两个哈希:\`X-ROInt-SHA256\`(Parquet 文件)和 \`X-ROInt-CSV-SHA256\`(上链记录的 CSV)。参见[数据集](/developers/datasets)。`,
+    },
+    "reward-root": {
+      title: "重建奖励根",
+      description: "根据公开列表重建每日 tROINT 奖励根,并与 Peaq 上的合约比对。",
+      body: `每天一次,每个钱包累计获得的 tROINT 会合成 RewardDistributor 上的一个默克尔根。完整列表是公开的:重建这棵树并与链上数据比对。参见[奖励](/developers/rewards)。
+
+\`\`\`ts TypeScript
+import { buildRewardTree, createAgungPublicClient, AGUNG_CONTRACTS, REWARD_DISTRIBUTOR_ABI } from "@roint/sdk";
+
+const { data: epoch } = await (await fetch("https://roint.network/v1/rewards/epochs/1")).json();
+const tree = buildRewardTree(epoch.entries.map((e) => ({ account: e.account, cumulative: BigInt(e.cumulative) })));
+console.log("list builds the published root:", tree.root === epoch.root);
+
+const chain = createAgungPublicClient();
+const active = await chain.readContract({ address: AGUNG_CONTRACTS.rewardDistributor, abi: REWARD_DISTRIBUTOR_ABI, functionName: "activeEpoch" });
+console.log("and it's the root on-chain:", active.root === epoch.root);
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+from roint.rewards import build_reward_tree   # pip install "roint[rewards]"
+
+epoch = Client().reward_epoch(1)
+assert build_reward_tree(epoch["entries"]).root == epoch["root"]
+\`\`\``,
+    },
+    "readings-python": {
+      title: "用 Python 分析读数",
+      description: "把节点的读数载入 pandas 并重新采样,分页和速率限制都已处理好。",
+      body: `用 SDK 只需一行:
+
+\`\`\`python
+from roint import Client
+from roint.frames import readings_frame   # pip install "roint[pandas]"
+
+mq3 = readings_frame(Client(), "302babc01a8f7d64", sensor="MQ-3").raw.resample("15min").mean()
+\`\`\`
+
+## 不用 SDK {#without-the-sdk}
+
+逐页获取读数(每页最多 1,000 条,时间窗口最长 7 天),遇到速率限制时礼貌地等待:
+
+\`\`\`python
+import time, requests, pandas as pd
+
+BASE = "https://roint.network/v1"
+HEADERS = {"X-API-Key": "YOUR_API_KEY"}   # optional
+rows, page = [], 1
+while True:
+    r = requests.get(f"{BASE}/nodes/302babc01a8f7d64/readings",
+                     params={"sensor": "MQ-3", "page": page, "limit": 1000}, headers=HEADERS)
+    if r.status_code == 429:
+        time.sleep(int(r.headers["Retry-After"])); continue
+    body = r.json()
+    rows += body["data"]
+    if page >= body["page"]["pages"]: break
+    page += 1
+
+df = pd.DataFrame(rows).assign(ts=lambda d: pd.to_datetime(d["ts"])).set_index("ts")
+print(df["raw"].resample("15min").mean().tail())
+\`\`\`
+
+## 一次获取一整天 {#a-whole-day-at-once}
+
+需要完整的天数时,数据集更快,而且只需一次请求:
+
+\`\`\`python
+from roint.frames import dataset_frame
+
+day = dataset_frame(Client(), "2026-10-31")
+real = day[~day.simulated & (day.quality == "ok")]
+\`\`\``,
+    },
+    "real-vs-simulated": {
+      title: "真实数据与模拟数据",
+      description: "区分实体开发板和开放节点模拟器,并按任一方向筛选。",
+      body: `除了实体开发板,ROInt 还有一个开放的节点模拟器,这样在实体网络规模还小的时候就能开发和测试工具与模型。模拟节点使用相同的 API 和同一条链。它们产生的一切数据在节点、上传、会话和数据集行中都标有 \`simulated: true\`,而且永远不会获得可领取的奖励。
+
+用 \`origin\` 筛选:
+
+\`\`\`bash Shell
+curl "https://roint.network/v1/nodes?origin=real"         # physical boards only
+curl "https://roint.network/v1/uploads?origin=simulated"  # only the simulator
+curl "https://roint.network/v1/sessions?origin=real&status=calibrated"
+\`\`\`
+
+\`\`\`python Python
+from roint import Client
+
+for node in Client().nodes(origin="real"):
+    print(node["name"])
+\`\`\`
+
+> **提示:** 如果你的结果必须只来自实体硬件,请始终传入 \`origin=real\`,即使网络目前没有模拟节点。`,
+    },
   },
 };
 
