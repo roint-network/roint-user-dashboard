@@ -7,6 +7,10 @@ Each release is an annotated tag `vX.Y.Z` with a GitHub Release built from its s
 
 ## [Unreleased]
 
+### Fixed
+
+- Claiming tROINT fetches a fresh proof, waits for a reward root that is about to go live, and dry-runs the claim before asking the wallet to sign, so a root change mid-claim no longer ends in a reverted transaction that costs gas.
+
 ## [0.1.0] - first public release
 
 ### Added

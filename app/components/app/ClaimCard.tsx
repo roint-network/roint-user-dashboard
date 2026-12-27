@@ -28,7 +28,25 @@ function tokens(wei: string | bigint): string {
   return formatUnits18(BigInt(wei));
 }
 
+/** RewardDistributor custom errors, by selector. */
+const INVALID_PROOF = "09bde339";
+const NOTHING_TO_CLAIM = "969bf728";
+/** A root this close to activating may switch inside the claim's own block: wait it out first. */
+const ROOT_SWITCH_MARGIN_MS = 90_000;
+/** Block timestamps can trail the clock; wait this much past activation before claiming. */
+const BLOCK_SLACK_MS = 15_000;
+
+function revertSelector(error: unknown): string | null {
+  const text = JSON.stringify(error, Object.getOwnPropertyNames(error ?? {})) ?? "";
+  return text.includes(INVALID_PROOF) ? INVALID_PROOF : text.includes(NOTHING_TO_CLAIM) ? NOTHING_TO_CLAIM : null;
+}
+
+const sleep = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
 function friendly(error: unknown): string {
+  const selector = revertSelector(error);
+  if (selector === NOTHING_TO_CLAIM) return "Everything in this root is already claimed.";
+  if (selector === INVALID_PROOF) return "A new reward root went live while you were claiming. Press Claim again.";
   const code = typeof error === "object" && error !== null && "code" in error ? (error as { code: unknown }).code : null;
   if (code === 4001) return "You cancelled the transaction in your wallet.";
   const message = error instanceof Error ? error.message : typeof error === "object" && error && "message" in error ? String((error as { message: unknown }).message) : "The claim failed.";
@@ -40,13 +58,16 @@ export function ClaimCard({ address }: { address: string }) {
   const wallet = useWallet();
   const now = useNow(1000);
   const [state, setState] = useState<ClaimState | null>(null);
-  const [phase, setPhase] = useState<"idle" | "signing" | "mining" | "done">("idle");
+  const [phase, setPhase] = useState<"idle" | "checking" | "waiting" | "signing" | "mining" | "done">("idle");
   const [txHash, setTxHash] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (): Promise<ClaimState | null> => {
     const response = await fetch(`/api/rewards/claim?address=${address}`, { cache: "no-store" }).catch(() => null);
-    if (response?.ok) setState((await response.json()) as ClaimState);
+    if (!response?.ok) return null;
+    const next = (await response.json()) as ClaimState;
+    setState(next);
+    return next;
   }, [address]);
   useEffect(() => {
     const first = window.setTimeout(() => void load(), 0);
@@ -65,14 +86,40 @@ export function ClaimCard({ address }: { address: string }) {
 
   async function claim() {
     const provider = getProvider();
-    if (!provider || !state?.proof || !wallet.address) return;
+    const from = wallet.address;
+    if (!provider || !state?.proof || !from) return;
     setError(null);
     setTxHash(null);
     try {
       if (wallet.chainId !== state.chainId) await wallet.switchToAgung();
+      // A proof only matches the root that is active when the claim is mined. Fetch it fresh,
+      // let a root that is about to go live do so first, then dry-run the claim, so a stale
+      // proof never costs gas.
+      setPhase("checking");
+      let current = await load();
+      const activatesAt = current?.pending ? Date.parse(current.pending.activatesAt) : 0;
+      if (activatesAt && activatesAt - Date.now() < ROOT_SWITCH_MARGIN_MS) {
+        setPhase("waiting");
+        await sleep(Math.max(0, activatesAt - Date.now()) + BLOCK_SLACK_MS);
+        current = await load();
+      }
+      const callFor = (claimState: ClaimState) => ({
+        from,
+        to: claimState.distributor,
+        data: encodeFunctionData({ abi: REWARD_DISTRIBUTOR_ABI, functionName: "claim", args: [address as `0x${string}`, BigInt(claimState.cumulative), claimState.proof!] }),
+      });
+      const dryRun = (claimState: ClaimState) => provider.request({ method: "eth_call", params: [callFor(claimState), "latest"] });
+      if (!current?.proof || BigInt(current.claimable) === BigInt(0)) throw new Error("Nothing to claim right now.");
+      try {
+        await dryRun(current);
+      } catch (problem) {
+        if (revertSelector(problem) !== INVALID_PROOF) throw problem;
+        current = await load(); // the root changed under us: one fresh proof
+        if (!current?.proof || BigInt(current.claimable) === BigInt(0)) throw new Error("Nothing to claim right now.");
+        await dryRun(current);
+      }
       setPhase("signing");
-      const data = encodeFunctionData({ abi: REWARD_DISTRIBUTOR_ABI, functionName: "claim", args: [address as `0x${string}`, BigInt(state.cumulative), state.proof] });
-      const hash = (await provider.request({ method: "eth_sendTransaction", params: [{ from: wallet.address, to: state.distributor, data }] })) as string;
+      const hash = (await provider.request({ method: "eth_sendTransaction", params: [callFor(current)] })) as string;
       setTxHash(hash);
       setPhase("mining");
       for (let i = 0; i < 90; i += 1) {
@@ -83,7 +130,7 @@ export function ClaimCard({ address }: { address: string }) {
           await load();
           return;
         }
-        await new Promise((resolve) => window.setTimeout(resolve, 2000));
+        await sleep(2000);
       }
       throw new Error("Still waiting for the transaction. Check it on Subscan.");
     } catch (problem) {
@@ -116,8 +163,8 @@ export function ClaimCard({ address }: { address: string }) {
 
       {isOwner && (
         <div className="button-row mt-4">
-          <button type="button" className="button button--brand" disabled={claimable === BigInt(0) || phase === "signing" || phase === "mining"} onClick={() => void claim()}>
-            {phase === "signing" ? "Confirm in your wallet…" : phase === "mining" ? "Claiming on Peaq…" : claimable > BigInt(0) ? `Claim ${tokens(claimable)} tROINT` : "Nothing to claim yet"}
+          <button type="button" className="button button--brand" disabled={claimable === BigInt(0) || (phase !== "idle" && phase !== "done")} onClick={() => void claim()}>
+            {phase === "checking" ? "Checking your proof…" : phase === "waiting" ? "A new root is going live, one moment…" : phase === "signing" ? "Confirm in your wallet…" : phase === "mining" ? "Claiming on Peaq…" : claimable > BigInt(0) ? `Claim ${tokens(claimable)} tROINT` : "Nothing to claim yet"}
           </button>
           <button type="button" className="button button--secondary" onClick={() => void addToken()}>Add tROINT to wallet</button>
         </div>
