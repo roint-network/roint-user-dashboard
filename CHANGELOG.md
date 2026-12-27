@@ -7,6 +7,10 @@ Each release is an annotated tag `vX.Y.Z` with a GitHub Release built from its s
 
 ## [Unreleased]
 
+### Fixed
+
+- Anchoring now also runs on a timer (every minute, `ROINT_ANCHOR_TICK_MS`), not only after an upload. The last uploads before nodes go quiet, finished dataset days and reward roots no longer wait for the next upload.
+
 ## [0.1.0] - first public release
 
 ### Added
